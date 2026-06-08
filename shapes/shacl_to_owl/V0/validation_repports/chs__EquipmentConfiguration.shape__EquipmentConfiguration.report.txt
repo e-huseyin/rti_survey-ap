@@ -1,0 +1,635 @@
+# Shape file:  chs__EquipmentConfiguration.shape.ttl
+# NodeShape:   http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#EquipmentConfigurationShape
+# Target class: http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#EquipmentConfiguration
+# Instances:   24
+# Sub-data triples (CBD): 197
+# Conforms:    False
+
+Validation Report
+Conforms: False
+Results (96):
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-04
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-04
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-05
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-05
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-06
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-06
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-07
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-07
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-08
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-08
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-09
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-09
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-10
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-10
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-17
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-17
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-18
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-18
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-20
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-20
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-21
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-21
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-22
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-22
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-23
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-23
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-25
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-25
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-26
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-26
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-28
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-28
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-33
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-33
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-34
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-34
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-35
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-35
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-36
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-36
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-37
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-37
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-38
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-38
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-39
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-39
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-40
+	Value Node: rm-equip:fujifilm-xs20
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-40
+	Value Node: rm-equip:rti-dome
+	Result Path: chs:usesEquipment
+	Message: Value does not have class chs:Equipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-04
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-04->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-05
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-05->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-06
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-06->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-07
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-07->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-08
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-08->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-09
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-09->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-10
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-10->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-17
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-17->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-18
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-18->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-20
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-20->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-21
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-21->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-22
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-22->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-23
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-23->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-25
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-25->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-26
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-26->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-28
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-28->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-33
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-33->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-34
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-34->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-35
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-35->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-36
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-36->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-37
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-37->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-38
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-38->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-39
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-39->chs:usesEquipment
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Equipment ; sh:description Literal("Relates an equipment configuration to the equipment involved.", lang=en) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("uses equipment", lang=en) ; sh:path chs:usesEquipment ]
+	Focus Node: rm-econf:RTI-40
+	Result Path: chs:usesEquipment
+	Message: More than 1 values on rm-econf:RTI-40->chs:usesEquipment
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-04
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-04->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-05
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-05->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-06
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-06->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-07
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-07->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-08
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-08->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-09
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-09->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-10
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-10->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-17
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-17->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-18
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-18->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-20
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-20->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-21
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-21->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-22
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-22->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-23
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-23->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-25
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-25->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-26
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-26->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-28
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-28->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-33
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-33->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-34
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-34->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-35
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-35->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-36
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-36->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-37
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-37->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-38
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-38->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-39
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-39->chs:isEquipmentConfigurationOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalHeritageSurvey ; sh:description Literal("Relates an equipment configuration to the survey where it is used.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is equipment configuration of", lang=en) ; sh:path chs:isEquipmentConfigurationOf ]
+	Focus Node: rm-econf:RTI-40
+	Result Path: chs:isEquipmentConfigurationOf
+	Message: Less than 1 values on rm-econf:RTI-40->chs:isEquipmentConfigurationOf
+

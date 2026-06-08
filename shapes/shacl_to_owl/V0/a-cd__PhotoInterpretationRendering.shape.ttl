@@ -1,0 +1,14 @@
+@prefix a-cd: <https://w3id.org/arco/ontology/context-description/> .
+@prefix rm: <https://w3id.org/rupemagna/ontology/rti#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+a-cd:PhotoInterpretationRenderingShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "An ArCo photographic interpretation rendering IS-A CHS cultural heritage survey: it is the concrete ArCo class used to model the RTI acquisition activity. Already a subclass of a-cd:Survey in ArCo; here also declared as subclass of chs:CulturalHeritageSurvey so that CHS-ODP queries apply."@en ;
+    sh:property [ sh:class rm:SurveyEquipmentConfiguration ;
+            sh:description "Relates an RTI survey (a-cd:PhotoInterpretationRendering) to the specific equipment configuration used for that acquisition session. Sub-property of chs:usesEquipmentConfiguration."@en ;
+            sh:name "uses survey equipment configuration"@en ;
+            sh:path rm:usesSurveyEquipmentConfiguration ] ;
+    sh:targetClass a-cd:PhotoInterpretationRendering .
+

@@ -1,0 +1,48 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+chs:CulturalHeritageSurveyShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A CulturalHeritageSurvey is a structured investigative process; as a Description (DOLCE UL) it defines roles and conditions that can be satisfied by situations."@en,
+        "A CulturalHeritageSurvey is also aligned to a-cd:Survey (ArCo context-description module), which models survey campaigns on cultural properties."@en,
+        "A CulturalHeritageSurvey is also aligned to crm:E29_Design_or_Procedure (CIDOC-CRM), representing a set of instructions defining a method or procedure."@en,
+        "A structured investigative activity carried out on one or more cultural properties according to a defined method and within a specific temporal scope. Example: an RTI survey conducted on a rock art panel."@en ;
+    sh:name "Cultural Heritage Survey"@en ;
+    sh:property [ sh:class chs:ObservationCollection ;
+            sh:description "Relates a survey to an organized set of observations."@en ;
+            sh:minCount 1 ;
+            sh:name "has observation collection"@en ;
+            sh:path chs:hasObservationCollection ],
+        [ sh:class chs:CulturalProperty ;
+            sh:description "Relates a survey to the cultural property under investigation."@en ;
+            sh:name "is survey on"@en ;
+            sh:path chs:isSurveyOn ],
+        [ sh:class chs:Sampling ;
+            sh:description "Relates a survey to sampling activities performed during it."@en ;
+            sh:name "has sampling"@en ;
+            sh:path chs:hasSampling ],
+        [ sh:class chs:Observation ;
+            sh:description "Relates a survey to the observations performed within it."@en ;
+            sh:name "has observation"@en ;
+            sh:path chs:hasObservation ],
+        [ sh:class chs:EquipmentConfiguration ;
+            sh:description "Associates a survey with the equipment configuration used during observations."@en ;
+            sh:minCount 1 ;
+            sh:name "uses equipment configuration"@en ;
+            sh:path chs:usesEquipmentConfiguration ],
+        [ sh:class chs:Interpretation ;
+            sh:description "Relates a survey, an observation, or a collection of observations to an interpretation."@en ;
+            sh:minCount 1 ;
+            sh:name "has interpretation"@en ;
+            sh:path chs:hasInterpretation ],
+        [ sh:class chs:Method ;
+            sh:minCount 1 ;
+            sh:path chs:usesMethod ],
+        [ sh:class chs:CulturalProperty ;
+            sh:description "Relates a survey to the project that includes it." ;
+            sh:minCount 1 ;
+            sh:name "is survey of" ;
+            sh:path chs:isSurveyOf ] ;
+    sh:targetClass chs:CulturalHeritageSurvey .
+

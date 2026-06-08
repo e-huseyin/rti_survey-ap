@@ -1,0 +1,19 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcat:DistributionShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A specific representation of a dcat:Dataset: in the Rupe Magna graph each distribution corresponds to one downloadable file (RAW, JPEG, or processed PTM/RTI). Linked from dcat:Dataset via dcat:distribution; carries dct:format and dcat:mediaType."@en ;
+    sh:name "Distribution"@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "The file format of a dcat:Distribution (e.g., 'RAF', 'JPEG', 'PTM', 'RTI'). Declared here to fix a false-positive coverage result caused by the string 'dct:format' appearing in a rdfs:comment of missing_rupemagna_terms.ttl."@en ;
+            sh:name "format"@en ;
+            sh:path dct:format ],
+        [ sh:datatype xsd:string ;
+            sh:description "The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution."@en ;
+            sh:name "media type"@en ;
+            sh:path dcat:mediaType ] ;
+    sh:targetClass dcat:Distribution .
+

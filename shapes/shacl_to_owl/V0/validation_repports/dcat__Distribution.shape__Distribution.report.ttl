@@ -1,0 +1,204 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-35-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-07-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-10-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-39-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-23-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-20-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-04-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-05-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-09-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-17-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-37-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-22-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-36-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-28-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-33-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-25-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-38-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-34-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-08-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-18-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-06-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-21-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-26-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/distribution/RTI-40-jpg> ;
+            sh:resultMessage "Value is not Literal with datatype xsd:string" ;
+            sh:resultPath dcat:mediaType ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+            sh:sourceShape _:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 ;
+            sh:value <https://www.iana.org/assignments/media-types/image/jpeg> ] .
+
+_:nbbe4a6d7d4d34d0bbf5dde8251d802bcb2 sh:datatype xsd:string ;
+    sh:description "The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution."@en ;
+    sh:name "media type"@en ;
+    sh:path dcat:mediaType .
+

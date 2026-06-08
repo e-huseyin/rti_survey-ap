@@ -1,0 +1,24 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+chs:InterpretationShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "An Interpretation is aligned to crmsci:S6_DataEvaluation (CRMsci), the class modelling the evaluation and interpretation of observed data."@en,
+        "An analytical activity that derives knowledge from observation results and it is performed by an agent. Example: identifying a carved figure based on RTI images."@en ;
+    sh:name "Interpretation"@en ;
+    sh:property [ sh:class chs:Claim ;
+            sh:description "Relates an interpretation to the claim it supports."@en ;
+            sh:minCount 1 ;
+            sh:name "supports"@en ;
+            sh:path chs:supports ],
+        [ sh:description "Relates an interpretation to the survey, the observation, or the collection of observations context it belongs to."@en ;
+            sh:name "is interpretation of"@en ;
+            sh:path chs:isInterpretationOf ],
+        [ sh:description "Relates an interpretation to the observations it relies on."@en ;
+            sh:name "based on"@en ;
+            sh:or ( [ sh:class chs:Interpretation ] [ sh:class chs:Observation ] [ sh:class chs:ObservationCollection ] ) ;
+            sh:path chs:basedOn ] ;
+    sh:targetClass chs:Interpretation .
+

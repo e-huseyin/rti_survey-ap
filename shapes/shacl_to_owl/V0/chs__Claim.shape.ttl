@@ -1,0 +1,14 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+chs:ClaimShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A knowledge statement supported by an interpretation. Example: the identification of a specific motif in rock art."@en ;
+    sh:name "Claim"@en ;
+    sh:property [ sh:class chs:Interpretation ;
+            sh:description "Relates a claim to the interpretation it is based on."@en ;
+            sh:name "supports"@en ;
+            sh:path chs:isSupportedBy ] ;
+    sh:targetClass chs:Claim .
+

@@ -1,0 +1,252 @@
+@prefix a-cd: <https://w3id.org/arco/ontology/context-description/> .
+@prefix a-dd: <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix arco: <https://w3id.org/arco/ontology/arco/> .
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix core: <https://w3id.org/arco/ontology/core/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix e-rih: <https://w3id.org/e-rihs-it/ontology/cultural-heritage/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix muapit: <http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#> .
+@prefix roapit: <http://www.ontologydesignpatterns.org/ont/ro/roapit.owl#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix tiapit: <http://www.ontologydesignpatterns.org/ont/ti/tiapit.owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dct:createdShape a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:description "The date of creation of the resource (xsd:date). Used on dcat:Dataset and dcat:Distribution instances."@en ;
+    sh:name "date created"@en ;
+    sh:path dct:created .
+
+dct:creatorShape a sh:PropertyShape ;
+    sh:class foaf:Person ;
+    sh:description "The agent (person or organisation) primarily responsible for creating the resource. Used in the Rupe Magna graph to attribute datasets, distributions, and survey records to their author."@en ;
+    sh:name "creator"@en ;
+    sh:path dct:creator .
+
+dct:descriptionShape a sh:PropertyShape ;
+    sh:path dct:description .
+
+dct:hasPartShape a sh:PropertyShape ;
+    sh:path dct:hasPart .
+
+dct:identifierShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "An unambiguous reference to the resource within a given context (e.g., a filename, accession number, or local ID)."@en ;
+    sh:name "identifier"@en ;
+    sh:path dct:identifier .
+
+dct:isPartOfShape a sh:PropertyShape ;
+    sh:path dct:isPartOf .
+
+dct:issuedShape a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:description "The date of formal issuance or publication of the resource (xsd:date). Used on dcat:Dataset instances."@en ;
+    sh:name "date issued"@en ;
+    sh:path dct:issued .
+
+dct:licenseShape a sh:PropertyShape ;
+    sh:description "A legal document granting official permission to do something with the resource (typically a Creative Commons URI). Used on datasets and distributions."@en ;
+    sh:name "license"@en ;
+    sh:path dct:license .
+
+dct:rightsShape a sh:PropertyShape ;
+    sh:class xsd:string ;
+    sh:description "A statement about the intellectual property rights held in or over the resource. Used as a free-text rights statement on photographic documentation and datasets."@en ;
+    sh:name "rights"@en ;
+    sh:path dct:rights .
+
+dct:sourceShape a sh:PropertyShape ;
+    sh:path dct:source .
+
+dct:spatialShape a sh:PropertyShape ;
+    sh:description "The spatial coverage of the resource. Used to link datasets and surveys to the geographic location of the Rupe Magna site."@en ;
+    sh:name "spatial coverage"@en ;
+    sh:path dct:spatial .
+
+dct:titleShape a sh:PropertyShape ;
+    sh:path dct:title .
+
+dct:typeShape a sh:PropertyShape ;
+    sh:description "The nature or genre of the resource. Used as a free-text or controlled-vocabulary annotation on equipment and resource instances."@en ;
+    sh:name "type"@en ;
+    sh:path dct:type .
+
+chs:hasInterpretationShape a sh:PropertyShape ;
+    sh:class chs:Interpretation ;
+    sh:description "Relates a survey, an observation, or a collection of observations to an interpretation."@en ;
+    sh:name "has interpretation"@en ;
+    sh:path chs:hasInterpretation .
+
+chs:hasObervablePropertyShape a sh:PropertyShape ;
+    sh:class e-rih:ObservableProperty ;
+    sh:path chs:hasObervableProperty .
+
+chs:hasSpaceScopeShape a sh:PropertyShape ;
+    sh:path chs:hasSpaceScope .
+
+chs:hasTemporalScopeShape a sh:PropertyShape ;
+    sh:path chs:hasTemporalScope .
+
+chs:isBasisForShape a sh:PropertyShape ;
+    sh:class chs:Interpretation ;
+    sh:description "Relates an observation to the interpretation it builds on."@en ;
+    sh:name "is basis for"@en ;
+    sh:path chs:isBasisFor .
+
+chs:isObservablePropertyOfShape a sh:PropertyShape ;
+    sh:path chs:isObservablePropertyOf .
+
+chs:usesMethodShape a sh:PropertyShape ;
+    sh:class chs:Method ;
+    sh:path chs:usesMethod .
+
+muapit:hasMeasurementUnitShape a sh:PropertyShape ;
+    sh:path muapit:hasMeasurementUnit .
+
+muapit:valueShape a sh:PropertyShape ;
+    sh:path muapit:value .
+
+roapit:isRoleOfShape a sh:PropertyShape ;
+    sh:path roapit:isRoleOf .
+
+roapit:withRoleShape a sh:PropertyShape ;
+    sh:path roapit:withRole .
+
+tiapit:endTimeShape a sh:PropertyShape ;
+    sh:path tiapit:endTime .
+
+tiapit:startTimeShape a sh:PropertyShape ;
+    sh:path tiapit:startTime .
+
+geo1:altShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "WGS84 altitude (metres above sea level) of the site."@en ;
+    sh:name "altitude"@en ;
+    sh:path geo1:alt .
+
+geo1:latShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "WGS84 decimal latitude of the site or engraved figure."@en ;
+    sh:name "latitude"@en ;
+    sh:path geo1:lat .
+
+geo1:longShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "WGS84 decimal longitude of the site or engraved figure."@en ;
+    sh:name "longitude"@en ;
+    sh:path geo1:long .
+
+dcat:distributionShape a sh:PropertyShape ;
+    sh:path dcat:distribution .
+
+dcat:inSeriesShape a sh:PropertyShape ;
+    sh:path dcat:inSeries .
+
+dcat:seriesMemberShape a sh:PropertyShape ;
+    sh:path dcat:seriesMember .
+
+schema:addressCountryShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The ISO 3166-1 alpha-2 country code of a postal address (e.g., 'IT')."@en ;
+    sh:name "address country"@en ;
+    sh:path schema:addressCountry .
+
+schema:addressLocalityShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The city or locality component of a postal address (e.g., 'Grosio')."@en ;
+    sh:name "address locality"@en ;
+    sh:path schema:addressLocality .
+
+schema:addressRegionShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The region or province component of a postal address (e.g., 'Lombardy')."@en ;
+    sh:name "address region"@en ;
+    sh:path schema:addressRegion .
+
+schema:affiliationShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The institutional affiliation of a person (e.g., 'Alma Mater Studiorum – Università di Bologna')."@en ;
+    sh:name "affiliation"@en ;
+    sh:path schema:affiliation .
+
+schema:brandShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The brand or manufacturer of a piece of equipment (e.g., 'Fujifilm' for the camera body)."@en ;
+    sh:name "brand"@en ;
+    sh:path schema:brand .
+
+schema:identifierShape a sh:PropertyShape ;
+    sh:description "A persistent identifier (URI) for an entity. Used to attach an ORCID URI to a foaf:Person agent."@en ;
+    sh:name "identifier"@en ;
+    sh:path schema:identifier .
+
+schema:jobTitleShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The professional title of a person (e.g., 'Post-Lauream Research Fellow')."@en ;
+    sh:name "job title"@en ;
+    sh:path schema:jobTitle .
+
+schema:modelShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The model name or number of a piece of equipment (e.g., 'X-S20' for the Fujifilm mirrorless camera)."@en ;
+    sh:name "model"@en ;
+    sh:path schema:model .
+
+schema:numberOfItemsShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:description "The number of items in a collection or device component. Used in the Rupe Magna graph to record the LED count of the RTI dome (48 LEDs)."@en ;
+    sh:name "number of items"@en ;
+    sh:path schema:numberOfItems .
+
+schema:versionShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The version of a software application or hardware design (e.g., software release number)."@en ;
+    sh:name "version"@en ;
+    sh:path schema:version .
+
+schema:widthShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The width (with unit) of a physical object. Used to record the diameter of the RTI dome (e.g., '460 mm')."@en ;
+    sh:name "width"@en ;
+    sh:path schema:width .
+
+arco:isPartOfShape a sh:PropertyShape ;
+    sh:path arco:isPartOf .
+
+a-cd:digitalFileNameShape a sh:PropertyShape ;
+    sh:path a-cd:digitalFileName .
+
+a-cd:hasCaptionShape a sh:PropertyShape ;
+    sh:path a-cd:hasCaption .
+
+a-cd:isDocumentationOfShape a sh:PropertyShape ;
+    sh:path a-cd:isDocumentationOf .
+
+a-cd:isSurveyOnShape a sh:PropertyShape ;
+    sh:path a-cd:isSurveyOn .
+
+core:hasAgentRoleShape a sh:PropertyShape ;
+    sh:path core:hasAgentRole .
+
+core:hasAgentShape a sh:PropertyShape ;
+    sh:path core:hasAgent .
+
+core:hasLocationShape a sh:PropertyShape ;
+    sh:path core:hasLocation .
+
+core:hasRoleShape a sh:PropertyShape ;
+    sh:path core:hasRole .
+
+a-dd:hasMeasurementCollectionShape a sh:PropertyShape ;
+    sh:path a-dd:hasMeasurementCollection .
+
+a-dd:hasMeasurementShape a sh:PropertyShape ;
+    sh:path a-dd:hasMeasurement .
+
+a-dd:measurementTypeShape a sh:PropertyShape ;
+    sh:path a-dd:measurementType .
+

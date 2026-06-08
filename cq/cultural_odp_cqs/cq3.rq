@@ -1,0 +1,23 @@
+# CQ3 — Which observations were produced during a given survey or
+#        investigation activity?
+#
+# Expected result: survey label + observation label + result label
+# Test dataset:    data/examples/
+# Ontology:        patterns/chs-odp.owl
+
+PREFIX chs:  <http://ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?surveyLabel ?observationLabel ?resultLabel
+WHERE {
+    ?survey      a chs:CulturalHeritageSurvey ;
+                 rdfs:label        ?surveyLabel ;
+                 chs:hasObservation ?observation .
+    ?observation rdfs:label        ?observationLabel .
+
+    OPTIONAL {
+        ?observation chs:produces ?result .
+        ?result      rdfs:label   ?resultLabel .
+    }
+}
+ORDER BY ?surveyLabel ?observationLabel

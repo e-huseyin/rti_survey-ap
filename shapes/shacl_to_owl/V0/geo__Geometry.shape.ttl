@@ -1,0 +1,14 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+geo:GeometryShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "GeoSPARQL geometry attached to the rock art site or individual engraved figures. Carries geo:asWKT for polygon or point serialisation. Distinct from WGS84 point properties (geo1:lat, geo1:long, geo1:alt) which describe simple point locations."@en ;
+    sh:name "Geometry"@en ;
+    sh:property [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialises a geo:Geometry as a GeoSPARQL wktLiteral (Well-Known Text). Used in the Rupe Magna graph to encode the spatial footprint of the site or engraved figures."@en ;
+            sh:name "as WKT"@en ;
+            sh:path geo:asWKT ] ;
+    sh:targetClass geo:Geometry .
+

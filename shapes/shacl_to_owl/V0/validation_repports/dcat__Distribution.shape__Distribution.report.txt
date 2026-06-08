@@ -1,0 +1,179 @@
+# Shape file:  dcat__Distribution.shape.ttl
+# NodeShape:   http://www.w3.org/ns/dcat#DistributionShape
+# Target class: http://www.w3.org/ns/dcat#Distribution
+# Instances:   54
+# Sub-data triples (CBD): 356
+# Conforms:    False
+
+Validation Report
+Conforms: False
+Results (24):
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-04-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-05-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-06-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-07-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-08-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-09-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-10-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-17-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-18-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-20-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-21-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-22-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-23-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-25-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-26-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-28-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-33-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-34-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-35-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-36-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-37-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-38-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-39-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:description Literal("The IANA media type of a dcat:Distribution (e.g., 'image/jpeg', 'image/x-fuji-raf'). Used in the Rupe Magna graph to specify the format of each photographic or RTI file distribution.", lang=en) ; sh:name Literal("media type", lang=en) ; sh:path dcat:mediaType ]
+	Focus Node: rm-dist:RTI-40-jpg
+	Value Node: <https://www.iana.org/assignments/media-types/image/jpeg>
+	Result Path: dcat:mediaType
+	Message: Value is not Literal with datatype xsd:string
+

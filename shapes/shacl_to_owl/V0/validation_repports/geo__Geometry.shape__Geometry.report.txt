@@ -1,0 +1,10 @@
+# Shape file:  geo__Geometry.shape.ttl
+# NodeShape:   http://www.opengis.net/ont/geosparql#GeometryShape
+# Target class: http://www.opengis.net/ont/geosparql#Geometry
+# Instances:   6
+# Sub-data triples (CBD): 12
+# Conforms:    True
+
+Validation Report
+Conforms: True
+

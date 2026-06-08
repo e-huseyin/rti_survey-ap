@@ -1,0 +1,20 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+chs:CulturalPropertyShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A CHS CulturalProperty is aligned to arco:CulturalProperty (ArCo main module), the root class for all Italian cultural heritage assets."@en,
+        "A CHS CulturalProperty is also aligned to crm:E22_Human-Made_Object (CIDOC-CRM), the class for human-made physical things."@en,
+        "A heritage entity investigated through surveys. Example: a rock art panel or a manuscript page."@en ;
+    sh:name "Cultural Property"@en ;
+    sh:property [ sh:class chs:CulturalHeritageSurvey ;
+            sh:description "Relates the cultural property investigated to the investigation survey."@en ;
+            sh:name "is survey on"@en ;
+            sh:path chs:hasSurveyOn ],
+        [ sh:class chs:Sample ;
+            sh:description "Relates a cultural property with a sample which is part of it."@en ;
+            sh:name "has sample"@en ;
+            sh:path chs:hasSample ] ;
+    sh:targetClass chs:CulturalProperty .
+

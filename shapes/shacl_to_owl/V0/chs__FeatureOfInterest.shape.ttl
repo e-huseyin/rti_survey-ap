@@ -1,0 +1,14 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+chs:FeatureOfInterestShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "The entity or aspect targeted by an observation. Example: the engraved surface of a rock panel."@en ;
+    sh:name "Feature of Interest"@en ;
+    sh:property [ sh:class chs:Observation ;
+            sh:description "Relates a feature to the observation targeting it."@en ;
+            sh:name "is feature of interest of"@en ;
+            sh:path chs:isFeatureOfInterestOf ] ;
+    sh:targetClass chs:FeatureOfInterest .
+

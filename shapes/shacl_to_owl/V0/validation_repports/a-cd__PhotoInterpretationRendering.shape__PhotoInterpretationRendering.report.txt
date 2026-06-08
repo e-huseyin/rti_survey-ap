@@ -1,0 +1,10 @@
+# Shape file:  a-cd__PhotoInterpretationRendering.shape.ttl
+# NodeShape:   https://w3id.org/arco/ontology/context-description/PhotoInterpretationRenderingShape
+# Target class: https://w3id.org/arco/ontology/context-description/PhotoInterpretationRendering
+# Instances:   24
+# Sub-data triples (CBD): 430
+# Conforms:    True
+
+Validation Report
+Conforms: True
+

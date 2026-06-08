@@ -1,0 +1,10 @@
+# Shape file:  chs__ObservationCollection.shape.ttl
+# NodeShape:   http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#ObservationCollectionShape
+# Target class: http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#ObservationCollection
+# Instances:   24
+# Sub-data triples (CBD): 3496
+# Conforms:    True
+
+Validation Report
+Conforms: True
+

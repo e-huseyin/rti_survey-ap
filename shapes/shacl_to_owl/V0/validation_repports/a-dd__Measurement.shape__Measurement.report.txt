@@ -1,0 +1,10 @@
+# Shape file:  a-dd__Measurement.shape.ttl
+# NodeShape:   https://w3id.org/arco/ontology/denotative-description/MeasurementShape
+# Target class: https://w3id.org/arco/ontology/denotative-description/Measurement
+# Instances:   5805
+# Sub-data triples (CBD): 34850
+# Conforms:    True
+
+Validation Report
+Conforms: True
+

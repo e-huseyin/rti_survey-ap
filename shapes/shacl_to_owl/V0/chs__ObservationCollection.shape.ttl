@@ -1,0 +1,19 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+chs:ObservationCollectionShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A structured aggregation of observations belonging to the same survey and contributing to a common analytical outcome. Example: the set of images acquired for an RTI dataset."@en,
+        "An ObservationCollection groups related observations; as a Collection (DOLCE UL) it is an entity whose members are united by a common criterion."@en ;
+    sh:name "Observation Collection"@en ;
+    sh:property [ sh:class chs:CulturalHeritageSurvey ;
+            sh:description "Relates an observation collection to the survey it belongs to."@en ;
+            sh:name "is observation collection of"@en ;
+            sh:path chs:isObservationCollectionOf ],
+        [ sh:class chs:Observation ;
+            sh:description "Relates an observation collection to the observations that compose it."@en ;
+            sh:name "has member"@en ;
+            sh:path chs:hasMember ] ;
+    sh:targetClass chs:ObservationCollection .
+

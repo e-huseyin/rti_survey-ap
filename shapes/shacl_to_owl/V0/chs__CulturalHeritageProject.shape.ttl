@@ -1,0 +1,15 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+chs:CulturalHeritageProjectShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A research initiative aimed at studying or documenting cultural properties through structured survey activities. Example: a project documenting rock art panels in Valtellina."@en ;
+    sh:name "Cultural Heritage Project"@en ;
+    sh:property [ sh:class chs:CulturalHeritageSurvey ;
+            sh:description "Relates a project to the surveys conducted within it."@en ;
+            sh:minCount 1 ;
+            sh:name "has survey"@en ;
+            sh:path chs:hasSurvey ] ;
+    sh:targetClass chs:CulturalHeritageProject .
+

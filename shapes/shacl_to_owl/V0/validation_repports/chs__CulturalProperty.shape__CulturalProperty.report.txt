@@ -1,0 +1,1 @@
+No instances of http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalProperty found in rupe-magna-final.ttl — validation skipped.

@@ -1,0 +1,18 @@
+# CQ2 — Which method or investigation technique was adopted in a specific
+#        survey or investigation activity?
+#
+# Expected result: survey label + method label
+# Test dataset:    data/examples/
+# Ontology:        patterns/chs-odp.owl
+
+PREFIX chs:  <http://ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?surveyLabel ?methodLabel
+WHERE {
+    ?survey  a chs:CulturalHeritageSurvey ;
+             rdfs:label     ?surveyLabel ;
+             chs:usesMethod ?method .
+    ?method  rdfs:label     ?methodLabel .
+}
+ORDER BY ?surveyLabel

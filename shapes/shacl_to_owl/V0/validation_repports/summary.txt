@@ -1,0 +1,23 @@
+# Validation summary
+data: C:\Users\doccr\Desktop\OntologyTest\CHS-project-ontology\data\examples\rupe-magna-final.ttl
+shapes_dir: C:\Users\doccr\Desktop\OntologyTest\CHS-project-ontology\shapes\OntoBased
+
+[CONFORM] a-cd__PhotoInterpretationRendering.shape.ttl  targetClass=PhotoInterpretationRendering  instances=24  sub_triples=430
+[CONFORM] a-dd__Measurement.shape.ttl  targetClass=Measurement  instances=5805  sub_triples=34850
+[EMPTY ] chs__Claim.shape.ttl  targetClass=http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Claim  (no instances in data)
+[EMPTY ] chs__CulturalHeritageProject.shape.ttl  targetClass=http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalHeritageProject  (no instances in data)
+[VIOLATE] chs__CulturalHeritageSurvey.shape.ttl  targetClass=CulturalHeritageSurvey  instances=24  sub_triples=430
+[EMPTY ] chs__CulturalProperty.shape.ttl  targetClass=http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalProperty  (no instances in data)
+[EMPTY ] chs__Equipment.shape.ttl  targetClass=http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Equipment  (no instances in data)
+[VIOLATE] chs__EquipmentConfiguration.shape.ttl  targetClass=EquipmentConfiguration  instances=24  sub_triples=197
+[EMPTY ] chs__FeatureOfInterest.shape.ttl  targetClass=http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#FeatureOfInterest  (no instances in data)
+[EMPTY ] chs__Interpretation.shape.ttl  targetClass=http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Interpretation  (no instances in data)
+[VIOLATE] chs__Observation.shape.ttl  targetClass=Observation  instances=1137  sub_triples=13677
+[CONFORM] chs__ObservationCollection.shape.ttl  targetClass=ObservationCollection  instances=24  sub_triples=3496
+[CONFORM] chs__Result.shape.ttl  targetClass=Result  instances=2274  sub_triples=32016
+[EMPTY ] chs__Sample.shape.ttl  targetClass=http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Sample  (no instances in data)
+[EMPTY ] chs__Sampling.shape.ttl  targetClass=http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Sampling  (no instances in data)
+[VIOLATE] dcat__Distribution.shape.ttl  targetClass=Distribution  instances=54  sub_triples=356
+[EMPTY ] e-rih__ObservableProperty.shape.ttl  targetClass=https://w3id.org/e-rihs-it/ontology/cultural-heritage/ObservableProperty  (no instances in data)
+[CONFORM] foaf__Person.shape.ttl  targetClass=Person  instances=1  sub_triples=11
+[CONFORM] geo__Geometry.shape.ttl  targetClass=Geometry  instances=6  sub_triples=12

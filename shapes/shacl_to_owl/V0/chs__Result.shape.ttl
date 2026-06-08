@@ -1,0 +1,14 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+chs:ResultShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Data produced by an observation activity. Example: a raw image file produced by a camera capture."@en ;
+    sh:name "Result"@en ;
+    sh:property [ sh:class chs:Observation ;
+            sh:description "Relates a result to the observation that generated it."@en ;
+            sh:name "is result of"@en ;
+            sh:path chs:isResultOf ] ;
+    sh:targetClass chs:Result .
+

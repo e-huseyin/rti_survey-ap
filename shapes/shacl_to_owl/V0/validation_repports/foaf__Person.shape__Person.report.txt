@@ -1,0 +1,10 @@
+# Shape file:  foaf__Person.shape.ttl
+# NodeShape:   http://xmlns.com/foaf/0.1/PersonShape
+# Target class: http://xmlns.com/foaf/0.1/Person
+# Instances:   1
+# Sub-data triples (CBD): 11
+# Conforms:    True
+
+Validation Report
+Conforms: True
+

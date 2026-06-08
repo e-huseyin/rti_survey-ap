@@ -1,0 +1,13 @@
+@prefix a-dd: <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+a-dd:MeasurementShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A single quantitative acquisition parameter within an equipment configuration (e.g., ISO = 250, f-number = 8, exposure = 0.167 s). Linked from rm:SurveyEquipmentConfiguration via a-dd:hasMeasurement."@en ;
+    sh:property [ sh:class a-dd:MeasurementType ;
+            sh:description "Relates a a-dd:Measurement individual to the a-dd:MeasurementType individual that classifies it (e.g., ISO sensitivity, f-number, exposure time). Object-property counterpart of a-dd:measurementType."@en ;
+            sh:name "has measurement type"@en ;
+            sh:path a-dd:hasMeasurementType ] ;
+    sh:targetClass a-dd:Measurement .
+

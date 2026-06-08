@@ -1,0 +1,740 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-08> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-28> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-28->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-20> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-20->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-04> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-04->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-18> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-18->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-21> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-21->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-20> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-10> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-36> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-36->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-05> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-05->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-37> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-33> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-23> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-26> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-26->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-34> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-34->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-40> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-40->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-18> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-18->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-26> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-34> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-40> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-25> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-22> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-33> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-33->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-39> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-08> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-21> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-21->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-33> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-35> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-37> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-37->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-10> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-10->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-09> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-09->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-06> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-35> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-35->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-28> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-28->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-22> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-22->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-25> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-25->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-34> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-28> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-40> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-39> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-39->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-25> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-25->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-18> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-06> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-07> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-38> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-38->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-23> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-23->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-22> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-22->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-05> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-05->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-37> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-37->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-04> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-04->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-20> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-38> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-40> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-40->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-36> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-28> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-34> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-34->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-09> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-39> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-39->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-17> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-17->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-38> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-38->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-07> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-07->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-17> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-26> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-04> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-33> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-33->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-26> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-26->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-05> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-23> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-09> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-09->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-20> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-20->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-35> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-36> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-18> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-25> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-10> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-39> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-08> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-08->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-36> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-36->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-22> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-35> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-35->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-06> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-06->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-10> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-10->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-06> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-06->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-37> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-07> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-04> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-08> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-08->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-38> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-07> ;
+            sh:resultMessage "More than 1 values on rm-econf:RTI-07->chs:usesEquipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-21> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-17> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-17->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-21> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-09> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/rti-dome> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-17> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-05> ;
+            sh:resultMessage "Value does not have class chs:Equipment" ;
+            sh:resultPath chs:usesEquipment ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b1 ;
+            sh:value <https://w3id.org/rupemagna/resource/equipment/fujifilm-xs20> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/equipment-config/RTI-23> ;
+            sh:resultMessage "Less than 1 values on rm-econf:RTI-23->chs:isEquipmentConfigurationOf" ;
+            sh:resultPath chs:isEquipmentConfigurationOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n76aaa96dbaa0429f9485e27a2eff0387b2 ] .
+
+_:n76aaa96dbaa0429f9485e27a2eff0387b2 sh:class chs:CulturalHeritageSurvey ;
+    sh:description "Relates an equipment configuration to the survey where it is used."@en ;
+    sh:minCount 1 ;
+    sh:name "is equipment configuration of"@en ;
+    sh:path chs:isEquipmentConfigurationOf .
+
+_:n76aaa96dbaa0429f9485e27a2eff0387b1 sh:class chs:Equipment ;
+    sh:description "Relates an equipment configuration to the equipment involved."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "uses equipment"@en ;
+    sh:path chs:usesEquipment .
+

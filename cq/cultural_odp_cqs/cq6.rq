@@ -1,0 +1,23 @@
+# CQ6 — What interpretations or claims are supported by the observations
+#        produced during a survey?
+#
+# Expected result: observation label + interpretation label + claim label
+# Test dataset:    data/examples/
+# Ontology:        patterns/chs-odp.owl
+
+PREFIX chs:  <http://ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?observationLabel ?interpretationLabel ?claimLabel
+WHERE {
+    ?interpretation a chs:Interpretation ;
+                    rdfs:label          ?interpretationLabel ;
+                    chs:basedOn         ?observation .
+    ?observation    rdfs:label          ?observationLabel .
+
+    OPTIONAL {
+        ?interpretation chs:supports ?claim .
+        ?claim          rdfs:label   ?claimLabel .
+    }
+}
+ORDER BY ?observationLabel

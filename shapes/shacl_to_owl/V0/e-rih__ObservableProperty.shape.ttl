@@ -1,0 +1,15 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix e-rih: <https://w3id.org/e-rihs-it/ontology/cultural-heritage/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e-rih:ObservablePropertyShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A property or attribute of a feature of interest that an observation aims to measure or describe. For example, the colour of a manuscript miniature."@en,
+        "Observable Property"@en ;
+    sh:property [ sh:class chs:Observation ;
+            sh:description "Relates an observable property to the observation in which it is investigated."@en ;
+            sh:name "is observable property of"@en ;
+            sh:path e-rih:isObservablePropertyOf ] ;
+    sh:targetClass e-rih:ObservableProperty .
+

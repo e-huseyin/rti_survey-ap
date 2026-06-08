@@ -1,0 +1,23 @@
+# CQ4 — Which experts participated in the survey or investigation activity,
+#        and with which roles?
+#
+# Expected result: survey label + agent name + role label
+# Test dataset:    data/examples/
+# Ontology:        patterns/chs-odp.owl + ArCo core (core:AgentRole)
+
+PREFIX chs:    <http://ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX core:   <https://w3id.org/italia/onto/core/>
+PREFIX roapit: <https://w3id.org/italia/onto/RO/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?surveyLabel ?agentLabel ?roleLabel
+WHERE {
+    ?survey    a chs:CulturalHeritageSurvey ;
+               rdfs:label          ?surveyLabel ;
+               core:hasAgentRole   ?agentRole .
+    ?agentRole core:isRoleOf       ?agent ;
+               core:withRole       ?role .
+    ?agent     rdfs:label          ?agentLabel .
+    ?role      rdfs:label          ?roleLabel .
+}
+ORDER BY ?surveyLabel ?agentLabel

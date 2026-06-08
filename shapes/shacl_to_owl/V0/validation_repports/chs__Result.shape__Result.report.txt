@@ -1,0 +1,10 @@
+# Shape file:  chs__Result.shape.ttl
+# NodeShape:   http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#ResultShape
+# Target class: http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Result
+# Instances:   2274
+# Sub-data triples (CBD): 32016
+# Conforms:    True
+
+Validation Report
+Conforms: True
+

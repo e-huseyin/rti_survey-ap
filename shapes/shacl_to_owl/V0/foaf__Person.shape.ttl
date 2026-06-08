@@ -1,0 +1,20 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+foaf:PersonShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A human being. Used to type the survey agent alongside core:Agent. Carries foaf:name, foaf:mbox, foaf:page, and schema:identifier."@en ;
+    sh:name "Person"@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "The full name of a person (e.g., 'Hüseyin Erdoğan')."@en ;
+            sh:name "name"@en ;
+            sh:path foaf:name ],
+        [ sh:description "The primary email address of a person, expressed as a mailto: URI."@en ;
+            sh:name "mbox"@en ;
+            sh:path foaf:mbox ],
+        [ sh:description "A web page or profile document about the person (e.g., an institutional or ORCID profile page)."@en ;
+            sh:name "page"@en ;
+            sh:path foaf:page ] ;
+    sh:targetClass foaf:Person .
+

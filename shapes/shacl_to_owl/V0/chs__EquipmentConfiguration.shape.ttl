@@ -1,0 +1,22 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+chs:EquipmentConfigurationShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "An EquipmentConfiguration is aligned to a-cd:MeasurementCollection (ArCo denotative-description module), which groups measurement values describing a technical setup."@en,
+        "The arrangement and parameterization of equipment used during a survey or observation. Example: camera positioned at fixed distance with calibrated lighting."@en ;
+    sh:name "Equipment Configuration"@en ;
+    sh:property [ sh:class chs:Equipment ;
+            sh:description "Relates an equipment configuration to the equipment involved."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "uses equipment"@en ;
+            sh:path chs:usesEquipment ],
+        [ sh:class chs:CulturalHeritageSurvey ;
+            sh:description "Relates an equipment configuration to the survey where it is used."@en ;
+            sh:minCount 1 ;
+            sh:name "is equipment configuration of"@en ;
+            sh:path chs:isEquipmentConfigurationOf ] ;
+    sh:targetClass chs:EquipmentConfiguration .
+

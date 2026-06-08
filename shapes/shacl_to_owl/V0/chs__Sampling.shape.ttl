@@ -1,0 +1,19 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+chs:SamplingShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "An activity producing material samples from a cultural property. Example: extracting a pigment fragment for laboratory analysis."@en ;
+    sh:name "Sampling"@en ;
+    sh:property [ sh:class chs:CulturalHeritageSurvey ;
+            sh:description "Relates a sampling activity to the survey in which it is performed."@en ;
+            sh:name "is sampling of"@en ;
+            sh:path chs:isSamplingOf ],
+        [ sh:class chs:Sample ;
+            sh:description "Relates a sampling activity to the samples it produces."@en ;
+            sh:minCount 1 ;
+            sh:name "produces"@en ;
+            sh:path chs:produces ] ;
+    sh:targetClass chs:Sampling .
+

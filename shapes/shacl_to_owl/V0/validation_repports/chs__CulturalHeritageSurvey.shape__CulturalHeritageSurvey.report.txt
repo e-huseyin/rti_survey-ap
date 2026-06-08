@@ -1,0 +1,443 @@
+# Shape file:  chs__CulturalHeritageSurvey.shape.ttl
+# NodeShape:   http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalHeritageSurveyShape
+# Target class: http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalHeritageSurvey
+# Instances:   24
+# Sub-data triples (CBD): 430
+# Conforms:    False
+
+Validation Report
+Conforms: False
+Results (72):
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-04
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-04->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-05
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-05->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-06
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-06->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-07
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-07->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-08
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-08->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-09
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-09->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-10
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-10->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-17
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-17->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-18
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-18->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-20
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-20->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-21
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-21->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-22
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-22->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-23
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-23->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-25
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-25->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-26
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-26->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-28
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-28->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-33
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-33->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-34
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-34->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-35
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-35->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-36
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-36->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-37
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-37->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-38
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-38->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-39
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-39->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:CulturalProperty ; sh:description Literal("Relates a survey to the project that includes it.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("is survey of") ; sh:path chs:isSurveyOf ]
+	Focus Node: rm-survey:RTI-40
+	Result Path: chs:isSurveyOf
+	Message: Less than 1 values on rm-survey:RTI-40->chs:isSurveyOf
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-04
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-04->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-05
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-05->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-06
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-06->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-07
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-07->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-08
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-08->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-09
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-09->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-10
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-10->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-17
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-17->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-18
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-18->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-20
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-20->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-21
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-21->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-22
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-22->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-23
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-23->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-25
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-25->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-26
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-26->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-28
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-28->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-33
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-33->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-34
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-34->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-35
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-35->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-36
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-36->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-37
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-37->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-38
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-38->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-39
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-39->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Interpretation ; sh:description Literal("Relates a survey, an observation, or a collection of observations to an interpretation.", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:name Literal("has interpretation", lang=en) ; sh:path chs:hasInterpretation ]
+	Focus Node: rm-survey:RTI-40
+	Result Path: chs:hasInterpretation
+	Message: Less than 1 values on rm-survey:RTI-40->chs:hasInterpretation
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-04
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-04->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-05
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-05->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-06
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-06->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-07
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-07->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-08
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-08->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-09
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-09->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-10
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-10->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-17
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-17->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-18
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-18->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-20
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-20->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-21
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-21->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-22
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-22->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-23
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-23->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-25
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-25->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-26
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-26->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-28
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-28->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-33
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-33->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-34
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-34->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-35
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-35->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-36
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-36->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-37
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-37->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-38
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-38->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-39
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-39->chs:usesMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class chs:Method ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path chs:usesMethod ]
+	Focus Node: rm-survey:RTI-40
+	Result Path: chs:usesMethod
+	Message: Less than 1 values on rm-survey:RTI-40->chs:usesMethod
+

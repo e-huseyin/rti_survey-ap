@@ -1,0 +1,43 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix e-rih: <https://w3id.org/e-rihs-it/ontology/cultural-heritage/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+chs:ObservationShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A data acquisition event targeting a feature of interest. Observations generate raw results and do not include interpretative reasoning. Example: a single RTI image capture."@en,
+        "An Observation is also aligned to crm:E16_Measurement (CIDOC-CRM), the class for activities that produce quantitative or qualitative recorded values."@en,
+        "An Observation is also aligned to crmsci:S4_Observation (CRMsci), the class modelling scientific observation activities."@en,
+        "An Observation is an empirical event; as a Situation (DOLCE UL) it is a setting that satisfies a description."@en ;
+    sh:name "Observation"@en ;
+    sh:property [ sh:class chs:FeatureOfInterest ;
+            sh:description "Relates an observation to the feature it targets."@en ;
+            sh:maxCount 1 ;
+            sh:name "has feature of interest"@en ;
+            sh:path chs:hasFeatureOfInterest ],
+        [ sh:class e-rih:ObservableProperty ;
+            sh:description "Relates an observation to the property of the feature of interest that is being investigated."@en ;
+            sh:name "has observable property"@en ;
+            sh:path e-rih:hasObservableProperty ],
+        [ sh:class e-rih:ObservableProperty ;
+            sh:maxCount 1 ;
+            sh:path chs:hasObervableProperty ],
+        [ sh:class chs:Method ;
+            sh:minCount 1 ;
+            sh:path chs:usesMethod ],
+        [ sh:class chs:ObservationCollection ;
+            sh:description "Relates an observation to the collection it belongs to."@en ;
+            sh:minCount 1 ;
+            sh:name "is member of"@en ;
+            sh:path chs:isMemberOf ],
+        [ sh:class chs:Result ;
+            sh:description "Relates an observation to the data it produces."@en ;
+            sh:minCount 1 ;
+            sh:name "has result"@en ;
+            sh:path chs:hasResult ],
+        [ sh:class chs:CulturalHeritageSurvey ;
+            sh:description "Relates an observation to the survey it belongs to."@en ;
+            sh:name "is observation of"@en ;
+            sh:path chs:isObservationOf ] ;
+    sh:targetClass chs:Observation .
+

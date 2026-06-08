@@ -1,0 +1,527 @@
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-22> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-22->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-26> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-26->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-18> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-18->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-38> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-38->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-09> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-09->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-04> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-04->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-06> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-06->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-25> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-25->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-23> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-23->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-20> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-20->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-38> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-38->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-08> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-08->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-08> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-08->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-08> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-08->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-38> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-38->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-04> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-04->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-33> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-33->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-26> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-26->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-20> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-20->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-23> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-23->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-33> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-33->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-21> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-21->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-04> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-04->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-28> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-28->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-40> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-40->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-36> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-36->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-40> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-40->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-33> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-33->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-35> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-35->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-40> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-40->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-10> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-10->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-07> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-07->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-17> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-17->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-20> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-20->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-39> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-39->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-34> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-34->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-10> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-10->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-39> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-39->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-36> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-36->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-35> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-35->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-18> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-18->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-34> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-34->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-21> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-21->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-07> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-07->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-25> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-25->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-34> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-34->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-10> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-10->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-37> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-37->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-28> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-28->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-22> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-22->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-22> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-22->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-18> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-18->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-06> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-06->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-17> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-17->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-21> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-21->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-36> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-36->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-07> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-07->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-28> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-28->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-39> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-39->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-09> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-09->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-37> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-37->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-06> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-06->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-17> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-17->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-23> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-23->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-05> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-05->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-05> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-05->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-25> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-25->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-05> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-05->chs:isSurveyOf" ;
+            sh:resultPath chs:isSurveyOf ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb8 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-09> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-09->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-35> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-35->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-26> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-26->chs:usesMethod" ;
+            sh:resultPath chs:usesMethod ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://w3id.org/rupemagna/resource/survey/RTI-37> ;
+            sh:resultMessage "Less than 1 values on rm-survey:RTI-37->chs:hasInterpretation" ;
+            sh:resultPath chs:hasInterpretation ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:nfbbcbf8f1372407e8f5638ddf32a2becb6 ] .
+
+_:nfbbcbf8f1372407e8f5638ddf32a2becb6 sh:class chs:Interpretation ;
+    sh:description "Relates a survey, an observation, or a collection of observations to an interpretation."@en ;
+    sh:minCount 1 ;
+    sh:name "has interpretation"@en ;
+    sh:path chs:hasInterpretation .
+
+_:nfbbcbf8f1372407e8f5638ddf32a2becb7 sh:class chs:Method ;
+    sh:minCount 1 ;
+    sh:path chs:usesMethod .
+
+_:nfbbcbf8f1372407e8f5638ddf32a2becb8 sh:class chs:CulturalProperty ;
+    sh:description "Relates a survey to the project that includes it." ;
+    sh:minCount 1 ;
+    sh:name "is survey of" ;
+    sh:path chs:isSurveyOf .
+
