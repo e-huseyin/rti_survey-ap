@@ -57,7 +57,10 @@
     <owl:Ontology rdf:about="https://w3id.org/rupemagna/ontology/rti">
         <owl:versionIRI rdf:resource="https://w3id.org/rupemagna/ontology/rti/1.0"/>
 
+         <!-- TOCHECK: WE may keep it -->
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl"/>
+
+         <!-- TOCHECK: We may delete it -->
         <owl:imports rdf:resource="https://w3id.org/arco/ontology/arco/"/>
         <owl:imports rdf:resource="https://w3id.org/arco/ontology/context-description/"/>
         <owl:imports rdf:resource="https://w3id.org/arco/ontology/denotative-description/"/>
@@ -66,6 +69,7 @@
         <owl:imports rdf:resource="http://purl.org/dc/terms/"/>
         <owl:imports rdf:resource="http://xmlns.com/foaf/0.1/"/>
         <owl:imports rdf:resource="http://www.w3.org/2003/01/geo/wgs84_pos#"/>
+
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/ro/roapit.owl"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/ti/tiapit.owl"/>
@@ -85,6 +89,21 @@
         <owl:versionInfo>1.01</owl:versionInfo>
     </owl:Ontology>
 
+    <!-- =================================================================
+     Measurement Units — shared reference individuals
+================================================================== -->
+<!-- muapit:MeasurementUnit -->
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#MeasurementUnit">
+        <rdfs:label xml:lang="en">Measurement Unit</rdfs:label>
+        <rdfs:comment xml:lang="en">6 units: rm-unit:iso-sensitivity, rm-unit:f-stop, rm-unit:second, rm-unit:millimetre, rm-unit:megabyte, rm-unit:pixel.</rdfs:comment>
+    </owl:Class>
+<!-- =================================================================
+     Annotation property declarations for SKOS mappings
+================================================================== -->
+<owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#exactMatch"/>
+<owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch"/>
+<owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#notation"/>
+
 
     <!-- =================================================================
          Annotation properties
@@ -97,7 +116,10 @@
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/created"/>
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/identifier"/>
-
+  <!-- ADDED -->
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#exactMatch"/>
+<owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch"/>
+<owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#notation"/>
   <!-- not sure  -->
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/format"/>
   <!-- Strange  -->
@@ -115,6 +137,107 @@
     <owl:AnnotationProperty rdf:about="https://w3id.org/arco/ontology/context-description/digitalFileName"/>
     <owl:AnnotationProperty rdf:about="https://w3id.org/arco/ontology/context-description/hasCaption"/>
 
+<!-- =================================================================
+     A.5 — MeasurementType reference individuals (7 types)
+     Aligned to the W3C EXIF vocabulary where applicable.
+================================================================== -->
+
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/measurement-type/iso">
+    <rdf:type rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementType"/>
+    <rdfs:label xml:lang="en">ISO sensitivity</rdfs:label>
+    <skos:exactMatch rdf:resource="http://www.w3.org/2003/12/exif/ns#isoSpeedRatings"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/measurement-type/f-number">
+    <rdf:type rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementType"/>
+    <rdfs:label xml:lang="en">f-number (aperture)</rdfs:label>
+    <skos:exactMatch rdf:resource="http://www.w3.org/2003/12/exif/ns#fNumber"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/measurement-type/exposure-time">
+    <rdf:type rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementType"/>
+    <rdfs:label xml:lang="en">exposure time</rdfs:label>
+    <skos:exactMatch rdf:resource="http://www.w3.org/2003/12/exif/ns#exposureTime"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/measurement-type/focal-length">
+    <rdf:type rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementType"/>
+    <rdfs:label xml:lang="en">focal length</rdfs:label>
+    <skos:exactMatch rdf:resource="http://www.w3.org/2003/12/exif/ns#focalLength"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/measurement-type/file-size">
+    <rdf:type rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementType"/>
+    <rdfs:label xml:lang="en">file size</rdfs:label>
+    <rdfs:comment xml:lang="en">Size of the digital file on disk. Not an EXIF property; corresponds informally to schema:contentSize.</rdfs:comment>
+    <!-- TOCHECK: maybe we can find better one -->
+    <skos:exactMatch rdf:resource="https://vocab.getty.edu/aat/300265863"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/measurement-type/image-width">
+    <rdf:type rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementType"/>
+    <rdfs:label xml:lang="en">image width</rdfs:label>
+    <skos:exactMatch rdf:resource="http://www.w3.org/2003/12/exif/ns#imageWidth"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/measurement-type/image-height">
+    <rdf:type rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementType"/>
+    <rdfs:label xml:lang="en">image height</rdfs:label>
+    <skos:exactMatch rdf:resource="http://www.w3.org/2003/12/exif/ns#imageLength"/>
+</owl:NamedIndividual>
+
+<!-- =================================================================
+     A.6 — MeasurementUnit reference individuals (6 units)
+     Aligned to QUDT and OM 2 where applicable.
+================================================================== -->
+<!-- TO CHECK : not sure of it -->
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/unit/iso-sensitivity">
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#MeasurementUnit"/>
+    <rdfs:label xml:lang="en">ISO speed rating</rdfs:label>
+    <skos:notation>ISO</skos:notation>
+    <rdfs:comment xml:lang="en">Dimensionless sensitivity rating per ISO 12232.</rdfs:comment>
+    <skos:closeMatch rdf:resource="http://qudt.org/vocab/unit/UNITLESS"/>
+</owl:NamedIndividual>
+<!-- TO CHECK : not sure of it -->
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/unit/f-stop">
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#MeasurementUnit"/>
+    <rdfs:label xml:lang="en">f-stop</rdfs:label>
+    <skos:notation>f/</skos:notation>
+    <rdfs:comment xml:lang="en">Dimensionless ratio (focal length / aperture diameter). No exact QUDT counterpart.</rdfs:comment>
+    <skos:closeMatch rdf:resource="http://qudt.org/vocab/unit/UNITLESS"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/unit/second">
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#MeasurementUnit"/>
+    <rdfs:label xml:lang="en">second</rdfs:label>
+    <rdfs:label xml:lang="it">secondo</rdfs:label>
+    <skos:notation>s</skos:notation>
+    <skos:exactMatch rdf:resource="http://qudt.org/vocab/unit/SEC"/>
+    <skos:exactMatch rdf:resource="http://www.ontology-of-units-of-measure.org/resource/om-2/second-Time"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/unit/millimetre">
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#MeasurementUnit"/>
+    <rdfs:label xml:lang="en">millimetre</rdfs:label>
+    <rdfs:label xml:lang="it">millimetro</rdfs:label>
+    <skos:notation>mm</skos:notation>
+    <skos:exactMatch rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+    <skos:exactMatch rdf:resource="http://www.ontology-of-units-of-measure.org/resource/om-2/millimetre"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/unit/megabyte">
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#MeasurementUnit"/>
+    <rdfs:label xml:lang="en">megabyte</rdfs:label>
+    <skos:notation>MB</skos:notation>
+    <skos:exactMatch rdf:resource="http://qudt.org/vocab/unit/MegaBYTE"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="https://w3id.org/rupemagna/resource/unit/pixel">
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#MeasurementUnit"/>
+    <rdfs:label xml:lang="en">pixel</rdfs:label>
+    <skos:notation>px</skos:notation>
+    <skos:exactMatch rdf:resource="http://www.ontology-of-units-of-measure.org/resource/om-2/pixel"/>
+</owl:NamedIndividual>
 
     <!-- =================================================================
          Object Properties — CHS-ODP core chain
@@ -122,51 +245,30 @@
 
     <!-- chs:hasSurvey — Project → Survey -->
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#hasSurvey">
-        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalHeritageProject"/>
-        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalHeritageSurvey"/>
-        <rdfs:label xml:lang="en">has survey</rdfs:label>
-        <rdfs:comment xml:lang="en">Links the Rupe Magna RTI project (rm-project:rupe-magna-rti) to each of the 40 RTI acquisition sessions.</rdfs:comment>
-    </owl:ObjectProperty>
+    <!-- TOCHECK: specialize it : Links the Rupe Magna RTI project (rm-project:rupe-magna-rti) to each of the 40 RTI acquisition sessions. -->
 
     <!-- chs:isSurveyOn — Survey → CulturalProperty (arco:ArchaeologicalProperty) -->
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#isSurveyOn">
-        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalHeritageSurvey"/>
-        <rdfs:range rdf:resource="https://w3id.org/arco/ontology/arco/ArchaeologicalProperty"/>
-        <rdfs:label xml:lang="en">is survey on</rdfs:label>
-        <rdfs:comment xml:lang="en">Links the RTI survey to its archaeological subject. Each survey targets exactly two ArchaeologicalProperty instances: the specific rock art figure (rm-fig:FXX) and the overall site (rm-site:rupe-magna).</rdfs:comment>
-    </owl:ObjectProperty>
+    <!-- TOCHECK: specialize it : Links the RTI survey to its archaeological subject. Each survey targets exactly two ArchaeologicalProperty instances: the specific rock art figure (rm-fig:FXX) and the overall site (rm-site:rupe-magna). -->
 
     <!-- chs:usesEquipmentConfiguration — Survey → EquipmentConfiguration -->
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#usesEquipmentConfiguration">
-        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalHeritageSurvey"/>
-        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#EquipmentConfiguration"/>
-        <rdfs:label xml:lang="en">uses equipment configuration</rdfs:label>
-        <rdfs:comment xml:lang="en">Links the RTI survey to the EquipmentConfiguration recording the RTI dome, camera body, and exposure settings for that session.</rdfs:comment>
-    </owl:ObjectProperty>
+
+    <!-- TOCHECK: specialize it : Links the RTI survey to the EquipmentConfiguration recording the RTI dome, camera body, and exposure settings for that session. -->
 
     <!-- chs:usesEquipment — EquipmentConfiguration → Hardware -->
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#usesEquipment">
-        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#EquipmentConfiguration"/>
-        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Hardware"/>
-        <rdfs:label xml:lang="en">uses equipment</rdfs:label>
-        <rdfs:comment xml:lang="en">Each EquipmentConfiguration references exactly two Hardware items: the custom RTI dome (rm-equip:rti-dome) and the Fujifilm X-S20 camera body (rm-equip:fujifilm-xs20).</rdfs:comment>
-    </owl:ObjectProperty>
+    <!-- TOCHECK: specialize it : Each EquipmentConfiguration references exactly two Hardware items: the custom RTI dome (rm-equip:rti-dome) and the Fujifilm X-S20 camera body (rm-equip:fujifilm-xs20). -->
 
     <!-- chs:hasObservationCollection — Survey → ObservationCollection -->
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#hasObservationCollection">
-        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalHeritageSurvey"/>
-        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#ObservationCollection"/>
-        <rdfs:label xml:lang="en">has observation collection</rdfs:label>
-        <rdfs:comment xml:lang="en">Each RTI session produces exactly one ObservationCollection of 48 Observations — one per LED position (6 elevation tiers × 8 azimuth positions).</rdfs:comment>
-    </owl:ObjectProperty>
+    <!-- TOCHECK:    Each RTI session produces exactly one ObservationCollection of 48 Observations — one per LED position (6 elevation tiers × 8 azimuth positions). -->
+
 
     <!-- chs:hasMember — ObservationCollection → Observation -->
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#hasMember">
-        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#ObservationCollection"/>
-        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Observation"/>
-        <rdfs:label xml:lang="en">has member</rdfs:label>
-        <rdfs:comment xml:lang="en">Links an ObservationCollection to its 48 constituent Observations.</rdfs:comment>
-    </owl:ObjectProperty>
+        <!-- TOCHECK:   Links an ObservationCollection to its 48 constituent Observations. -->
+
 
     <!-- chs:hasFeatureOfInterest — Observation → FeatureOfInterest (arco:ArchaeologicalProperty) -->
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#hasFeatureOfInterest">
@@ -207,6 +309,7 @@
     </owl:ObjectProperty>
 
     <!-- a-dd:hasMeasurement -->
+    <!-- REPLACE BY <owl:ObjectProperty rdf:about="https://w3id.org/arco/ontology/denotative-description/hasMeasurement"/> -->
     <owl:ObjectProperty rdf:about="https://w3id.org/arco/ontology/denotative-description/hasMeasurement">
         <rdfs:domain rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementCollection"/>
         <rdfs:range rdf:resource="https://w3id.org/arco/ontology/denotative-description/Measurement"/>
@@ -214,6 +317,7 @@
     </owl:ObjectProperty>
 
     <!-- a-dd:measurementType -->
+    <!-- REPLACE BY <owl:ObjectProperty rdf:about="https://w3id.org/arco/ontology/denotative-description/measurementType"/> -->
     <owl:ObjectProperty rdf:about="https://w3id.org/arco/ontology/denotative-description/measurementType">
         <rdfs:domain rdf:resource="https://w3id.org/arco/ontology/denotative-description/Measurement"/>
         <rdfs:range rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementType"/>
@@ -221,6 +325,7 @@
     </owl:ObjectProperty>
 
     <!-- muapit:hasMeasurementUnit -->
+    <!-- REPLACE BY <owl:ObjectProperty rdf:about="https://w3id.org/arco/ontology/denotative-description/measurementType"/> -->
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#hasMeasurementUnit">
         <rdfs:domain rdf:resource="https://w3id.org/arco/ontology/denotative-description/Measurement"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#MeasurementUnit"/>
@@ -291,7 +396,7 @@
         <rdfs:label xml:lang="en">is part of</rdfs:label>
         <rdfs:comment xml:lang="en">Links each rock art figure (rm-fig:F01–F11) to rm-site:rupe-magna.</rdfs:comment>
     </owl:ObjectProperty>
-
+    <!-- TOCHECK -->
     <!-- schema:identifier (ORCID) -->
     <owl:ObjectProperty rdf:about="https://schema.org/identifier">
         <rdfs:domain rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
@@ -404,11 +509,14 @@
         <rdfs:comment xml:lang="en">The top-level research project. One instance: rm-project:rupe-magna-rti, grouping all 40 RTI acquisition sessions at Rupe Magna via chs:hasSurvey.</rdfs:comment>
     </owl:Class>
 
+    <!-- TOCHECK: TO MOVE IN SHACL -->
     <!-- chs:CulturalHeritageSurvey -->
     <owl:Class rdf:about="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalHeritageSurvey">
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#usesEquipmentConfiguration"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
                 <owl:onClass rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#EquipmentConfiguration"/>
             </owl:Restriction>
@@ -416,6 +524,8 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#hasObservationCollection"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
                 <owl:onClass rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#ObservationCollection"/>
             </owl:Restriction>
@@ -423,6 +533,8 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#isSurveyOn"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
                 <owl:onClass rdf:resource="https://w3id.org/arco/ontology/arco/ArchaeologicalProperty"/>
             </owl:Restriction>
@@ -430,6 +542,8 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/arco/ontology/core/hasAgentRole"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
                 <owl:onClass rdf:resource="https://w3id.org/arco/ontology/core/AgentRole"/>
             </owl:Restriction>
@@ -443,6 +557,8 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#usesEquipment"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:qualifiedCardinality>
                 <owl:onClass rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Hardware"/>
             </owl:Restriction>
@@ -450,6 +566,8 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/arco/ontology/denotative-description/hasMeasurementCollection"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
                 <owl:onClass rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementCollection"/>
             </owl:Restriction>
@@ -469,6 +587,8 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#hasMember"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">48</owl:qualifiedCardinality>
                 <owl:onClass rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Observation"/>
             </owl:Restriction>
@@ -482,6 +602,8 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#hasFeatureOfInterest"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
                 <owl:onClass rdf:resource="https://w3id.org/arco/ontology/arco/ArchaeologicalProperty"/>
             </owl:Restriction>
@@ -489,6 +611,8 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#hasResult"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:qualifiedCardinality>
                 <owl:onClass rdf:resource="https://w3id.org/arco/ontology/context-description/PhotographicDocumentation"/>
             </owl:Restriction>
@@ -504,6 +628,7 @@
     </owl:Class>
 
     <!-- a-cd:PhotographicDocumentation — subclass of chs:Result -->
+    <!-- TOCHECK: TO THE DATA ? -->
     <owl:Class rdf:about="https://w3id.org/arco/ontology/context-description/PhotographicDocumentation">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Result"/>
         <rdfs:subClassOf>
@@ -521,6 +646,8 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.org/dc/terms/isPartOf"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
                 <owl:onClass rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
             </owl:Restriction>
@@ -546,6 +673,8 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.w3.org/ns/dcat#distribution"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minCardinality>
             </owl:Restriction>
         </rdfs:subClassOf>
@@ -594,6 +723,8 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/arco/ontology/denotative-description/measurementType"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
                 <owl:onClass rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementType"/>
             </owl:Restriction>
@@ -601,6 +732,8 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#hasMeasurementUnit"/>
+
+            <!-- TOCHECK: TO MOVE IN SHACL -->
                 <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
                 <owl:onClass rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#MeasurementUnit"/>
             </owl:Restriction>
@@ -615,10 +748,6 @@
         <rdfs:comment xml:lang="en">7 types: rm-mtype:iso, rm-mtype:f-number, rm-mtype:exposure-time, rm-mtype:focal-length, rm-mtype:file-size, rm-mtype:image-width, rm-mtype:image-height.</rdfs:comment>
     </owl:Class>
 
-    <!-- muapit:MeasurementUnit -->
-    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#MeasurementUnit">
-        <rdfs:label xml:lang="en">Measurement Unit</rdfs:label>
-        <rdfs:comment xml:lang="en">6 units: rm-unit:iso-sensitivity, rm-unit:f-stop, rm-unit:second, rm-unit:millimetre, rm-unit:megabyte, rm-unit:pixel.</rdfs:comment>
-    </owl:Class>
+
 
 </rdf:RDF>
