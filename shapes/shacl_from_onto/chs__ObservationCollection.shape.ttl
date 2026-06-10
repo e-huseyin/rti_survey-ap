@@ -1,0 +1,21 @@
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix chs:      <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix rm-shape: <https://w3id.org/rupemagna/shapes/> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+
+#  Generated from ontology/rupemagna-rti-ontology.owl  (iteration 3).
+#  The owl:qualifiedCardinality restriction on chs:ObservationCollection
+#  (hasMember = 48 Observation) was removed from the OWL and re-expressed here
+#  (backlog A6). 48 = 6 elevation tiers × 8 azimuth LED positions.
+
+rm-shape:ObservationCollectionShape
+    a sh:NodeShape ;
+    sh:targetClass chs:ObservationCollection ;
+    rdfs:comment "Holds the 48 observations of one RTI session. Constraint moved here from the OWL ontology." ;
+
+    sh:property [
+        sh:path chs:hasMember ;
+        sh:qualifiedValueShape [ sh:class chs:Observation ] ;
+        sh:qualifiedMinCount 48 ;
+        sh:qualifiedMaxCount 48 ;
+        sh:message "An ObservationCollection must have exactly 48 chs:Observation members." ] .

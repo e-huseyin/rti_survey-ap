@@ -525,28 +525,15 @@
         <rdfs:comment xml:lang="en">One RTI photographic survey session. URI pattern: rm-survey:{sessionID}. Carries tiapit:startTime / tiapit:endTime (xsd:date), links to EquipmentConfiguration, ObservationCollection, AgentRole, and both the target figure and the site via chs:isSurveyOf. Cardinality and target constraints are validated in SHACL.</rdfs:comment>
     </owl:Class>
 
-    <!-- chs:EquipmentConfiguration -->
+    <!-- chs:EquipmentConfiguration
+         ITERATION 2: the two qualifiedCardinality restrictions (usesEquipment = 2 Hardware,
+         hasMeasurementCollection = 1) were moved to SHACL in
+         shapes/shacl_from_onto/chs__EquipmentConfiguration.shape.ttl (backlog A6). The
+         usesEquipment maxCount generator bug (Fix G) is corrected to 2 there, and the two
+         hardware items are pinned to the dome + camera. -->
     <owl:Class rdf:about="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#EquipmentConfiguration">
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#usesEquipment"/>
-
-            <!-- TOCHECK: TO MOVE IN SHACL -->
-                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:qualifiedCardinality>
-                <owl:onClass rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Hardware"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/arco/ontology/denotative-description/hasMeasurementCollection"/>
-
-            <!-- TOCHECK: TO MOVE IN SHACL -->
-                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-                <owl:onClass rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementCollection"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
         <rdfs:label xml:lang="en">Equipment Configuration</rdfs:label>
-        <rdfs:comment xml:lang="en">Records hardware and camera exposure settings for one RTI session. URI pattern: rm-econf:{sessionID}. Two Hardware items (dome + camera) and one MeasurementCollection grouping ISO, aperture, shutter speed, focal length.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Records hardware and camera exposure settings for one RTI session. URI pattern: rm-econf:{sessionID}. Two Hardware items (dome + camera) and one MeasurementCollection grouping ISO, aperture, shutter speed, focal length. Cardinality constraints validated in SHACL.</rdfs:comment>
     </owl:Class>
 
     <!-- chs:Hardware -->
@@ -555,43 +542,21 @@
         <rdfs:comment xml:lang="en">Two shared instances: rm-equip:rti-dome (custom hemispherical dome, 460 mm, 48 LEDs, 6 tiers) and rm-equip:fujifilm-xs20 (APS-C mirrorless camera with XF 16–55 mm f/2.8 lens).</rdfs:comment>
     </owl:Class>
 
-    <!-- chs:ObservationCollection -->
+    <!-- chs:ObservationCollection
+         ITERATION 3: the hasMember = 48 qualifiedCardinality restriction was moved to SHACL
+         in shapes/shacl_from_onto/chs__ObservationCollection.shape.ttl (backlog A6). -->
     <owl:Class rdf:about="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#ObservationCollection">
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#hasMember"/>
-
-            <!-- TOCHECK: TO MOVE IN SHACL -->
-                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">48</owl:qualifiedCardinality>
-                <owl:onClass rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Observation"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
         <rdfs:label xml:lang="en">Observation Collection</rdfs:label>
-        <rdfs:comment xml:lang="en">Contains exactly 48 Observations for one RTI session. URI pattern: rm-ocoll:{sessionID}.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Contains exactly 48 Observations for one RTI session. URI pattern: rm-ocoll:{sessionID}. Cardinality validated in SHACL.</rdfs:comment>
     </owl:Class>
 
-    <!-- chs:Observation -->
+    <!-- chs:Observation
+         ITERATION 3: the two qualifiedCardinality restrictions (hasFeatureOfInterest = 1,
+         hasResult = 2) were moved to SHACL in
+         shapes/shacl_from_onto/chs__Observation.shape.ttl (backlog A6). -->
     <owl:Class rdf:about="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Observation">
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#hasFeatureOfInterest"/>
-
-            <!-- TOCHECK: TO MOVE IN SHACL -->
-                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-                <owl:onClass rdf:resource="https://w3id.org/arco/ontology/arco/ArchaeologicalProperty"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#hasResult"/>
-
-            <!-- TOCHECK: TO MOVE IN SHACL -->
-                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:qualifiedCardinality>
-                <owl:onClass rdf:resource="https://w3id.org/arco/ontology/context-description/PhotographicDocumentation"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
         <rdfs:label xml:lang="en">Observation (single LED exposure)</rdfs:label>
-        <rdfs:comment xml:lang="en">One camera exposure under a single LED. URI pattern: rm-obs:{basename}. Two Results: processed JPEG export and RAF raw file.</rdfs:comment>
+        <rdfs:comment xml:lang="en">One camera exposure under a single LED. URI pattern: rm-obs:{basename}. Two Results: processed JPEG export and RAF raw file. Cardinality constraints validated in SHACL.</rdfs:comment>
     </owl:Class>
 
     <!-- chs:Result -->
@@ -600,59 +565,26 @@
         <rdfs:comment xml:lang="en">Co-type on every PhotographicDocumentation, marking it as the output of a survey Observation.</rdfs:comment>
     </owl:Class>
 
-    <!-- a-cd:PhotographicDocumentation — subclass of chs:Result -->
-    <!-- TOCHECK: TO THE DATA ? -->
+    <!-- a-cd:PhotographicDocumentation — subclass of chs:Result
+         ITERATION 3: the owl:hasValue restrictions (creator → huseyin-erdogan, rights → CC-BY)
+         and the isPartOf = 1 cardinality were moved to SHACL in
+         shapes/shacl_from_onto/a-cd__PhotographicDocumentation.shape.ttl (A5 fixed values +
+         A6 cardinality); fixed values are asserted at the instance level. The
+         rdfs:subClassOf chs:Result axiom is kept (inference). -->
     <owl:Class rdf:about="https://w3id.org/arco/ontology/context-description/PhotographicDocumentation">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Result"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.org/dc/terms/creator"/>
-                <owl:hasValue rdf:resource="https://w3id.org/rupemagna/resource/agent/huseyin-erdogan"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.org/dc/terms/rights"/>
-                <owl:hasValue rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.org/dc/terms/isPartOf"/>
-
-            <!-- TOCHECK: TO MOVE IN SHACL -->
-                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-                <owl:onClass rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
         <rdfs:label xml:lang="en">Photographic Documentation</rdfs:label>
-        <rdfs:comment xml:lang="en">A single photograph file. URI patterns: rm-photo:{basename}-jpg (JPEG export) and rm-photo:{basename}-raw (RAF raw). Carries dct:created, dct:format, a-cd:digitalFileName, a-cd:hasCaption, and links to its distribution and measurement collection.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A single photograph file. URI patterns: rm-photo:{basename}-jpg (JPEG export) and rm-photo:{basename}-raw (RAF raw). Carries dct:created, dct:format, a-cd:digitalFileName, a-cd:hasCaption, and links to its distribution and measurement collection. Fixed-value and cardinality constraints validated in SHACL.</rdfs:comment>
     </owl:Class>
 
-    <!-- dcat:Dataset -->
+    <!-- dcat:Dataset
+         ITERATION 6: the owl:hasValue restrictions (creator → huseyin-erdogan, license → CC-BY)
+         and the dcat:distribution minCardinality 2 were moved to SHACL in
+         shapes/shacl_from_onto/dcat__Dataset.shape.ttl (A5 fixed values + A6 cardinality);
+         fixed values are asserted at the instance level. -->
     <owl:Class rdf:about="http://www.w3.org/ns/dcat#Dataset">
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.org/dc/terms/creator"/>
-                <owl:hasValue rdf:resource="https://w3id.org/rupemagna/resource/agent/huseyin-erdogan"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.org/dc/terms/license"/>
-                <owl:hasValue rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.w3.org/ns/dcat#distribution"/>
-
-            <!-- TOCHECK: TO MOVE IN SHACL -->
-                <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minCardinality>
-            </owl:Restriction>
-        </rdfs:subClassOf>
         <rdfs:label xml:lang="en">Dataset</rdfs:label>
-        <rdfs:comment xml:lang="en">One RTI acquisition session. URI pattern: rm-data:{sessionID}.</rdfs:comment>
+        <rdfs:comment xml:lang="en">One RTI acquisition session. URI pattern: rm-data:{sessionID}. Cardinality and fixed-value constraints validated in SHACL.</rdfs:comment>
     </owl:Class>
 
     <!-- dcat:DatasetSeries -->
@@ -689,28 +621,14 @@
         <rdfs:comment xml:lang="en">Session-level: groups 4 camera exposure measurements (ISO, aperture, shutter, focal length). Image-level: groups 3 measurements for JPEG (file size, width, height) or 2 for RAF (width, height).</rdfs:comment>
     </owl:Class>
 
-    <!-- a-dd:Measurement -->
+    <!-- a-dd:Measurement
+         ITERATION 2: the two qualifiedCardinality restrictions (measurementType = 1,
+         hasMeasurementUnit = 1) were moved to SHACL in
+         shapes/shacl_from_onto/a-dd__Measurement.shape.ttl (backlog A6), together with a
+         conditional value-datatype rule (xsd:integer vs xsd:decimal per measurement type). -->
     <owl:Class rdf:about="https://w3id.org/arco/ontology/denotative-description/Measurement">
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/arco/ontology/denotative-description/measurementType"/>
-
-            <!-- TOCHECK: TO MOVE IN SHACL -->
-                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-                <owl:onClass rdf:resource="https://w3id.org/arco/ontology/denotative-description/MeasurementType"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#hasMeasurementUnit"/>
-
-            <!-- TOCHECK: TO MOVE IN SHACL -->
-                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-                <owl:onClass rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#MeasurementUnit"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
         <rdfs:label xml:lang="en">Measurement</rdfs:label>
-        <rdfs:comment xml:lang="en">One quantitative measurement with type, unit, and value. URI pattern: rm-meas:{sessionID}-{type} for session-level; rm-meas:{basename}-{format}-{type} for image-level.</rdfs:comment>
+        <rdfs:comment xml:lang="en">One quantitative measurement with type, unit, and value. URI pattern: rm-meas:{sessionID}-{type} for session-level; rm-meas:{basename}-{format}-{type} for image-level. Cardinality and value-datatype constraints validated in SHACL.</rdfs:comment>
     </owl:Class>
 
     <!-- a-dd:MeasurementType -->

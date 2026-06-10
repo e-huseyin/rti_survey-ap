@@ -20,6 +20,12 @@ Each entry records: **the issue → the decision taken with the user → the cha
 | §4 | Survey restrictions → SHACL + strip hard-coded values | A6, A5, B5 | ✅ |
 | §5 | `REPLACE BY` measurement object properties | A2/B2 | ✅ |
 | §6 | Measurement unit / file-size SKOS matches | B7/E4 | ✅ |
+| It2·EC | EquipmentConfiguration cardinalities → SHACL (Fix G) | A6/C1 | ✅ |
+| It2·M | Measurement cardinalities + value datatype → SHACL | A6 | ✅ |
+| It3·OC | ObservationCollection hasMember=48 → SHACL | A6 | ✅ |
+| It3·O | Observation FoI=1, hasResult=2 → SHACL | A6 | ✅ |
+| It3·P | PhotographicDocumentation isPartOf=1 + creator/rights → SHACL | A6/A5 | ✅ |
+| It6·D | Dataset distribution≥2 + creator/license → SHACL | A6/A5 | ✅ |
 
 ---
 
@@ -144,18 +150,86 @@ Each entry records: **the issue → the decision taken with the user → the cha
 
 ---
 
+## Iteration 2 — Equipment & Acquisition Parameters
+
+### It2·EC — EquipmentConfiguration cardinalities → SHACL ✅
+- **Issue:** "TO MOVE IN SHACL" restrictions `usesEquipment` (=2 Hardware) and
+  `hasMeasurementCollection` (=1); plus the Fix-G generator bug (maxCount was 1).
+- **Decision (user):** move to SHACL; encode `usesEquipment` as the **two specific
+  instances** (`rm-equip:rti-dome` + `rm-equip:fujifilm-xs20`) with `sh:maxCount 2`.
+- **Change applied:** removed both restrictions from the OWL class (comment → shape);
+  generated `shapes/shacl_from_onto/chs__EquipmentConfiguration.shape.ttl`.
+- **Status:** ✅ verified — OWL parses.
+
+### It2·M — Measurement cardinalities + value datatype → SHACL ✅
+- **Issue:** "TO MOVE IN SHACL" restrictions `measurementType` (=1) and
+  `hasMeasurementUnit` (=1); the per-type value datatype was unmodelled.
+- **Decision (user):** move to SHACL **and add** the conditional value datatype.
+- **Change applied:** removed both restrictions from the OWL class (comment → shape);
+  generated `shapes/shacl_from_onto/a-dd__Measurement.shape.ttl` with type(1) + unit(1) +
+  a `sh:or` value-datatype rule (integer for iso/file-size/width/height; decimal for
+  f-number/exposure-time/focal-length).
+- **Status:** ✅ verified — OWL parses; remaining "TO MOVE IN SHACL" markers: 9 → 5
+  (ObservationCollection, Observation ×2, Photo, Dataset — iterations 3 & 6).
+
+---
+
+## Iteration 3 — Observation & Photographic Outputs
+
+### It3·OC — ObservationCollection hasMember → SHACL ✅
+- **Change:** removed the `hasMember = 48` restriction from the OWL; generated
+  `shapes/shacl_from_onto/chs__ObservationCollection.shape.ttl`. **Status:** ✅ parses.
+
+### It3·O — Observation FoI + hasResult → SHACL ✅
+- **Change:** removed `hasFeatureOfInterest = 1` and `hasResult = 2`; generated
+  `shapes/shacl_from_onto/chs__Observation.shape.ttl`. **Status:** ✅ parses.
+
+### It3·P — PhotographicDocumentation → SHACL ✅
+- **Decision (user):** *faithful move only.*
+- **Change:** removed the `dct:creator`/`dct:rights` `owl:hasValue` (A5) and the
+  `dct:isPartOf = 1` cardinality (A6); **kept** `rdfs:subClassOf chs:Result` (inference);
+  cleared the `TO THE DATA?` marker. Generated
+  `shapes/shacl_from_onto/a-cd__PhotographicDocumentation.shape.ttl`.
+- **Status:** ✅ parses; remaining "TO MOVE IN SHACL": 5 → **1** (Dataset only);
+  `owl:hasValue` elements: 4 → **2** (Dataset creator + license).
+
+---
+
+## Iteration 6 — Dataset Publication
+
+### It6·D — Dataset → SHACL ✅
+- **Decision (user):** *faithful move.*
+- **Change:** removed the `dcat:distribution` minCardinality 2 (A6) and the
+  `dct:creator`/`dct:license` `owl:hasValue` (A5); generated
+  `shapes/shacl_from_onto/dcat__Dataset.shape.ttl`.
+- **Status:** ✅ parses. **All OWL validation restrictions are now removed** — the file
+  has **0** `owl:Restriction` blocks, **0** `owl:hasValue`, **0** "TO MOVE IN SHACL".
+  The OWL is now a pure vocabulary + alignment profile (classes, properties, the
+  `arco:ArchaeologicalProperty ⊑ chs:CulturalProperty/FeatureOfInterest` bridge, and the
+  measurement type/unit individuals).
+
+---
+
 ## Progress summary
 
-| ✅ Done this session | ⏭️ Deferred / remaining |
+| ✅ Done | ⏭️ Deferred / remaining |
 |---|---|
-| **S1, S2** (file parses) · **§1** imports · **§3** punning (OWL 2 DL) · **§4** survey→SHACL + AgentRole (new shapes) · **§5** measurement props · **§6** units / file-size | **§2** authorship (need team list) · cardinality restrictions on EquipConfig/ObsColl/Observation/Photo/Dataset/Measurement → SHACL (iter 2/3/6) · `owl:hasValue` on Photo + Dataset → data/SHACL (iter 3/6) |
+| **Iter 0:** S1, S2 · **Iter 1:** §1, §3, §4, §5, §6 · **Iter 2:** EquipmentConfiguration + Measurement · **Iter 3:** ObservationCollection + Observation + Photo · **Iter 6:** Dataset | **§2** authorship (need team list) · per-iteration **SHACL/reasoner runs** (rdflib unavailable here) · iteration 4/5/7 *new* modelets (CRMsci/CRMgeo/CRMinf — plan, not yet built) |
 
-**Iteration 1 ontology corrections are complete.** The remaining items are scoped to
-iterations 2/3/6 (other classes' restrictions) or blocked on input (§2 team list).
+**Iterations 0, 1, 2, 3 and 6 complete — the OWL is fully stripped of validation.**
+All cardinality + fixed-value constraints now live in `shapes/shacl_from_onto/` (8 shapes).
+Remaining: `§2` (team list) and the *new-modelet* iterations (4 quality, 5 geometry,
+7 interpretation) which add classes rather than correcting existing ones.
 
-### New artifacts
-- `shapes/shacl_from_onto/chs__CulturalHeritageSurvey.shape.ttl`
-- `shapes/shacl_from_onto/core__AgentRole.shape.ttl`
+### New artifacts (`shapes/shacl_from_onto/` — 8 shapes)
+- `chs__CulturalHeritageSurvey.shape.ttl`  (iter 1)
+- `core__AgentRole.shape.ttl`  (iter 1)
+- `chs__EquipmentConfiguration.shape.ttl`  (iter 2)
+- `a-dd__Measurement.shape.ttl`  (iter 2)
+- `chs__ObservationCollection.shape.ttl`  (iter 3)
+- `chs__Observation.shape.ttl`  (iter 3)
+- `a-cd__PhotographicDocumentation.shape.ttl`  (iter 3)
+- `dcat__Dataset.shape.ttl`  (iter 6)
 
 ### Verification note
 All checks here are XML well-formedness + structural greps. **Recommended before commit:**
