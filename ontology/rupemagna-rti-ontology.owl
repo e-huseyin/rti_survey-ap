@@ -65,7 +65,6 @@
         <owl:imports rdf:resource="http://www.w3.org/ns/dcat#"/>
         <owl:imports rdf:resource="http://purl.org/dc/terms/"/>
         <owl:imports rdf:resource="http://xmlns.com/foaf/0.1/"/>
-        
         <owl:imports rdf:resource="http://www.w3.org/2003/01/geo/wgs84_pos#"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/muapit.owl"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/ro/roapit.owl"/>
@@ -73,12 +72,17 @@
 
         <dct:title xml:lang="en">Rupe Magna RTI — Application Profile Ontology (ODP-aligned)</dct:title>
         <dct:description xml:lang="en">OWL application profile for the Rupe Magna RTI Knowledge Graph, built directly on the Cultural Heritage Survey Ontology Design Pattern (CulturalHeritageSurvey.ttl). Profiles classes and properties from the CHS-ODP, ArCo, DCAT 3, DCT, FOAF, GeoWGS84, MUAPIT, ROAPIT, and TIAPIT to represent RTI photographic survey data of the Rupe Magna rock art site (Grosio, Lombardy, Italy).</dct:description>
+
+         <!-- WE HAVE TO ADD IT ALL THE MEMBERS WHO HELPS US -->
         <dct:creator rdf:resource="https://orcid.org/0000-0002-2965-0918"/>
+        <dct:creator rdf:resource="https://orcid.org/0000-0002-7302-9037"/>
+
         <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+
         <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-05-08</dct:created>
         <rdfs:label xml:lang="en">Rupe Magna RTI Application Profile Ontology</rdfs:label>
         <rdfs:comment xml:lang="en">This ontology does not define new classes or properties. It profiles the CHS-ODP and supporting ontologies (ArCo, DCAT, DCT, FOAF, GeoWGS84, MUAPIT, ROAPIT, TIAPIT) for RTI photographic surveys of Rupe Magna rock art surfaces. The key alignment bridge is: arco:ArchaeologicalProperty is declared a subclass of both chs:CulturalProperty and chs:FeatureOfInterest.</rdfs:comment>
-        <owl:versionInfo>1.0</owl:versionInfo>
+        <owl:versionInfo>1.01</owl:versionInfo>
     </owl:Ontology>
 
 
@@ -86,15 +90,18 @@
          Annotation properties
     ================================================================== -->
 
-    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/TEST"/>
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
+     <!-- seems ok  -->
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/created"/>
-    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/issued"/>
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/identifier"/>
+
+  <!-- not sure  -->
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/format"/>
+  <!-- Strange  -->
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/issued"/>
     <owl:AnnotationProperty rdf:about="http://xmlns.com/foaf/0.1/name"/>
     <owl:AnnotationProperty rdf:about="http://xmlns.com/foaf/0.1/mbox"/>
     <owl:AnnotationProperty rdf:about="https://schema.org/affiliation"/>
