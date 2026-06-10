@@ -1,0 +1,55 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix chs:     <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix core:    <https://w3id.org/arco/ontology/core/> .
+@prefix arco:    <https://w3id.org/arco/ontology/arco/> .
+@prefix rm-shape: <https://w3id.org/rupemagna/shapes/> .
+@prefix rm-site: <https://w3id.org/rupemagna/resource/site/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+
+#  Generated from ontology/rupemagna-rti-ontology.owl  (iteration 1, §4).
+#  The four owl:qualifiedCardinality restrictions on chs:CulturalHeritageSurvey
+#  were removed from the OWL (kept for inference only) and re-expressed here as
+#  SHACL validation constraints (backlog A6). The former chs:isSurveyOn
+#  restriction is re-expressed against the correct chs:isSurveyOf (backlog B5).
+
+rm-shape:CulturalHeritageSurveyShape
+    a sh:NodeShape ;
+    sh:targetClass chs:CulturalHeritageSurvey ;
+    rdfs:comment "One RTI photographic survey session. Cardinality and target constraints moved here from the OWL ontology." ;
+
+    # exactly 1 EquipmentConfiguration
+    sh:property [
+        sh:path chs:usesEquipmentConfiguration ;
+        sh:qualifiedValueShape [ sh:class chs:EquipmentConfiguration ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A survey must use exactly one chs:EquipmentConfiguration." ] ;
+
+    # exactly 1 ObservationCollection
+    sh:property [
+        sh:path chs:hasObservationCollection ;
+        sh:qualifiedValueShape [ sh:class chs:ObservationCollection ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A survey must have exactly one chs:ObservationCollection." ] ;
+
+    # at least 2 ArchaeologicalProperty targets (the figure + the site)
+    sh:property [
+        sh:path chs:isSurveyOf ;
+        sh:class arco:ArchaeologicalProperty ;
+        sh:minCount 2 ;
+        sh:message "A survey must be a survey of at least two arco:ArchaeologicalProperty instances (the figure and the site)." ] ;
+
+    # one of those targets must be the site rm-site:rupe-magna
+    sh:property [
+        sh:path chs:isSurveyOf ;
+        sh:hasValue rm-site:rupe-magna ;
+        sh:message "A survey must be a survey of the site rm-site:rupe-magna." ] ;
+
+    # exactly 1 AgentRole
+    sh:property [
+        sh:path core:hasAgentRole ;
+        sh:qualifiedValueShape [ sh:class core:AgentRole ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A survey must have exactly one core:AgentRole." ] .
