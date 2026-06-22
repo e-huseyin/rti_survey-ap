@@ -1,0 +1,41 @@
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix chs:      <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix a-dd:     <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix rm-equip: <https://w3id.org/rupemagna/resource/equipment/> .
+@prefix rm-shape: <https://w3id.org/rupemagna/shapes/> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+
+#  Generated from ontology/rupemagna-rti-ontology.owl  (iteration 2).
+#  The two owl:qualifiedCardinality restrictions on chs:EquipmentConfiguration
+#  (usesEquipment = 2 Hardware, hasMeasurementCollection = 1) were removed from
+#  the OWL and re-expressed here (backlog A6). usesEquipment is pinned to the two
+#  fixed instances (dome + camera); the Fix-G generator bug (maxCount was 1) is
+#  corrected to maxCount 2.
+
+rm-shape:EquipmentConfigurationShape
+    a sh:NodeShape ;
+    sh:targetClass chs:EquipmentConfiguration ;
+    rdfs:comment "Hardware + exposure settings for one RTI session. Constraints moved here from the OWL ontology." ;
+
+    # exactly the two fixed hardware items (dome + camera)
+    sh:property [
+        sh:path chs:usesEquipment ;
+        sh:hasValue rm-equip:rti-dome ;
+        sh:message "An EquipmentConfiguration must use the RTI dome rm-equip:rti-dome." ] ;
+    sh:property [
+        sh:path chs:usesEquipment ;
+        sh:hasValue rm-equip:fujifilm-xs20 ;
+        sh:message "An EquipmentConfiguration must use the camera rm-equip:fujifilm-xs20." ] ;
+    sh:property [
+        sh:path chs:usesEquipment ;
+        sh:class chs:Hardware ;
+        sh:maxCount 2 ;
+        sh:message "An EquipmentConfiguration uses exactly two chs:Hardware items (dome + camera)." ] ;
+
+    # exactly one MeasurementCollection
+    sh:property [
+        sh:path a-dd:hasMeasurementCollection ;
+        sh:qualifiedValueShape [ sh:class a-dd:MeasurementCollection ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "An EquipmentConfiguration must have exactly one a-dd:MeasurementCollection." ] .
