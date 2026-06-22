@@ -405,7 +405,7 @@
     <owl:ObjectProperty rdf:about="https://schema.org/identifier">
         <rdfs:domain rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
         <rdfs:label xml:lang="en">identifier</rdfs:label>
-        <rdfs:comment xml:lang="en">Links rm-agent:huseyin-erdogan to his ORCID URI.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Links rm-agent to his ORCID URI.</rdfs:comment>
     </owl:ObjectProperty>
 
 
