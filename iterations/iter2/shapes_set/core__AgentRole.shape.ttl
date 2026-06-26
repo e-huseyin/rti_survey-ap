@@ -1,0 +1,32 @@
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix core:     <https://w3id.org/arco/ontology/core/> .
+@prefix roapit:   <http://www.ontologydesignpatterns.org/ont/ro/roapit.owl#> .
+@prefix rm-shape: <https://w3id.org/rupemagna/shapes/> .
+@prefix rm-agent: <https://w3id.org/rupemagna/resource/agent/> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+#  Generated from ontology/rupemagna-rti-ontology.owl  (iteration 1, §4).
+#  The owl:hasValue restriction on core:AgentRole (isRoleOf -> huseyin-erdogan)
+#  was removed from the OWL (data hard-coded in the schema) and re-expressed
+#  here as SHACL, with the fixed value asserted at the instance level (backlog A5).
+
+rm-shape:AgentRoleShape
+    a sh:NodeShape ;
+    sh:targetClass core:AgentRole ;
+    rdfs:comment "Photographer role. Fixed-value constraints moved here from the OWL ontology." ;
+
+    sh:property [
+        sh:path roapit:isRoleOf ;
+        sh:hasValue rm-agent:huseyin-erdogan ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An AgentRole must be the role of rm-agent:huseyin-erdogan." ] ;
+
+    sh:property [
+        sh:path roapit:withRole ;
+        sh:hasValue "Photographer" ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An AgentRole must carry withRole \"Photographer\"." ] .

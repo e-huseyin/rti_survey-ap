@@ -1,0 +1,37 @@
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix a-cd:     <https://w3id.org/arco/ontology/context-description/> .
+@prefix dcat:     <http://www.w3.org/ns/dcat#> .
+@prefix dct:      <http://purl.org/dc/terms/> .
+@prefix rm-agent: <https://w3id.org/rupemagna/resource/agent/> .
+@prefix rm-shape: <https://w3id.org/rupemagna/shapes/> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+
+#  Generated from ontology/rupemagna-rti-ontology.owl  (iteration 3).
+#  The owl:hasValue restrictions (dct:creator -> huseyin-erdogan, dct:rights ->
+#  CC-BY 4.0) and the owl:qualifiedCardinality restriction (dct:isPartOf = 1
+#  dcat:Distribution) were removed from the OWL class and re-expressed here:
+#  fixed values asserted at the instance level (backlog A5) + cardinality (A6).
+
+rm-shape:PhotographicDocumentationShape
+    a sh:NodeShape ;
+    sh:targetClass a-cd:PhotographicDocumentation ;
+    rdfs:comment "A single photograph file (JPEG export or RAF raw). Constraints moved here from the OWL ontology." ;
+
+    sh:property [
+        sh:path dct:isPartOf ;
+        sh:qualifiedValueShape [ sh:class dcat:Distribution ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A photograph must be part of exactly one dcat:Distribution." ] ;
+
+    sh:property [
+        sh:path dct:creator ;
+        sh:hasValue rm-agent:huseyin-erdogan ;
+        sh:minCount 1 ;
+        sh:message "A photograph must have dct:creator rm-agent:huseyin-erdogan." ] ;
+
+    sh:property [
+        sh:path dct:rights ;
+        sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
+        sh:minCount 1 ;
+        sh:message "A photograph must have dct:rights CC BY 4.0." ] .
