@@ -17,5 +17,15 @@
         "name": "University of Bologna"
       }
     }
-  ]
+  ],
+  "funder": {
+    "@type": "Organization",
+    "name": "European Union's Horizon Europe research and innovation programme",
+    "identifier": "https://cordis.europa.eu/project/id/101233051"
+  },
+  "funding": "101233051",
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "INFINITY Ecosystem"
+  }
 }

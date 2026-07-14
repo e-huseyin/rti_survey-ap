@@ -24,7 +24,7 @@ licence:
 related-components: []
 
 work-package:
-- "{{WORK_PACKAGE}}"
+- "WP5"
 pilot:
 - "{{PILOT}}"
 project: infinity-project
@@ -51,6 +51,7 @@ contributors:
 # because the rulebook's own YAML header example includes them.
 # ============================================================================
 copyright: "Copyright (c) 2026 Célian Ringwald and contributors"
+credits: "This project has received funding from the European Union's Horizon Europe research and innovation programme under grant agreement N. 101233051"
 ---
 
 # Rupe Magna RTI Ontology
@@ -69,9 +70,8 @@ YAML header both REECO-valid and up to date at every release.
   (e.g. it may be listed as `CC-BY-4.0` or under a DALICC-derived name) before treating the value
   above as final — validate with the command below.
 - **`related-components`** must be present (an empty list is valid).
-- This repository is not currently attributed to a specific INFINITY work package or pilot
-  (`{{WORK_PACKAGE}}` / `{{PILOT}}` left as placeholders) — fill these in if/when it is formally
-  adopted into an INFINITY work package.
+- This repository is part of INFINITY **WP5**. The `pilot` field is still a placeholder
+  (`{{PILOT}}`) — fill it in once the specific pilot is confirmed.
 - Validate locally before pushing: `pip install reeco && python -c "import frontmatter, reeco, sys; a,_ = frontmatter.parse(open('component.md').read()); v = reeco.Validator(); r = (v.asComponent(a) if 'component-id' in a else v.asContainer(a)); print(r)"`
 - Component types: https://github.com/reeco-framework/reeco-annotation-schema/blob/main/schema/README.md
 

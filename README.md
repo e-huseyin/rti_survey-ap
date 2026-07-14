@@ -13,7 +13,7 @@ rock-art site (Grosio, Valtellina, Italy).
 | | |
 |---|---|
 | Champion | Célian Ringwald (University of Bologna) |
-| Work package | {{WORK_PACKAGE}} |
+| Work package | WP5 |
 | Pilot | {{PILOT}} |
 | Component type | Ontology |
 | Latest release | Not yet released (pre-release development) |
@@ -135,6 +135,8 @@ on Zenodo.
 
 ## Credits
 
-Célian Ringwald (University of Bologna) is the Champion of this repository. If this component
-is submitted as part of the INFINITY Ecosystem, update the funding acknowledgement in
-[component.md](component.md), [codemeta.json](codemeta.json), and here accordingly.
+Célian Ringwald (University of Bologna) is the Champion of this repository. This component is
+part of INFINITY WP5.
+
+This project has received funding from the European Union's Horizon Europe research and
+innovation programme under grant agreement N. 101233051.
