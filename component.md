@@ -26,7 +26,7 @@ related-components: []
 work-package:
 - "WP5"
 pilot:
-- "{{PILOT}}"
+- "D3ARCHEO"
 project: infinity-project
 contributors:
 - "Célian Ringwald <University of Bologna, celian.ringwald@unibo.it>"
@@ -70,8 +70,7 @@ YAML header both REECO-valid and up to date at every release.
   (e.g. it may be listed as `CC-BY-4.0` or under a DALICC-derived name) before treating the value
   above as final — validate with the command below.
 - **`related-components`** must be present (an empty list is valid).
-- This repository is part of INFINITY **WP5**. The `pilot` field is still a placeholder
-  (`{{PILOT}}`) — fill it in once the specific pilot is confirmed.
+- This repository is part of INFINITY **WP5**, pilot **D3ARCHEO**.
 - Validate locally before pushing: `pip install reeco && python -c "import frontmatter, reeco, sys; a,_ = frontmatter.parse(open('component.md').read()); v = reeco.Validator(); r = (v.asComponent(a) if 'component-id' in a else v.asContainer(a)); print(r)"`
 - Component types: https://github.com/reeco-framework/reeco-annotation-schema/blob/main/schema/README.md
 
