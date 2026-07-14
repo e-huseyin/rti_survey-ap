@@ -5,7 +5,7 @@
 Plan 1 ([`plan_1_ontology_cleaning`](../plan_1_ontology_cleaning/README.md)) corrected the
 **ontology**: it stripped validation cardinalities into SHACL, fixed the OWL-2-DL punning,
 and made the file parse. Plan 2 turns to the **data**: the actual instance graph in
-[`test_data/rupe-magna-final.ttl`](../../test_data/rupe-magna-final.ttl) — the current full
+[`tests/data/rupe-magna-final.ttl`](../../tests/data/rupe-magna-final.ttl) — the current full
 graph (83 091 lines). The `…_annotated.ttl` file is a **cropped, hand-marked copy** used only
 for its `### TOCHECK : DELETE` notes; **edit the full file.**
 

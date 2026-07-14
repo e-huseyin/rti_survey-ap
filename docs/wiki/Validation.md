@@ -2,8 +2,8 @@
 
 [← Home](Home.md) · [Shapes Overview](Shapes-Overview.md)
 
-SHACL validation of `test_data/rupe-magna-final_annotated.ttl` against the shapes in
-`shapes/shacl_to_owl/V0/`. **Generated: 2026-05-26 16:46:41.**
+SHACL validation of `tests/data/rupe-magna-final_annotated.ttl` against the shapes in
+`tests/shapes/shacl_to_owl/V0/`. **Generated: 2026-05-26 16:46:41.**
 
 ## Summary
 

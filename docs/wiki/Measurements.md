@@ -76,4 +76,4 @@ parameters*, *JPG*, and *RAW*.
 ## Related pages
 
 - [Measurement](Measurement.md) · [Dataset Catalogue](Dataset-Catalogue.md)
-  · [CQ8](../../cq/cultural_odp_cqs/cq8.rq)
+  · [CQ8](../../tests/competency-questions/cq8.rq)

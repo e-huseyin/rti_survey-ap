@@ -1,7 +1,7 @@
 # Plan 2 — Dataset Correction TODO
 
 **Status:** draft · **Date:** 2026-06-11 · **Audience:** RTI / data-entry colleagues
-**Target file:** [`test_data/rupe-magna-final.ttl`](../../test_data/rupe-magna-final.ttl)
+**Target file:** [`tests/data/rupe-magna-final.ttl`](../../tests/data/rupe-magna-final.ttl)
 (the current, full graph — 83 091 lines, ~4.4 MB).
 **Scope:** corrections to the **DATA** only. Ontology corrections are tracked separately in
 [`plan_1_ontology_cleaning`](../plan_1_ontology_cleaning/README.md) and are **out of scope here**.
@@ -11,7 +11,7 @@
 This TODO carries forward the **unresolved data items** from Plan 1 (the data rows of the
 [correction backlog](../plan_1_ontology_cleaning/correction-backlog.md) — section **D**, plus
 **C2/C3**), the inline annotations in the marked-up copy
-[`rupe-magna-final_annotated.ttl`](../../test_data/rupe-magna-final_annotated.ttl) (its
+[`rupe-magna-final_annotated.ttl`](../../tests/data/rupe-magna-final_annotated.ttl) (its
 `### TOCHECK : DELETE` notes), and the
 [iteration-1 validation reports](../iter1/validation/).
 
@@ -42,7 +42,7 @@ DELETE`; the full file carries the same content **unmarked**.)
 
 | # | Task | Where (full file) | Source |
 |---|---|---|---|
-| **T1** | **Delete the embedded TBox block** — the `owl:Ontology` header + the *Object Properties* / *Data Properties* / *Classes* / *Individuals* declaration blocks (≈ **lines 60–180**, 71 `rdf:type owl:Class/ObjectProperty/DatatypeProperty .` lines). These re-declare ontology terms and belong in `ontology/`, not the data — and they re-introduce the OWL-2-DL punning Plan 1 just removed. | lines ~60–180 | annotations `### TOCHECK : DELETE` |
+| **T1** | **Delete the embedded TBox block** — the `owl:Ontology` header + the *Object Properties* / *Data Properties* / *Classes* / *Individuals* declaration blocks (≈ **lines 60–180**, 71 `rdf:type owl:Class/ObjectProperty/DatatypeProperty .` lines). These re-declare ontology terms and belong in `src/ontology/`, not the data — and they re-introduce the OWL-2-DL punning Plan 1 just removed. | lines ~60–180 | annotations `### TOCHECK : DELETE` |
 | **T2** | In the same pass, drop the **retired property** `chs:isSurveyOn` (line ~90). It was replaced by `chs:isSurveyOf` in Plan 1; the data already uses `chs:isSurveyOf` (25×), so this declaration is dead. | line ~90 | Plan 1 §S2 / B5 |
 | **T3** | **Remove the embedded SPARQL `PREFIX …` blocks** (2 blocks, ≈ **lines 563–2573**) — CONSTRUCT-pipeline leftovers. ⚠️ **First move any *used* binding into the single `@prefix` header** (notably `prov:`). The facade-x prefixes `fx:` / `xyz:` are declared but **never used** (0 triples) — safe to drop outright. | lines ~563–2573 | annotations `### TOCHECK : DELETE` |
 | **T4** | **Collapse the ~24 concatenated tail documents into one.** From line ~79527 to EOF the file is one repeated block (PTM distributions + GeoSPARQL geometry, one per session), each re-emitting a **complete `@prefix` header** (`@prefix owl:` appears **25×** in the file). Keep the per-session *data*, delete the **24 repeated headers**, and serve the whole thing under **one** prefix header at the top. | lines ~79527–EOF | structural review |
@@ -108,7 +108,7 @@ nothing is silently assumed.
 
 1. `rupe-magna-final.ttl` is **one** Turtle document, single prefix header, **one** `rm-unit:`
    binding, **no** embedded TBox, **no** SPARQL `PREFIX` lines.
-2. SHACL against the **full** KG (`shapes/shacl_from_onto/`) reports **0 violations** — T6 & T7
+2. SHACL against the **full** KG (`tests/shapes/shacl_from_onto/`) reports **0 violations** — T6 & T7
    resolved, V1–V6 confirmed green.
 3. Dataset scope explicitly decided: **24 sessions** (series trimmed to match) **or** **40
    sessions** (the 16 missing ones built).

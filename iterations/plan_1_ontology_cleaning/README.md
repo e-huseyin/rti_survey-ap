@@ -70,9 +70,9 @@ target repository layout for iteration artifacts.
 ## Relationship to the existing repo
 
 - The **CHS-ODP backbone stays** — it is the chosen content ODP and already drives the
-  [competency questions](../../cq/cultural_odp_cqs/). We *align* to CIDOC CRM and *reuse*
+  [competency questions](../../tests/competency-questions/). We *align* to CIDOC CRM and *reuse*
   targeted external vocabularies for the gaps, rather than rewriting from scratch — see
   [vocabulary-mapping.md](vocabulary-mapping.md).
-- Existing SHACL shapes in `shapes/shacl_to_owl/V0/` become the starting point for each
+- Existing SHACL shapes in `tests/shapes/shacl_to_owl/V0/` become the starting point for each
   iteration's data test; defects logged in [Validation](../../docs/wiki/Validation.md)
   (Fix A–G + pending gaps) are scheduled in [correction-backlog.md](correction-backlog.md).

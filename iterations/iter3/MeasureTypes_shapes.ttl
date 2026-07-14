@@ -1,0 +1,131 @@
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix chs:      <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl/#> .
+@prefix a-dd:     <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix muapit:   <https://w3id.org/italia/onto/MU/> .
+@prefix rm-mtype: <https://w3id.org/rupemagna/resource/measurement-type/> .
+@prefix rm-unit:  <https://w3id.org/rupemagna/resource/unit/> .
+@prefix rm-shape: <https://w3id.org/rupemagna/shapes/> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+# No sh:targetClass: these fire only where referenced.
+# Each pins type + unit + datatype (+ plausible range) as one indivisible package.
+
+rm-shape:IsoMeasurement a sh:NodeShape ;
+    sh:property [ sh:path a-dd:measurementType ;       sh:hasValue rm-mtype:iso ] ;
+    sh:property [ sh:path muapit:hasMeasurementUnit ;  sh:hasValue rm-unit:iso-sensitivity ;
+                  sh:message "ISO measurements must carry rm-unit:iso-sensitivity." ] ;
+    sh:property [ sh:path muapit:value ; sh:datatype xsd:integer ; sh:minInclusive 25 ; sh:maxInclusive 51200 ] .
+
+rm-shape:FNumberMeasurement a sh:NodeShape ;
+    sh:property [ sh:path a-dd:measurementType ;       sh:hasValue rm-mtype:f-number ] ;
+    sh:property [ sh:path muapit:hasMeasurementUnit ;  sh:hasValue rm-unit:f-stop ;
+                  sh:message "f-number measurements must carry rm-unit:f-stop." ] ;
+    sh:property [ sh:path muapit:value ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] .
+
+rm-shape:ExposureTimeMeasurement a sh:NodeShape ;
+    sh:property [ sh:path a-dd:measurementType ;       sh:hasValue rm-mtype:exposure-time ] ;
+    sh:property [ sh:path muapit:hasMeasurementUnit ;  sh:hasValue rm-unit:second ;
+                  sh:message "exposure-time measurements must carry rm-unit:second." ] ;
+    sh:property [ sh:path muapit:value ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] .
+
+rm-shape:FocalLengthMeasurement a sh:NodeShape ;
+    sh:property [ sh:path a-dd:measurementType ;       sh:hasValue rm-mtype:focal-length ] ;
+    sh:property [ sh:path muapit:hasMeasurementUnit ;  sh:hasValue rm-unit:millimetre ;
+                  sh:message "focal-length measurements must carry rm-unit:millimetre." ] ;
+    sh:property [ sh:path muapit:value ; sh:datatype xsd:decimal ; sh:minInclusive 16 ; sh:maxInclusive 55 ] .
+
+rm-shape:FileSizeMeasurement a sh:NodeShape ;
+    sh:property [ sh:path a-dd:measurementType ;       sh:hasValue rm-mtype:file-size ] ;
+    sh:property [ sh:path muapit:hasMeasurementUnit ;  sh:hasValue rm-unit:megabyte ] ;
+    sh:property [ sh:path muapit:value ; sh:datatype xsd:integer ; sh:minExclusive 0 ] .
+
+rm-shape:ImageWidthMeasurement a sh:NodeShape ;
+    sh:property [ sh:path a-dd:measurementType ;       sh:hasValue rm-mtype:image-width ] ;
+    sh:property [ sh:path muapit:hasMeasurementUnit ;  sh:hasValue rm-unit:pixel ] ;
+    sh:property [ sh:path muapit:value ; sh:datatype xsd:integer ; sh:minExclusive 0 ] .
+
+rm-shape:ImageHeightMeasurement a sh:NodeShape ;
+    sh:property [ sh:path a-dd:measurementType ;       sh:hasValue rm-mtype:image-height ] ;
+    sh:property [ sh:path muapit:hasMeasurementUnit ;  sh:hasValue rm-unit:pixel ] ;
+    sh:property [ sh:path muapit:value ; sh:datatype xsd:integer ; sh:minExclusive 0 ] .
+
+
+# Every Measurement, wherever it sits, must be exactly one of the 7 legal packages.
+rm-shape:MeasurementShape a sh:NodeShape ;
+    sh:targetClass a-dd:Measurement ;
+    sh:property [ sh:path a-dd:measurementType ;      sh:class a-dd:MeasurementType ;
+                  sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path muapit:hasMeasurementUnit ; sh:class muapit:MeasurementUnit ;
+                  sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path muapit:value ; sh:nodeKind sh:Literal ;
+                  sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:xone ( rm-shape:IsoMeasurement rm-shape:FNumberMeasurement
+              rm-shape:ExposureTimeMeasurement rm-shape:FocalLengthMeasurement
+              rm-shape:FileSizeMeasurement rm-shape:ImageWidthMeasurement
+              rm-shape:ImageHeightMeasurement ) ;
+    sh:message "Measurement type, unit and value datatype are inconsistent (see the 7 declared type/unit packages)." .
+
+# Session-level: an EquipmentConfiguration carries exactly the 4 exposure settings, one each.
+rm-shape:EquipmentConfigurationShape a sh:NodeShape ;
+    sh:targetClass chs:EquipmentConfiguration ;
+    rdfs:comment "EquipmentConfiguration ⊑ a-dd:MeasurementCollection: it groups exactly ISO, f-number, exposure-time, focal-length." ;
+
+    sh:property [
+        sh:path a-dd:hasMeasurement ;
+        sh:class a-dd:Measurement ;
+        sh:minCount 4 ; sh:maxCount 4 ;
+
+        # restrict the admissible types in this context (readable message on failure)
+        sh:node [ sh:property [ sh:path a-dd:measurementType ;
+                    sh:in ( rm-mtype:iso rm-mtype:f-number rm-mtype:exposure-time rm-mtype:focal-length ) ;
+                    sh:message "Only ISO, f-number, exposure-time and focal-length may hang off an EquipmentConfiguration; file-size / image-width / image-height belong to per-image collections." ] ] ;
+
+        sh:qualifiedValueShape rm-shape:IsoMeasurement ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShapesDisjoint true ;
+        sh:message "Exactly one ISO measurement required." ] ;
+
+    sh:property [ sh:path a-dd:hasMeasurement ;
+        sh:qualifiedValueShape rm-shape:FNumberMeasurement ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShapesDisjoint true ;
+        sh:message "Exactly one f-number measurement required." ] ;
+
+    sh:property [ sh:path a-dd:hasMeasurement ;
+        sh:qualifiedValueShape rm-shape:ExposureTimeMeasurement ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShapesDisjoint true ;
+        sh:message "Exactly one exposure-time measurement required." ] ;
+
+    sh:property [ sh:path a-dd:hasMeasurement ;
+        sh:qualifiedValueShape rm-shape:FocalLengthMeasurement ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShapesDisjoint true ;
+        sh:message "Exactly one focal-length measurement required." ] ;
+
+    sh:property [ sh:path chs:usesEquipment ; sh:class chs:Hardware ;
+                  sh:minCount 2 ; sh:maxCount 2 ] .
+
+
+rm-shape:JpegMeasurementCollection a sh:NodeShape ;
+    sh:property [ sh:path a-dd:hasMeasurement ; sh:minCount 3 ; sh:maxCount 3 ;
+        sh:qualifiedValueShape rm-shape:FileSizeMeasurement ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:qualifiedValueShapesDisjoint true ] ;
+    sh:property [ sh:path a-dd:hasMeasurement ;
+        sh:qualifiedValueShape rm-shape:ImageWidthMeasurement ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:qualifiedValueShapesDisjoint true ] ;
+    sh:property [ sh:path a-dd:hasMeasurement ;
+        sh:qualifiedValueShape rm-shape:ImageHeightMeasurement ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:qualifiedValueShapesDisjoint true ] .
+
+rm-shape:PhotographicDocumentationShape a sh:NodeShape ;
+    sh:targetClass acd:PhotographicDocumentation ;
+    # IF format = image/jpeg THEN its collection is a JPEG collection
+    sh:or (
+        [ sh:not [ sh:property [ sh:path dc:format ; sh:hasValue "image/jpeg" ] ] ]
+        [ sh:property [ sh:path a-dd:hasMeasurementCollection ;
+              sh:node rm-shape:JpegMeasurementCollection ;
+              sh:minCount 1 ; sh:maxCount 1 ;
+              sh:message "A JPEG export must group file-size, image-width and image-height." ] ]
+    ) .

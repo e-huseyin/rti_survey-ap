@@ -23,7 +23,7 @@ Each iteration `n` produces a test case `Tₙ = (MS, CQ, GoT, TBox, ABox, SQ)`:
 | Symbol | Artifact | Here |
 |---|---|---|
 | **MS** | Motivating Scenario — a named story with ≥1 worked example | drawn from the [Dataset Catalogue](../../docs/wiki/Dataset-Catalogue.md) & [Competency Questions](../../docs/wiki/Competency-Questions.md) |
-| **CQ** | Informal competency questions (id, question, expected outcome, example, depends-on) | extend the 8 in [`cq/`](../../cq/cultural_odp_cqs/) |
+| **CQ** | Informal competency questions (id, question, expected outcome, example, depends-on) | extend the 8 in [`tests/competency-questions/`](../../tests/competency-questions/) |
 | **GoT** | Glossary of terms (term → natural-language definition) | domain language, close to the DE's wording |
 | **TBox** | The **modelet** — a small stand-alone OWL 2 model | `rm:` local classes, aligned to externals |
 | **ABox** | Exemplar dataset implementing every MS example | one real session, e.g. `RTI-05` |
@@ -107,4 +107,4 @@ iterations/
 ```
 
 Milestone folders (`M1`…`M7`) hold the released snapshot of each iteration; the merged
-model accumulates in `ontology/` as the *current model*.
+model accumulates in `src/ontology/` as the *current model*.

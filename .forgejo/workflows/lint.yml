@@ -1,0 +1,40 @@
+name: Lint
+
+# Sanity-checks the RDF serialisations in this repository (OWL/XML, Turtle) parse cleanly.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: docker
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install rdflib
+        run: pip install rdflib
+
+      - name: Parse every .owl/.ttl file
+        run: |
+          python - <<'PY'
+          import glob, sys
+          from rdflib import Graph
+
+          failed = False
+          for path in glob.glob("src/**/*.owl", recursive=True) + glob.glob("tests/**/*.ttl", recursive=True):
+              g = Graph()
+              try:
+                  g.parse(path)
+                  print(f"OK   {path}")
+              except Exception as e:
+                  print(f"FAIL {path}: {e}")
+                  failed = True
+          sys.exit(1 if failed else 0)
+          PY

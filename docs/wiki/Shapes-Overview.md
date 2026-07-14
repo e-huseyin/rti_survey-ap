@@ -2,7 +2,7 @@
 
 [← Home](Home.md)
 
-Index of every SHACL shape in `shapes/shacl_to_owl/V0/`, its target class, and its
+Index of every SHACL shape in `tests/shapes/shacl_to_owl/V0/`, its target class, and its
 status from the **2026-05-26** validation run. Full details and fixes in
 [Validation](Validation.md).
 

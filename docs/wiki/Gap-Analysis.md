@@ -2,8 +2,8 @@
 
 [← Home](Home.md)
 
-Cross-check of `ontology/rupemagna-rti-ontology.owl` against the instance data
-`test_data/rupe-magna-final_annotated.ttl` (formerly `rupe-magna-final.ttl`).
+Cross-check of `src/ontology/rupemagna-rti-ontology.owl` against the instance data
+`tests/data/rupe-magna-final_annotated.ttl` (formerly `rupe-magna-final.ttl`).
 
 ## Class / property inventory
 

@@ -3,7 +3,7 @@
 [← Plan 1](README.md)
 
 Every inline annotation left in
-[`ontology/rupemagna-rti-ontology.owl`](../../ontology/rupemagna-rti-ontology.owl)
+[`src/ontology/rupemagna-rti-ontology.owl`](../../src/ontology/rupemagna-rti-ontology.owl)
 (`TOCHECK`, `TO CHECK`, `REPLACE BY`, `ADDED`, `not sure`, `Strange`, `seems ok`,
 `TO MOVE IN SHACL`, `TO THE DATA?`, …), with a concrete resolution and a link to the
 relevant [backlog](correction-backlog.md) item, [iteration](README.md#the-iteration-roadmap),

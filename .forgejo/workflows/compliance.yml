@@ -1,0 +1,26 @@
+name: Rulebook compliance
+
+# Checks this repository against the mandatory requirements of the Technical Rulebook for
+# INFINITY Developers (files present, metadata valid, ethics declaration present, etc.) using
+# scripts/validate.sh.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: docker
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python (for codemeta.json validation)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Rulebook validation
+        run: |
+          chmod +x scripts/validate.sh
+          ./scripts/validate.sh

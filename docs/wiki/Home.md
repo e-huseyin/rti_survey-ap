@@ -76,8 +76,8 @@ DatasetSeries (11, one per figure F01–F11)
 
 | Path | Contents |
 |---|---|
-| `ontology/` | `rupemagna-rti-ontology.owl` (+ initial version). |
-| `shapes/shacl_to_owl/V0/` | Generated SHACL shapes + `validation_repports/`. |
-| `cq/cultural_odp_cqs/` | 8 competency-question SPARQL files (`cq1.rq`…`cq8.rq`). |
-| `test_data/` | `rupe-magna-final_annotated.ttl` instance data. |
+| `src/ontology/` | `rupemagna-rti-ontology.owl` (+ initial version). |
+| `tests/shapes/shacl_to_owl/V0/` | Generated SHACL shapes + `validation_repports/`. |
+| `tests/competency-questions/` | 8 competency-question SPARQL files (`cq1.rq`…`cq8.rq`). |
+| `tests/data/` | `rupe-magna-final_annotated.ttl` instance data. |
 | `docs/wiki/` | This wiki. |

@@ -1,7 +1,7 @@
 # Namespaces
 
-Prefixes used across the ontology (`ontology/rupemagna-rti-ontology.owl`) and the
-instance data (`test_data/rupe-magna-final_annotated.ttl`).
+Prefixes used across the ontology (`src/ontology/rupemagna-rti-ontology.owl`) and the
+instance data (`tests/data/rupe-magna-final_annotated.ttl`).
 
 [← Home](Home.md)
 

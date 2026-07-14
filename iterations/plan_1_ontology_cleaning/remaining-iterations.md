@@ -15,8 +15,8 @@ camera (exactly two devices), with a measurement collection of the exposure para
 (ISO, aperture, shutter speed, focal length). RelightLab is the processing software.
 
 **CQs.** CQ2.1 which hardware did a config use? · CQ2.2 which exposure parameters
-(type, value, unit) characterise a session? (→ [CQ5](../../cq/cultural_odp_cqs/cq5.rq),
-[CQ8](../../cq/cultural_odp_cqs/cq8.rq)).
+(type, value, unit) characterise a session? (→ [CQ5](../../tests/competency-questions/cq5.rq),
+[CQ8](../../tests/competency-questions/cq8.rq)).
 
 **Reuse.** `crmsci:S21 Measurement` / `crm:E16` + `crm:P40/P90/P91` → `E54 Dimension`,
 `E58 Measurement Unit`; `crmdig:D8 Digital Device` (dome, camera), `crmdig:D14 Software`
@@ -41,8 +41,8 @@ raw — sharing one feature of interest. JPEG carries 3 measurements (file size,
 height), RAF carries 2.
 
 **CQs.** CQ3.1 which photographs did an observation produce? · CQ3.2 how are JPEG/RAF/PTM
-outputs related to the acquisition? (→ [CQ3](../../cq/cultural_odp_cqs/cq3.rq),
-[CQ7](../../cq/cultural_odp_cqs/cq7.rq)).
+outputs related to the acquisition? (→ [CQ3](../../tests/competency-questions/cq3.rq),
+[CQ7](../../tests/competency-questions/cq7.rq)).
 
 **Reuse.** `crmsci:S4 Observation` / `crmdig:D11 Digital Measurement Event`; photographs
 as `crmdig:D9 Data Object` / `D1 Digital Object`; JPEG↔RAF as `crmdig:D2 Digitization
@@ -112,7 +112,7 @@ PTM); `identifier` `sh:pattern "^RTI-\\d{2}$"`; `seriesMember` `sh:class dcat:Da
 a claim. Interpretations are beliefs held by an agent and may cite sources.
 
 **CQs.** CQ7.1 what interpretations/claims does a figure's observations support?
-(→ [CQ6](../../cq/cultural_odp_cqs/cq6.rq)) · CQ7.2 what iconographic subject does a
+(→ [CQ6](../../tests/competency-questions/cq6.rq)) · CQ7.2 what iconographic subject does a
 figure represent?
 
 **Reuse.** `crmsci:S5 Inference Making`, `crminf:I2 Belief` / `I4 Proposition Set`,

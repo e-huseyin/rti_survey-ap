@@ -38,4 +38,4 @@ See the full type→unit→datatype table in [Measurements](Measurements.md).
 ## Related
 
 - [Measurements](Measurements.md) · [EquipmentConfiguration](EquipmentConfiguration.md)
-  · [PhotographicDocumentation](PhotographicDocumentation.md) · [CQ8](../../cq/cultural_odp_cqs/cq8.rq)
+  · [PhotographicDocumentation](PhotographicDocumentation.md) · [CQ8](../../tests/competency-questions/cq8.rq)

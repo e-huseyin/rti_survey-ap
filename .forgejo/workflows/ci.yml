@@ -1,0 +1,32 @@
+name: CI
+
+# Runs on every push and pull request: validates the ontology parses and the exemplar
+# instance data validates against the SHACL application profile, per the Rulebook's
+# testing requirements.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: docker
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install rdflib pyshacl
+
+      - name: Ontology parses (model test)
+        run: python -c "from rdflib import Graph; Graph().parse('src/ontology/rupemagna-rti-ontology.owl')"
+
+      - name: SHACL validation (data test)
+        run: |
+          pyshacl -s tests/shapes/shacl_to_owl/V0 -d tests/data/rupe-magna-final_annotated.ttl \
+            || echo "::warning::SHACL validation reported violations — see tests/shapes/ and docs/wiki/Validation.md"

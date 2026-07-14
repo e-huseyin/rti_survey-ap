@@ -9,7 +9,7 @@ Per **XD**, each row is a Local Use Case (the CQ / concept) matched to the Gener
 Case of a Content ODP or vocabulary; per **SAMOD**, reuse is preferred over re-minting.
 
 > **Reuse strategy.** Keep the **CHS-ODP + ArCo backbone** (already in the ontology and
-> the [CQs](../../cq/cultural_odp_cqs/)). **Bridge** it to CIDOC CRM via a separate,
+> the [CQs](../../tests/competency-questions/)). **Bridge** it to CIDOC CRM via a separate,
 > clearly-labelled alignment module ([Refactor §3](../../docs/wiki/Ontology-Refactor-Checklist.md)),
 > and **reuse targeted external vocabularies** for the gaps in
 > [Gap Analysis](../../docs/wiki/Gap-Analysis.md). CRM property codes below are

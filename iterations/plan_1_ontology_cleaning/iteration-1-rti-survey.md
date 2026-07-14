@@ -44,7 +44,7 @@ defect ([D4](correction-backlog.md)).
 | **CQ1.4** | When did a session take place (start / end)? | two dates | `RTI-05` → start, end | — |
 | **CQ1.5** | Which equipment configuration did a session use? | config | `RTI-05` → `econf RTI-05` | CQ-2.x |
 
-CQ1.1–1.4 refine [CQ1, CQ2, CQ4](../../cq/cultural_odp_cqs/) already in the repo.
+CQ1.1–1.4 refine [CQ1, CQ2, CQ4](../../tests/competency-questions/) already in the repo.
 
 ## GoT — Glossary of terms
 

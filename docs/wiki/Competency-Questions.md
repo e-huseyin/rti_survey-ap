@@ -3,21 +3,21 @@
 [← Home](Home.md)
 
 The ontology is driven by competency questions (CQs). Eight are formalised as
-SPARQL in `cq/cultural_odp_cqs/` (`cq1.rq`…`cq8.rq`); a further quality-analysis
+SPARQL in `tests/competency-questions/` (`cq1.rq`…`cq8.rq`); a further quality-analysis
 use case is captured below.
 
-## Formalised CQs (`cq/cultural_odp_cqs/`)
+## Formalised CQs (`tests/competency-questions/`)
 
 | # | Question | Key terms |
 |---|---|---|
-| [CQ1](../../cq/cultural_odp_cqs/cq1.rq) | Which survey/investigation activities were performed on a given cultural property or feature of interest? | `chs:CulturalHeritageSurvey`, `chs:isSurveyOn`, `chs:FeatureOfInterest` |
-| [CQ2](../../cq/cultural_odp_cqs/cq2.rq) | Which method/technique was adopted in a specific survey? | `chs:usesMethod` |
-| [CQ3](../../cq/cultural_odp_cqs/cq3.rq) | Which observations were produced during a given survey? | `chs:hasObservation`, `chs:produces` |
-| [CQ4](../../cq/cultural_odp_cqs/cq4.rq) | Which experts participated, and with which roles? | `core:hasAgentRole`, `core:isRoleOf`, `core:withRole` |
-| [CQ5](../../cq/cultural_odp_cqs/cq5.rq) | Which hardware/software/configurations were used? | `chs:usesEquipmentConfiguration`, `chs:usesEquipment` |
-| [CQ6](../../cq/cultural_odp_cqs/cq6.rq) | What interpretations/claims are supported by the observations? | `chs:Interpretation`, `chs:basedOn`, `chs:supports` |
-| [CQ7](../../cq/cultural_odp_cqs/cq7.rq) | How are post-processed outputs related to acquisition/observation activities? | `chs:produces`, `dcat` |
-| [CQ8](../../cq/cultural_odp_cqs/cq8.rq) | Which acquisition parameters characterised a photographic acquisition cycle? | `a-dd:Measurement`, `a-dd:measurementType`, `muapit:hasMeasurementUnit` |
+| [CQ1](../../tests/competency-questions/cq1.rq) | Which survey/investigation activities were performed on a given cultural property or feature of interest? | `chs:CulturalHeritageSurvey`, `chs:isSurveyOn`, `chs:FeatureOfInterest` |
+| [CQ2](../../tests/competency-questions/cq2.rq) | Which method/technique was adopted in a specific survey? | `chs:usesMethod` |
+| [CQ3](../../tests/competency-questions/cq3.rq) | Which observations were produced during a given survey? | `chs:hasObservation`, `chs:produces` |
+| [CQ4](../../tests/competency-questions/cq4.rq) | Which experts participated, and with which roles? | `core:hasAgentRole`, `core:isRoleOf`, `core:withRole` |
+| [CQ5](../../tests/competency-questions/cq5.rq) | Which hardware/software/configurations were used? | `chs:usesEquipmentConfiguration`, `chs:usesEquipment` |
+| [CQ6](../../tests/competency-questions/cq6.rq) | What interpretations/claims are supported by the observations? | `chs:Interpretation`, `chs:basedOn`, `chs:supports` |
+| [CQ7](../../tests/competency-questions/cq7.rq) | How are post-processed outputs related to acquisition/observation activities? | `chs:produces`, `dcat` |
+| [CQ8](../../tests/competency-questions/cq8.rq) | Which acquisition parameters characterised a photographic acquisition cycle? | `a-dd:Measurement`, `a-dd:measurementType`, `muapit:hasMeasurementUnit` |
 
 > **Note:** the CQ SPARQL files use the *italia* namespaces for `core`/`roapit`/`muapit`
 > (e.g. `https://w3id.org/italia/onto/core/`), whereas the ontology and data use the

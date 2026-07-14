@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Rupe Magna RTI Ontology"
+abstract: "An ontology and SHACL application profile for the semantic documentation of an RTI (Reflectance Transformation Imaging) photographic acquisition campaign on the Rupe Magna rock-art site (Grosio, Valtellina, Italy)."
+version: "0.1.0-dev"
+license: "CC-BY-4.0"
+repository-code: "https://codeberg.org/cringwald/RupeMagnaOnto"
+authors:
+  - family-names: "Ringwald"
+    given-names: "Célian"
+    affiliation: "University of Bologna"
+    email: "celian.ringwald@unibo.it"
+keywords:
+  - ontology
+  - shacl
+  - cultural-heritage
+  - rti
+  - rock-art
+# doi and date-released: to be added once the first release is archived on Zenodo,
+# see docs/release-process.md.

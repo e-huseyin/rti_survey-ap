@@ -1,0 +1,21 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "rupe-magna-rti-ontology",
+  "description": "An ontology and SHACL application profile for the semantic documentation of an RTI (Reflectance Transformation Imaging) photographic acquisition campaign on the Rupe Magna rock-art site (Grosio, Valtellina, Italy).",
+  "version": "0.1.0-dev",
+  "license": "https://spdx.org/licenses/CC-BY-4.0",
+  "codeRepository": "https://codeberg.org/cringwald/RupeMagnaOnto",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Célian",
+      "familyName": "Ringwald",
+      "email": "celian.ringwald@unibo.it",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of Bologna"
+      }
+    }
+  ]
+}
