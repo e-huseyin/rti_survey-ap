@@ -1,0 +1,20 @@
+# Checks this repository against the mandatory requirements of the Technical
+# Rulebook for INFINITY Developers using the centrally maintained
+# infinity-validator (https://codeberg.org/infinity-project/infinity-validator),
+# so the rulebook can evolve without every repository's CI config changing.
+#
+# Woodpecker equivalent of .forgejo/workflows/compliance.yml. Unlike that
+# workflow, this does not call the local scripts/validate.sh copy — Woodpecker
+# has no `uses:`-style reusable action, so `infinity-validate` is installed
+# directly in the step instead. Keep scripts/validate.sh for a zero-dependency,
+# offline-capable first check (see its own header comment).
+
+when:
+  - event: [push, pull_request]
+
+steps:
+  - name: rulebook-compliance
+    image: python:3.12-slim
+    commands:
+      - pip install "git+https://codeberg.org/infinity-project/infinity-validator.git@main"
+      - infinity-validate

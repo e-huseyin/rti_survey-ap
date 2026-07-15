@@ -1,0 +1,23 @@
+# Enforces the code style guide required by the Rulebook (e.g. PEP8, ESLint+Prettier,
+# Rustfmt, gofmt — pick the one matching this component's language).
+#
+# Woodpecker equivalent of .forgejo/workflows/lint.yml.
+
+when:
+  - event: [push, pull_request]
+
+steps:
+  - name: lint
+    image: python:3.12-slim
+    commands:
+      # --- Python (PEP8 via ruff/flake8) ---------------------------------
+      # - pip install ruff
+      # - ruff check src/
+
+      # --- JavaScript/TypeScript (ESLint + Prettier) -----------------------
+      # (switch the `image:` above to node:20 and use these instead)
+      # - npm ci
+      # - npx eslint src/
+      # - npx prettier --check src/
+
+      - echo "Configure a linter matching this component's language (see comments above)."
