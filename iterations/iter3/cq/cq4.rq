@@ -1,0 +1,32 @@
+# CQ4 — Which experts participated in the survey or investigation activity,
+#        and with which roles?
+#
+# Expected result: survey label + agent name + role label
+# Test dataset:    data/examples/
+# Ontology:        rupemagna-rti 1.4 (CHS-ODP profile) + ArCo core (acore:AgentRole)
+#
+# v1.4 notes:
+#  - the AgentRole vocabulary is ArCo core (acore: = https://w3id.org/arco/ontology/core/),
+#    NOT the italia core namespace.
+#  - AgentRole→person is acore:hasAgent (NOT core:isRoleOf); AgentRole→role is roapit:withRole.
+#  - acore:hasAgentRole is declared on crm:E7_Activity, so the RTISurvey (a D2 acquisition)
+#    and the D10 executions can each carry a role; querying the survey covers the acquisition.
+#  - person name is exposed via foaf:name (declared as annotation property in the profile).
+
+PREFIX chs:     <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX acore:  <https://w3id.org/arco/ontology/core/>
+PREFIX roapit: <https://w3id.org/italia/onto/RO/>
+PREFIX foaf:   <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?surveyLabel ?agentName ?roleLabel
+WHERE {
+    ?survey    a chs:CulturalHeritageSurvey ;
+               rdfs:label         ?surveyLabel ;
+               acore:hasAgentRole ?agentRole .
+    ?agentRole acore:hasAgent     ?agent ;
+               roapit:withRole    ?role .
+    ?agent     foaf:name          ?agentName .
+    ?role      rdfs:label         ?roleLabel .
+}
+ORDER BY ?surveyLabel ?agentName

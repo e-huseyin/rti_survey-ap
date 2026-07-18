@@ -8,6 +8,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix exif: <http://www.w3.org/2003/12/exif/ns#> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix arco: <https://w3id.org/arco/ontology/arco/> .
 @prefix acd: <https://w3id.org/arco/ontology/context-description/> .
 @prefix add: <https://w3id.org/arco/ontology/denotative-description/> .
@@ -17,7 +18,7 @@
 @prefix tiapit: <https://w3id.org/italia/onto/TI/> .
 @prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl/#> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
-@prefix schema: <https://schema.org/> . 
+@prefix schema: <https://schema.org/> .
 @prefix crmsci: <http://www.cidoc-crm.org/extensions/crmsci/> .
 @prefix crm:      <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmarch:  <http://www.cidoc-crm.org/cidoc-crm/CRMarchaeo/> .
@@ -60,11 +61,11 @@ schema:affiliation a owl:AnnotationProperty .
 schema:jobTitle a owl:AnnotationProperty .
 schema:brand a owl:AnnotationProperty .
 schema:model a owl:AnnotationProperty .
-schema:addressLocality a owl:AnnotationProperty .
-schema:addressRegion a owl:AnnotationProperty .
-schema:addressCountry a owl:AnnotationProperty .
-add:digitalFileName a owl:AnnotationProperty .
-add:hasCaption a owl:AnnotationProperty .
+schema:addressLocality a owl:AnnotationProperty . # ?
+schema:addressRegion a owl:AnnotationProperty . # ?
+schema:addressCountry a owl:AnnotationProperty . # ?
+add:digitalFileName a owl:AnnotationProperty . # ?
+add:hasCaption a owl:AnnotationProperty . # ?
 
 
 
@@ -109,6 +110,16 @@ muapit:MeasurementUnit
   rdfs:label "image height"@en ;
   skos:exactMatch exif:imageLength .
 
+
+#### ?
+<https://w3id.org/rupemagna/resource/measurement-type/ptm-crop-origin> a owl:NamedIndividual,
+        add:MeasurementType.
+<https://w3id.org/rupemagna/resource/measurement-type/ptm-nplanes> a owl:NamedIndividual,
+        add:MeasurementType.
+<https://w3id.org/rupemagna/resource/measurement-type/ptm-open> a owl:NamedIndividual,
+        add:MeasurementType.
+
+
 <https://w3id.org/rupemagna/resource/unit/iso-sensitivity>
   a owl:NamedIndividual, muapit:MeasurementUnit ;
   rdfs:label "ISO speed rating"@en ;
@@ -149,6 +160,8 @@ muapit:MeasurementUnit
 
 
 
+
+
 #### ARCO BASED
 acore:hasAgentRole
   a owl:ObjectProperty ;
@@ -157,7 +170,7 @@ acore:hasAgentRole
   rdfs:label "has agent role"@en ;
   rdfs:comment "Links each survey to the AgentRole describing the photographer. Each session has exactly one AgentRole with roapit:withRole \"Photographer\"."@en .
 
-  
+
 roapit:withRole
   a owl:ObjectProperty ;
   rdfs:domain acore:AgentRole ;
@@ -175,7 +188,7 @@ acore:hasAgent
 
 
 chs:hasSpaceScope a owl:ObjectProperty ;
-  rdfs:domain chs:CulturalHeritageProject, chs:CulturalHeritageSurvey ;
+  rdfs:domain chs:CulturalHeritageProject, chs:CulturalHeritageSurvey, arco:ArchaeologicalProperty ;
   rdfs:range chs:SpaceProjectScope ;
   rdfs:label "spatial scope"@en ;
   rdfs:comment "Spatial scope of a archeological survey or project"@en .
@@ -192,32 +205,37 @@ chs:hasTemporalScope a owl:ObjectProperty ;
 chs:SpaceProjectScope a owl:Class.
 chs:TemporalScope a owl:Class.
 
-chs:Method  a owl:Class;
-  rdfs:subClassOf acore:Method. 
+tiapit:TimeInterval a owl:Class;
+  rdfs:subClassOf chs:TemporalScope.
 
-arco:ArcheologicalPark   a owl:Class.
+chs:Method  a owl:Class;
+  rdfs:subClassOf acore:Method.
+
+
+acore:Method a owl:Class.
+arco:ArchaeologicalPark   a owl:Class.
 roapit:Role a owl:Class.
+cis:CulturalInstituteOrSite a owl:Class.
 
 ### crm:E27_Site ?
-chs:CulturalInstituteOrSite a owl:Class.
 
 
 #### MEASURES
 
 rm:usesConfiguration
-  a owl:ObjectProperty ;  
-  rdfs:domain  chs:CulturalHeritageSurvey ;
+  a owl:ObjectProperty ;
+  rdfs:domain  acd:PhotoInterpretationRendering ;
   rdfs:range  add:MeasurementCollection;
   rdfs:label "has measurement collection"@en ;
   rdfs:comment "Used on EquipmentConfiguration (groups 4 camera exposure measurements) and on PhotographicDocumentation (groups per-image technical measurements)."@en .
 
-rm:isMeasurementCollectionOf 
-  a owl:ObjectProperty ;  
+rm:isMeasurementCollectionOf
+  a owl:ObjectProperty ;
   rdfs:domain  add:MeasurementCollection ;
   rdfs:range  chs:Equipment .
 
 add:hasMeasurementCollection
-  a owl:ObjectProperty ;  
+  a owl:ObjectProperty ;
   rdfs:domain acd:PhotographicDocumentation ;
   rdfs:range add:MeasurementCollection ;
   rdfs:label "has measurement collection"@en ;
@@ -256,12 +274,12 @@ dc:rights
   rdfs:label "rights"@en ;
   rdfs:comment "Applied to PhotographicDocumentation. Always CC BY 4.0."@en .
 
-dc:spatial
-  a owl:ObjectProperty ;
-  rdfs:domain dcat:Dataset ;
-  rdfs:range chs:ArchaeologicalProperty ;
-  rdfs:label "spatial"@en ;
-  rdfs:comment "Links each RTI dataset to rm-site:rupe-magna."@en .
+#dc:spatial
+#  a owl:ObjectProperty ;
+#  rdfs:domain dcat:Dataset ;
+#  rdfs:range chs:ArchaeologicalProperty ;
+#  rdfs:label "spatial"@en ;
+#  rdfs:comment "Links each RTI dataset to rm-site:rupe-magna."@en .
 
 dc:isPartOf
   a owl:ObjectProperty ;
@@ -291,23 +309,23 @@ dcat:seriesMember
 
 arco:isPartOf
   a owl:ObjectProperty ;
-  rdfs:domain chs:ArchaeologicalProperty ;
-  rdfs:range arco:ArcheologicalPark ;
+  rdfs:domain arco:ArchaeologicalProperty ;
+  rdfs:range arco:ArchaeologicalPark ;
   rdfs:label "is part of"@en ;
   rdfs:comment "Links each rock art figure (rm-fig:F01–F11) to rm-site:rupe-magna."@en .
 
 
 cis:hasSite
   a owl:ObjectProperty ;
-  rdfs:domain arco:ArcheologicalPark ;
+  rdfs:domain arco:ArchaeologicalPark ;
   rdfs:range cis:CulturalInstituteOrSite ;
   rdfs:label "has a cultural institute or site"@en ;
   rdfs:comment "as a cultural institute of site"@en .
 
 
 acore:hasLocation
+  rdfs:domain  cis:CulturalInstituteOrSite, chs:CulturalHeritageSurvey, arco:ArchaeologicalProperty ;
   a owl:ObjectProperty ;
-  rdfs:domain cis:CulturalInstituteOrSite ;
   rdfs:range acore:Location ;
   rdfs:label "has a cultural institute or site"@en ;
   rdfs:comment "as a cultural institute of site"@en .
@@ -318,16 +336,18 @@ schema:identifier
   rdfs:label "identifier"@en ;
   rdfs:comment "Links rm-agent to his ORCID URI."@en .
 
+
+
 tiapit:startTime
   a owl:DatatypeProperty ;
-  rdfs:domain chs:CulturalHeritageSurvey ;
+  rdfs:domain tiapit:TimeInterval ;
   rdfs:range xsd:date ;
   rdfs:label "start time"@en ;
   rdfs:comment "Start date of the RTI acquisition session (xsd:date)."@en .
 
 tiapit:endTime
   a owl:DatatypeProperty ;
-  rdfs:domain chs:CulturalHeritageSurvey ;
+  rdfs:domain tiapit:TimeInterval;
   rdfs:range xsd:date ;
   rdfs:label "end time"@en ;
   rdfs:comment "End date of the RTI acquisition session (xsd:date)."@en .
@@ -386,7 +406,7 @@ geo:alt
 
 
 acore:Location  a owl:Class.
- 
+
 
 
 #chs:CulturalProperty a owl:Class ;
@@ -414,7 +434,7 @@ chs:isSurveyOf
 
 chs:usesEquipmentConfiguration
     a owl:ObjectProperty ;
-    rdfs:domain chs:CulturalHeritageSurvey ;
+    rdfs:domain acd:PhotoInterpretationRendering ;
     rdfs:range chs:EquipmentConfiguration ;
     rdfs:comment "Associates a survey with the equipment configuration used during observations."@en ;
     rdfs:label "uses equipment configuration"@en .
@@ -428,7 +448,7 @@ chs:usesEquipment
 
 chs:hasObservationCollection
     a owl:ObjectProperty ;
-    owl:inverseOf chs:isObservationCollectionOf ;
+    #owl:inverseOf chs:isObservationCollectionOf ;
     rdfs:domain chs:CulturalHeritageSurvey ;
     rdfs:range chs:ObservationCollection ;
     rdfs:label "has observation collection"@en ;
@@ -436,7 +456,7 @@ chs:hasObservationCollection
 
 chs:hasMember
     a owl:ObjectProperty ;
-    owl:inverseOf chs:isMemberOf ;
+    #owl:inverseOf chs:isMemberOf ;
     rdfs:domain chs:ObservationCollection ;
     rdfs:range chs:Observation ;
     rdfs:label "has member"@en ;
@@ -445,18 +465,20 @@ chs:hasMember
 chs:hasFeatureOfInterest
   a owl:ObjectProperty ;
   rdfs:domain chs:Observation ;
-  rdfs:range <https://w3id.org/arco/ontology/arco/ArchaeologicalProperty> ;
+  rdfs:range arco:ArchaeologicalProperty;
   rdfs:label "has feature of interest"@en ;
   rdfs:comment "Links each Observation to the rock art figure it documents (rm-fig:FXX). All 48 observations in a session share the same feature of interest. Valid because arco:ArchaeologicalProperty is declared a subclass of chs:FeatureOfInterest."@en .
 
 chs:hasResult
   a owl:ObjectProperty ;
-  rdfs:domain chs:Observation ;
-  rdfs:range chs:Result ;
+  rdfs:domain chs:Observation;
+  rdfs:domain chs:ObservationCollection ;
+  rdfs:range chs:Result;
+  rdfs:range dcat:Dataset ;
   rdfs:label "has result"@en ;
   rdfs:comment "Each Observation yields exactly two Results: a processed JPEG export (rm-photo:{basename}-jpg) and a Fujifilm RAF raw file (rm-photo:{basename}-raw). Both are typed as chs:Result and acd:PhotographicDocumentation."@en .
 
-### CLASSES 
+### CLASSES
 
 chs:CulturalHeritageProject
     a owl:Class ;
@@ -529,6 +551,14 @@ acd:PhotographicDocumentation
   rdfs:label "Photographic Documentation"@en ;
   rdfs:comment "A single photograph file. URI patterns: rm-photo:{basename}-jpg (JPEG export) and rm-photo:{basename}-raw (RAF raw). Carries dct:created, dct:format, acd:digitalFileName, acd:hasCaption, and links to its distribution and measurement collection. Fixed-value and cardinality constraints validated in SHACL."@en .
 
+acd:PhotographicRecording
+  a owl:Class ;
+  rdfs:subClassOf chs:ObservationCollection ;
+  rdfs:label "Photographic Records"@en ;
+  rdfs:comment "A single photograph file. URI patterns: rm-photo:{basename}-jpg (JPEG export) and rm-photo:{basename}-raw (RAF raw). Carries dct:created, dct:format, acd:digitalFileName, acd:hasCaption, and links to its distribution and measurement collection. Fixed-value and cardinality constraints validated in SHACL."@en .
+
+
+
 dcat:Dataset
   a owl:Class ;
   rdfs:label "Dataset"@en ;
@@ -574,17 +604,19 @@ add:MeasurementType
 
 #### SPECIFIC TO A RTI survey
 
-arco:ArcheologicalProperty  a owl:Class.
-
-
-
+arco:ArchaeologicalProperty  a owl:Class;
+    rdfs:subClassOf chs:CulturalProperty.
 
 acd:PhotoInterpretationRendering a owl:Class ;
     rdfs:subClassOf chs:CulturalHeritageSurvey.
 
 acd:isSurveyOn a owl:ObjectProperty ;
   rdfs:domain chs:CulturalHeritageSurvey ;
-  rdfs:range arco:ArcheologicalProperty.
+  rdfs:range arco:ArchaeologicalProperty.
+
+dct:hasPart a owl:ObjectProperty ;
+  rdfs:domain  dcat:Dataset;
+  rdfs:range acd:PhotographicRecording .
 
 rm:RTISurvey a owl:Class ;
   rdfs:subClassOf acd:PhotoInterpretationRendering;

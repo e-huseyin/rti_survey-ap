@@ -1,0 +1,23 @@
+# CQ2 — Which method or investigation technique was adopted in a specific
+#        survey or investigation activity?
+#
+# Expected result: survey label + method label
+# Test dataset:    data/examples/
+# Ontology:        rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# v1.4 notes:
+#  - property is chs:useMethod (⊑ crm:P33), NOT chs:usesMethod.
+#  - the RTI procedure individual is an rpm-rti:RTIMethod (⊑ chs:Method).
+#  - an E55 technique (rpm-rti:tech-rti) is also available via crm:P32; add a UNION
+#    on P32 if you also want the technique typing.
+PREFIX chs:   <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?surveyLabel ?methodLabel
+WHERE {
+    ?survey  a chs:CulturalHeritageSurvey ;
+             rdfs:label     ?surveyLabel ;
+             chs:useMethod  ?method .
+    ?method  rdfs:label     ?methodLabel .
+}
+ORDER BY ?surveyLabel

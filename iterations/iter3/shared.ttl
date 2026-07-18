@@ -34,7 +34,7 @@
 @prefix tiapit:  <http://www.ontologydesignpatterns.org/ont/ti/tiapit.owl#> .
 @prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
 
-@prefix rmo-fig:     <https://w3id.org/rupemagna/resource/figure/> .
+@prefix rm-fig:     <https://w3id.org/rupemagna/resource/figure/> .
 @prefix rm-data:    <https://w3id.org/rupemagna/resource/dataset/> .
 @prefix rm-meas:    <https://w3id.org/rupemagna/resource/measurement/> .
 @prefix rm-role:    <https://w3id.org/rupemagna/resource/role/> .
@@ -79,53 +79,17 @@
 #        chs:hasSurvey links are added per session in construct-dataset.sparql.
 # ---------------------------------------------------------------------------
 
-rm-project:rupe-magna-project
+rm-project:rupe-magna-rti
     rdf:type owl:NamedIndividual, chs:CulturalHeritageProject ;
-    rdfs:label "Rupe Magna Project"@en ;
+    dct:creator rm-agent:huseyin-erdogan ;
+    dct:license <LICENSE_URL_PLACEHOLDER> ;
     dct:description "RTI photographic survey project documenting the rock art engravings at Rupe Magna (Grosio, Lombardy, Italy). Conducted September 2025 by Hüseyin Erdoğan (Università di Bologna). 40 acquisition sessions across 11 rock art figures using a custom-built portable RTI dome."@en ;
-
-    chs:hasSpaceScope rm-project:rupe-magna-spatial-scope ;
-    chs:hasTemporalScope rm-project:rupe-magna-temporal-scope ;
-    chs:hasParticipantRole rm-role:huseyin-photographer-role ,
-                           rm-role:huseyin-analyst-role .
-              
-
-#### WE DO A MOVE HERE WE CHANGE THE STRUCTURE OF IT
-
-rm-project:rupe-magna-rti-survey
-    rdf:type rm:RTISurvey;
     rdfs:label "Rupe Magna RTI Survey Project"@en .
-    dct:description "RTI photographic survey project documenting the rock art engravings at Rupe Magna (Grosio, Lombardy, Italy). Conducted September 2025 by Hüseyin Erdoğan (Università di Bologna). 40 acquisition sessions across 11 rock art figures using a custom-built portable RTI dome."@en ;
-    acd:isSurveyOn rm-site:rupe-magna;
-    chs:hasMethod rm:RTIMethod;
-    chs:hasSpaceScope rm-project:rupe-magna-spatial-scope ;
-    chs:hasTemporalScope rm-project:rupe-magna-temporal-scope ;
-    chs:hasParticipantRole rm-agent:huseyin-roles.
-
-   # dct:creator rm-agent:huseyin-erdogan ;
-  #  dct:license <LICENSE_URL_PLACEHOLDER> ;
-# NEW SCOPE    
-rm-project:rupe-magna-spatial-scope
-    a chs:SpaceProjectScope ;
-    rdfs:label "Rupe Magna, Grosio, Lombardy, Italy"@en .
-
-rm-project:rupe-magna-temporal-scope
-    a chs:TemporalProjectScope ;
-    tiapit:startTime "2025-09-01"^^xsd:date ;
-    tiapit:endTime "2025-09-30"^^xsd:date .
-
 
 
 # ---------------------------------------------------------------------------
 # A.2 — Archaeological site  [ODP: chs:CulturalProperty via arco:ArchaeologicalProperty]
 # ---------------------------------------------------------------------------
-rm:rupe-magna_park
-    rdf:type cis:ArcheologicalPark ;
-    owl:sameAs <https://www.wikidata.org/wiki/Q21234614> ;
-    # geo (lat/long/alt) + address (locality/region/country) are injected at
-    # build time from enrich-metadata.json (see _metadata_ttl in semRTI.py).
-    dct:description "Parco delle Incisioni Rupestri di Grosio — approximately 84 × 35 metres of alpine rock art surface in Upper Valtellina, Northern Italy, featuring over 5,454 petroglyphs spanning the Bronze and Iron Ages."@en ;
-    rdfs:label "Rupe Magna Rock Art Site"@en .
 
 rm-site:rupe-magna
     rdf:type owl:NamedIndividual, arco:ArchaeologicalProperty ;
@@ -144,19 +108,7 @@ rm-agent:huseyin-erdogan
     # name, email (mbox), orcid, affiliation, jobTitle are injected at build time
     # from enrich-metadata.json (see _metadata_ttl in semRTI.py) — single source.
 
-## NEW DEFINING THE ROLE HERE
-rm-agent:huseyin-roles
-    rdf:type acore:AgentRole ;
-    core:hasAgent rm-agent:huseyin-erdogan ;
-    roapit:withRole <https://dati.cultura.gov.it/lodview-arco/resource/Role/Photographer.html>,
-     <https://w3id.org/arco/resource/Role/Operator.html>,
-     <https://w3id.org/arco/resource/Role/DigitalTranscriptionOperator.html>,
-     <https://w3id.org/arco/resource/Role/RecordResponsibleAgent>  ;
-    chs:isRoleInSurvey rm-agent:survey-001 .
 
-
-
-#### WHERE IS RELIGHTLAB ?
 # ---------------------------------------------------------------------------
 # A.4 — Equipment  [ODP: chs:Hardware, subclass of chs:Equipment]
 #        Two shared instances referenced by every EquipmentConfiguration.

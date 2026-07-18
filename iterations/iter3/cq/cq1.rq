@@ -1,0 +1,31 @@
+# CQ1 — Which survey or investigation activities were performed on a given
+#        cultural property or on a specific feature of interest?
+#
+# Expected result: survey label + target entity label, for each survey
+# Test dataset:    data/examples/
+# Ontology:        rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# v1.4 notes:
+#  - survey→target link is acd:isSurveyOn (context-description ns), NOT chs:isSurveyOn.
+#  - RTISurvey ⊑ crmdig:D2_Digitization_Process, so the acquisition also exposes the
+#    target via crmdig:L1_digitized; both paths are unioned for robustness.
+#  - the target is always an arco:ArchaeologicalProperty, itself ⊑ chs:CulturalProperty
+#    AND ⊑ chs:FeatureOfInterest (the profile's central bridge).
+
+PREFIX chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX acd:    <https://w3id.org/arco/ontology/context-description/>
+PREFIX crmdig: <http://www.cidoc-crm.org/extensions/CRMdig/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?surveyLabel ?targetLabel
+WHERE {
+    ?survey a chs:CulturalHeritageSurvey ;
+            rdfs:label ?surveyLabel .
+
+    { ?survey acd:isSurveyOn      ?target . }
+    UNION
+    { ?survey crmdig:L1_digitized ?target . }
+
+    ?target rdfs:label ?targetLabel .
+}
+ORDER BY ?surveyLabel

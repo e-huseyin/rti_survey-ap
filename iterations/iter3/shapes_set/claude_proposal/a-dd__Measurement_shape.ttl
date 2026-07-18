@@ -1,0 +1,48 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix add:       <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix muapit:    <https://w3id.org/italia/onto/MU/> .
+@prefix rpm-rti:   <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  Aligned to rupemagna-rti-1.4.ttl. Changes vs the generated version:
+#   - muapit: rebound to https://w3id.org/italia/onto/MU/ (was ont/dul/muapit.owl#).
+#   - a-dd:->add:, rm-mtype:->rpm-rti:mtype-*, rm-shape:->rpm-shape:.
+#   - PTM decision: the 3 PTM header params (mtype-ptm-*) are NOT modelled as
+#     add:Measurement (not dimensioned muapit quantities), so they are out of scope
+#     here; the sh:or covers the 7 camera/image types.
+
+rpm-shape:MeasurementShape
+    a sh:NodeShape ;
+    sh:targetClass add:Measurement ;
+    rdfs:comment "One quantitative measurement (type + unit + value)." ;
+
+    sh:property [
+        sh:path add:measurementType ;
+        sh:qualifiedValueShape [ sh:class add:MeasurementType ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A measurement must have exactly one add:MeasurementType." ] ;
+
+    sh:property [
+        sh:path muapit:hasMeasurementUnit ;
+        sh:qualifiedValueShape [ sh:class muapit:MeasurementUnit ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A measurement must have exactly one muapit:MeasurementUnit." ] ;
+
+    sh:property [
+        sh:path muapit:value ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A measurement must have exactly one muapit:value." ] ;
+
+    sh:or (
+        [ sh:property [ sh:path add:measurementType ;
+              sh:in ( rpm-rti:mtype-iso rpm-rti:mtype-file-size rpm-rti:mtype-image-width rpm-rti:mtype-image-height ) ] ;
+          sh:property [ sh:path muapit:value ; sh:datatype xsd:integer ] ]
+        [ sh:property [ sh:path add:measurementType ;
+              sh:in ( rpm-rti:mtype-f-number rpm-rti:mtype-exposure-time rpm-rti:mtype-focal-length ) ] ;
+          sh:property [ sh:path muapit:value ; sh:datatype xsd:decimal ] ]
+    ) .

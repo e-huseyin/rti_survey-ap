@@ -1,0 +1,28 @@
+# CQ2  For each figure, how many JPEG / RAW / RTI files document it?
+#
+# Expected result: one row per figure with per-format file counts
+#                  (JPEG + RAW summed from numberOfItems; RTI counted as
+#                  distributions). Traverses survey→figure, filtering out the
+#                  co-asserted site on chs:isSurveyOn.
+# Test dataset:    data/examples/
+# Ontology:        ontology/core.owl + patterns/chs-odp.owl
+
+PREFIX dct:    <http://purl.org/dc/terms/>
+PREFIX dcat:   <http://www.w3.org/ns/dcat#>
+PREFIX schema: <https://schema.org/>
+PREFIX chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+
+SELECT ?figure
+  (SUM(IF(?fmt = "image/jpeg",            ?n, 0)) AS ?jpeg)
+  (SUM(IF(?fmt = "image/x-fujifilm-raf",  ?n, 0)) AS ?raw)
+  (SUM(IF(?fmt = "RTI (WEB)",             1,  0)) AS ?rti)
+WHERE {
+  ?ds a dcat:Dataset ; prov:wasGeneratedBy ?survey ; dcat:distribution ?d .
+  ?survey chs:isSurveyOn ?figure .
+  FILTER(CONTAINS(STR(?figure), "/figure/"))    # exclude the co-asserted site
+  ?d dct:format ?fmt .
+  OPTIONAL { ?d schema:numberOfItems ?n }
+}
+GROUP BY ?figure
+ORDER BY ?figure

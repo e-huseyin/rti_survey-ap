@@ -1,0 +1,30 @@
+# CQ3 — Which observations were produced during a given survey or
+#        investigation activity?
+#
+# Expected result: survey label + observation label + result label
+# Test dataset:    data/examples/
+# Ontology:        rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# v1.4 notes:
+#  - there is no chs:hasObservation. A survey reaches its 48 Observations through
+#    the ObservationCollection: chs:hasObservationCollection → chs:hasMember.
+#  - an Observation yields ONE result via chs:hasResult (the RAF acd:PhotographicDocumentation);
+#    the JPEG is a downstream derivative of rpm-rti:RAWDevelopment, not a sibling result.
+
+PREFIX chs:  <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?surveyLabel ?observationLabel ?resultLabel
+WHERE {
+    ?survey      a chs:CulturalHeritageSurvey ;
+                 rdfs:label                 ?surveyLabel ;
+                 chs:hasObservationCollection ?ocoll .
+    ?ocoll       chs:hasMember              ?observation .
+    ?observation rdfs:label                 ?observationLabel .
+
+    OPTIONAL {
+        ?observation chs:hasResult ?result .
+        ?result      rdfs:label    ?resultLabel .
+    }
+}
+ORDER BY ?surveyLabel ?observationLabel
