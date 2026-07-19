@@ -69,11 +69,10 @@ rpm-rti:rti
   dct:issued  "2026-07-15"^^xsd:date ;
   dct:modified "2026-07-16"^^xsd:date ;
   rdfs:label "Rupe Magna RTI Application Profile Ontology"@en ;
-  rdfs:comment """Self-contained profile (no owl:imports in the global/monolithic build): the CHS-ODP and supporting vocabularies are inlined and profiled rather than imported. All rdfs:domain / rdfs:range are PROFILE-SCOPED documentation, not global re-axiomatisations of the source ontologies. Cardinality, fixed-value and datatype constraints live in the companion SHACL file.
+  rdfs:comment """Self-contained profile (no owl:imports): the CHS-ODP and supporting vocabularies are inlined and profiled rather than imported. All rdfs:domain / rdfs:range are PROFILE-SCOPED documentation, not global re-axiomatisations of the source ontologies. Cardinality, fixed-value and datatype constraints live in the companion SHACL file.
 v1.2 adds the CHAD-AP-aligned Process Module: crmdig:D2 acquisition + crmdig:D10 software executions chained by L10/L11 over crmdig:D9 data objects. (v1.4 removes the dataset revision/quality grading design.)
-v1.5 (additive, backward-compatible) closes four data-coverage gaps that had no home in v1.4 — see the GAP-CLOSURE section in publication.ttl / process.ttl / integration.ttl: (1) software version; (2) pixel dimensions of the RTI output raster; (3) physical dimensions of hardware (via the existing measurement pattern, whose domain is widened from PhotographicDocumentation to also cover Equipment); (4) a reference page for equipment/software. An OPTIONAL GeoSPARQL geometry block is also provided so the site footprint can be a non-point WKT geometry alongside the scalar geo:lat/long/alt.
-Key alignment bridge: arco:ArchaeologicalProperty is a subclass of BOTH chs:CulturalProperty AND chs:FeatureOfInterest.
-This module set is also published in a MODULAR form (core + survey + observation + agent-role + technical + measurement + process + publication + integration) — see ../README.md."""@en ;
+v1.5 (additive, backward-compatible) closes four data-coverage gaps that had no home in v1.4 — see the GAP-CLOSURE section at the end: (1) software version; (2) pixel dimensions of the RTI output raster; (3) physical dimensions of hardware (via the existing measurement pattern, whose domain is widened from PhotographicDocumentation to also cover Equipment); (4) a reference page for equipment/software. An OPTIONAL GeoSPARQL geometry block is also provided so the site footprint can be a non-point WKT geometry alongside the scalar geo:lat/long/alt.
+Key alignment bridge: arco:ArchaeologicalProperty is a subclass of BOTH chs:CulturalProperty AND chs:FeatureOfInterest."""@en ;
   owl:versionInfo "1.5" .
 
 
@@ -123,7 +122,7 @@ crm:E52_Time-Span a owl:Class ; rdfs:label "Time-Span"@en .
 crm:E55_Type      a owl:Class ; rdfs:label "Type"@en .
 crm:E39_Actor     a owl:Class ; rdfs:label "Actor"@en .
 
-crmdig:D1_Digital_Object       a owl:Class ; rdfs:label "Digital Object"@en .
+crmdig:D1_Digital_Object       a owl:Class .
 crmdig:D2_Digitization_Process a owl:Class ; rdfs:subClassOf crm:E7_Activity ; rdfs:label "Digitization Process"@en .
 crmdig:D8_Digital_Device       a owl:Class ; rdfs:label "Digital Device"@en .
 crmdig:D9_Data_Object          a owl:Class ; rdfs:label "Data Object"@en .

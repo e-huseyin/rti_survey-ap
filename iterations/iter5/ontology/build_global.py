@@ -41,16 +41,22 @@ MOD_NS = rdflib.Namespace("https://w3id.org/rupemagna-rti/ontology/rti/1.5/modul
 
 def dedupe_union_class_restrictions(g: rdflib.Graph) -> int:
     """Collapse structurally-identical [ a owl:Class ; owl:unionOf (...) ]
-    blank-node restrictions into one.
+    blank-node restrictions into one — but ONLY when they're duplicates of the
+    SAME (subject, predicate) axiom repeated across module files, e.g.
+    dct:spatial's rdfs:domain restriction appearing in both survey.ttl and
+    publication.ttl. Deliberately does NOT merge two different axioms that
+    happen to restrict to the same class set (e.g. dct:spatial and
+    prov:wasGeneratedBy both restrict to unionOf(Dataset, Distribution)) —
+    those are two separate blank nodes in the ORIGINAL monolithic file too
+    (Turtle's `[...]` always mints a fresh blank node per occurrence), so
+    merging them would under-count relative to the original.
 
-    Blank nodes aren't identified by content, so the SAME restriction
-    (e.g. [ owl:unionOf ( chs:Observation chs:ObservationCollection ) ])
-    written verbatim in two different module files parses into two DIFFERENT
-    blank nodes once merged — harmless for CQ/SHACL (neither consults
-    rdfs:domain/range), but it leaves redundant parallel restriction nodes in
-    the merged graph. This collapses each group of union-restriction blank
-    nodes with identical member lists down to a single representative,
-    rewiring every triple that pointed at a duplicate.
+    Blank nodes aren't identified by content, so the SAME restriction written
+    verbatim in two different module files parses into two DIFFERENT blank
+    nodes once merged — harmless for CQ/SHACL (neither consults rdfs:domain/
+    range), but it leaves redundant parallel restriction nodes in the merged
+    graph. This rewires every triple that pointed at a duplicate onto one
+    representative.
     """
     from rdflib.collection import Collection
 
@@ -60,10 +66,15 @@ def dedupe_union_class_restrictions(g: rdflib.Graph) -> int:
             continue
         list_head = g.value(bnode, rdflib.OWL.unionOf)
         member_uris = tuple(Collection(g, list_head))
-        groups.setdefault(member_uris, []).append(bnode)
+        # Key by (every (subject, predicate) pair pointing at this bnode,
+        # member content) — NOT content alone — so only true cross-file
+        # duplicates of the same axiom collapse together.
+        owners = tuple(sorted(g.subject_predicates(bnode)))
+        key = (owners, member_uris)
+        groups.setdefault(key, []).append(bnode)
 
     removed = 0
-    for member_uris, bnodes in groups.items():
+    for key, bnodes in groups.items():
         if len(bnodes) < 2:
             continue
         keep, *dupes = bnodes
