@@ -1,0 +1,26 @@
+# CQ-A2 — Which procedure (E29) and which technique (E55) characterise an
+#         acquisition?
+#
+# Exercises §3 dual method typing: the changelog's headline claim that
+# chs:useMethod -> rpm-rti:RTIMethod (P33/E29) is paralleled by
+# crm:P32_used_general_technique -> rpm-rti:tech-rti (E55). A survey ontology
+# without the CHAD-AP dual typing returns only one column. Supersedes old CQ2.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# KG-completeness note (verified 2026-07-19 with rdflib): only
+# rpm-rti:survey-RTI-03 has a populated Survey layer in the current iter4 KG —
+# see cq1.rq/cq11.rq for the full finding. This query correctly returns 1 row.
+
+PREFIX chs:  <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX crm:  <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?surveyLabel ?methodLabel ?techniqueLabel
+WHERE {
+  ?survey a chs:CulturalHeritageSurvey ; rdfs:label ?surveyLabel .
+  OPTIONAL { ?survey chs:useMethod ?m .                 ?m rdfs:label ?methodLabel }
+  OPTIONAL { ?survey crm:P32_used_general_technique ?t . ?t rdfs:label ?techniqueLabel }
+}
+ORDER BY ?surveyLabel

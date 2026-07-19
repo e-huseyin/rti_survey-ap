@@ -1,0 +1,138 @@
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix geo:       <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix exif:   <http://www.w3.org/2003/12/exif/ns#> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix dul:    <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+
+@prefix arco:   <https://w3id.org/arco/ontology/arco/> .
+@prefix acd:    <https://w3id.org/arco/ontology/context-description/> .
+@prefix add:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix acore:  <https://w3id.org/arco/ontology/core/> .
+@prefix muapit: <https://w3id.org/italia/onto/MU/> .
+@prefix roapit: <https://w3id.org/italia/onto/RO/> .
+@prefix tiapit: <https://w3id.org/italia/onto/TI/> .
+@prefix cis:    <http://dati.beniculturali.it/cis/#> .
+
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmsci:  <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix crmarch: <http://www.cidoc-crm.org/extensions/CRMarchaeo/> .
+@prefix crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/> .
+@prefix aat:     <http://vocab.getty.edu/aat/> .
+
+@prefix rpm-rti: <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-mod: <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/> .
+
+
+###############################################################################
+# MODULE: CORE
+#
+# Ontology header, annotation-property declarations, and the small set of
+# CIDOC-CRM / CRMdig top-level class stubs (crm:E7_Activity, E52_Time-Span,
+# E55_Type, E39_Actor; crmdig:D1/D2/D8/D9/D10/D14; acore:Method, acore:Location;
+# chs:TemporalScope) that are subclassed or referenced from 3+ of the other
+# modules. This is the ONLY module every other base module imports. It imports
+# nothing itself.
+#
+# Part of the modular decomposition of rupemagna-rti-1_5.2.ttl — see
+# ../README.md for the full module map, the import graph, and how this
+# recombines (via owl:imports transitivity, and via the build_global.py merge
+# script) into the single global ontology file.
+###############################################################################
+
+rpm-mod:core
+  a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
+  dct:title "Rupe Magna RTI — Core module"@en ;
+  dct:description "Shared foundation module: ontology header metadata, Dublin-Core-as-annotation-property declarations, and the small set of CIDOC-CRM / CRMdig top-level class stubs reused across 3+ of the other rupemagna-rti-1_5.2 modules. Imported by every other base module; imports nothing."@en ;
+  rdfs:label "Rupe Magna RTI — Core module"@en ;
+  owl:versionInfo "1.5" .
+
+# --- Full ontology header, carried here verbatim from the monolithic file ---
+rpm-rti:rti
+  a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5> ;
+  dct:title "Rupe Magna RTI — Application Profile Ontology (ODP-aligned)"@en ;
+  dct:description "OWL application profile for the Rupe Magna RTI Knowledge Graph, built on the Cultural Heritage Survey Ontology Design Pattern (CulturalHeritageSurvey.ttl). Profiles classes and properties from the CHS-ODP, ArCo, DCAT, DCT, FOAF, GeoWGS84, MUAPIT, ROAPIT and TIAPIT, and aligns the acquisition→processing→review pipeline to the CHAD-AP Process Module (CRMdig)."@en ;
+  dct:creator <https://orcid.org/0000-0002-2965-0918>, <https://orcid.org/0000-0002-7302-9037> ;
+  dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dct:created "2026-05-08"^^xsd:date ;
+  dct:issued  "2026-07-15"^^xsd:date ;
+  dct:modified "2026-07-16"^^xsd:date ;
+  rdfs:label "Rupe Magna RTI Application Profile Ontology"@en ;
+  rdfs:comment """Self-contained profile (no owl:imports in the global/monolithic build): the CHS-ODP and supporting vocabularies are inlined and profiled rather than imported. All rdfs:domain / rdfs:range are PROFILE-SCOPED documentation, not global re-axiomatisations of the source ontologies. Cardinality, fixed-value and datatype constraints live in the companion SHACL file.
+v1.2 adds the CHAD-AP-aligned Process Module: crmdig:D2 acquisition + crmdig:D10 software executions chained by L10/L11 over crmdig:D9 data objects. (v1.4 removes the dataset revision/quality grading design.)
+v1.5 (additive, backward-compatible) closes four data-coverage gaps that had no home in v1.4 — see the GAP-CLOSURE section in publication.ttl / process.ttl / integration.ttl: (1) software version; (2) pixel dimensions of the RTI output raster; (3) physical dimensions of hardware (via the existing measurement pattern, whose domain is widened from PhotographicDocumentation to also cover Equipment); (4) a reference page for equipment/software. An OPTIONAL GeoSPARQL geometry block is also provided so the site footprint can be a non-point WKT geometry alongside the scalar geo:lat/long/alt.
+Key alignment bridge: arco:ArchaeologicalProperty is a subclass of BOTH chs:CulturalProperty AND chs:FeatureOfInterest.
+This module set is also published in a MODULAR form (core + survey + observation + agent-role + technical + measurement + process + publication + integration) — see ../README.md."""@en ;
+  owl:versionInfo "1.5" .
+
+
+###############################################################################
+# ANNOTATION PROPERTIES
+# Dublin Core metadata terms are declared as annotation properties only,
+# to keep the profile in OWL 2 DL (no annotation/object/datatype punning).
+###############################################################################
+
+skos:exactMatch  a owl:AnnotationProperty .
+skos:closeMatch  a owl:AnnotationProperty .
+skos:notation    a owl:AnnotationProperty .
+
+dct:title       a owl:AnnotationProperty .
+dct:description a owl:AnnotationProperty .
+dct:creator     a owl:AnnotationProperty .
+dct:license     a owl:AnnotationProperty .
+dct:rights      a owl:AnnotationProperty .
+dct:created     a owl:AnnotationProperty .
+dct:issued      a owl:AnnotationProperty .
+dct:identifier  a owl:AnnotationProperty ;
+  rdfs:comment "Human-readable local ID. On dcat:Dataset: session code (e.g. \"RTI-09\"); on arco:ArchaeologicalProperty: figure code (e.g. \"F01\")."@en .
+dct:format      a owl:AnnotationProperty ;
+  rdfs:comment "MIME type string: \"image/jpeg\", \"image/x-fujifilm-raf\", \"image/x-ptm\"."@en .
+
+foaf:name a owl:AnnotationProperty .
+foaf:mbox a owl:AnnotationProperty .
+
+schema:affiliation     a owl:AnnotationProperty .
+schema:jobTitle        a owl:AnnotationProperty .
+schema:brand           a owl:AnnotationProperty .
+schema:model           a owl:AnnotationProperty .
+schema:addressLocality a owl:AnnotationProperty .
+schema:addressRegion   a owl:AnnotationProperty .
+schema:addressCountry  a owl:AnnotationProperty .
+
+
+###############################################################################
+# SHARED CIDOC-CRM TOP-LEVEL CLASS STUBS
+# Bare "a owl:Class" declarations, reused (as rdfs:subClassOf parents or
+# rdfs:domain/range targets) across 3+ other modules. Declaring them once here
+# is what lets every base module import ONLY core.ttl instead of each other.
+###############################################################################
+
+crm:E7_Activity   a owl:Class ; rdfs:label "Activity"@en .
+crm:E52_Time-Span a owl:Class ; rdfs:label "Time-Span"@en .
+crm:E55_Type      a owl:Class ; rdfs:label "Type"@en .
+crm:E39_Actor     a owl:Class ; rdfs:label "Actor"@en .
+
+crmdig:D1_Digital_Object       a owl:Class ; rdfs:label "Digital Object"@en .
+crmdig:D2_Digitization_Process a owl:Class ; rdfs:subClassOf crm:E7_Activity ; rdfs:label "Digitization Process"@en .
+crmdig:D8_Digital_Device       a owl:Class ; rdfs:label "Digital Device"@en .
+crmdig:D9_Data_Object          a owl:Class ; rdfs:label "Data Object"@en .
+crmdig:D10_Software_Execution  a owl:Class ; rdfs:subClassOf crm:E7_Activity ; rdfs:label "Software Execution"@en .
+crmdig:D14_Software            a owl:Class ; rdfs:label "Software"@en .
+
+acore:Method   a owl:Class ; rdfs:label "Method"@en .
+acore:Location a owl:Class ; rdfs:label "Location"@en .
+
+chs:TemporalScope a owl:Class ; rdfs:label "Temporal Scope"@en .
+
+# --- end core.ttl -----------------------------------------------------------

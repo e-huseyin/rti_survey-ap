@@ -1,0 +1,47 @@
+# CQ-B2 — Confirm the JPEG is a derivative, not a sibling result of the
+#         exposure. ⚙
+#
+# Exercises §4 directly: the model's correctness hinges on the RAF being the
+# observation's result while the JPEG is the output of rpm-rti:RAWDevelopment.
+# This CQ should return, per observation, its RAF result AND the developed
+# image that derivedFrom it — and the developed image must NOT appear as a
+# chs:hasResult of the observation.
+#
+# Entailment note: relies on the rpm-rti:derivedFrom property chain
+# (L11i_was_output_of o L10_had_input). Run against a materialised graph (or an
+# OWL-RL reasoner).
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# Verified 2026-07-19 with rdflib against rupe-magna-knowledge-graph.ttl +
+# rupemagna-rti-1_5.2.ttl: 0 rows. This is not a query bug — it is exactly the
+# diagnostic this CQ is designed to run, and it fails the test. chs:hasResult
+# is asserted exactly ONCE in the whole KG, on the ObservationCollection itself
+# (rpm-rti:ocoll-RTI-03 chs:hasResult rpm-rti:data-RTI-03), never on an
+# individual chs:Observation. So the mandatory `?obs ... chs:hasResult ?raf`
+# pattern never matches, and the query correctly reports that the "each
+# Observation yields exactly one chs:hasResult" premise (Group B's stated
+# design intent) does not hold in this KG snapshot. Left unchanged per project
+# decision: fix broken queries, but don't weaken a query's semantics just to
+# force a non-empty result, and don't touch the KG/ontology. See also
+# cq3.rq/cq13.rq, which surface the same gap less directly (their OPTIONAL
+# hasResult always comes back unbound).
+
+PREFIX chs:     <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?observationLabel ?rafLabel ?developedLabel
+WHERE {
+  ?obs a chs:Observation ; rdfs:label ?observationLabel ;
+       chs:hasResult ?raf .
+  ?raf rdfs:label ?rafLabel .
+  OPTIONAL {
+    ?developed rpm-rti:derivedFrom ?raw .
+    ?raw ^chs:hasResult ?ocoll . ?ocoll chs:hasMember ?obs .
+    ?developed a rpm-rti:DevelopedImageSet ; rdfs:label ?developedLabel .
+    FILTER NOT EXISTS { ?obs chs:hasResult ?developed }
+  }
+}
+ORDER BY ?observationLabel

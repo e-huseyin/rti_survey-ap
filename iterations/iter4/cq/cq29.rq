@@ -1,0 +1,27 @@
+# CQ-G4 — Which renderings were produced from a given RTI model? ⚠
+#
+# Exercises §3's explicit model-vs-rendering distinction (rpm-rti:RTIRendering
+# != rpm-rti:RTIModel). Surfaces a gap: the TBox provides no dedicated
+# renderedFrom property, so this only works if a rendering is the
+# L11_had_output of a D10 that took the model as L10_had_input (hence
+# derivedFrom). If your data has renderings, decide whether an explicit link is
+# warranted.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# Verified 2026-07-19 with rdflib: 0 rows, confirmed — not a query bug. There
+# are zero rpm-rti:RTIRendering individuals anywhere in the KG, exactly the gap
+# already flagged with ⚠ above. Left unchanged per project decision: don't add
+# example data or ontology terms to force a result.
+
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?modelLabel ?renderingLabel
+WHERE {
+  ?model a rpm-rti:RTIModel ; rdfs:label ?modelLabel .
+  ?rendering a rpm-rti:RTIRendering ; rpm-rti:derivedFrom+ ?model ;
+             rdfs:label ?renderingLabel .
+}
+ORDER BY ?modelLabel

@@ -1,0 +1,41 @@
+# CQ-D1 — Which hardware and which software were used across a session's
+#         pipeline?
+#
+# Exercises §5: the new chs:Hardware / chs:Software split under chs:Equipment,
+# plus the process-module distinction between hardware on the acquisition
+# (crm:P16_used_specific_object / rpm-rti:usedDevice, a D8 device) and software
+# on each execution (crmdig:L23_used_software_or_firmware / rpm-rti:usedSoftware,
+# a D14). A hardware-only ontology (iter2) cannot populate the software column.
+# Supersedes old CQ5.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# KG-completeness note (verified 2026-07-19 with rdflib): the software rows are
+# fully populated (48 = 24 sessions x {RAWDevelopment: darktable, RTIFitting:
+# RelightLab}), but the hardware rows are not — crm:P16_used_specific_object is
+# asserted only once in the whole KG, on rpm-rti:survey-RTI-03 (2 items: camera
+# + dome). The other 23 sessions' Survey individuals are unpopulated (see
+# cq1.rq/cq11.rq), so this query correctly returns 50 rows (48 software + 2
+# hardware), not the 96 you'd get if every session had recorded hardware use.
+
+PREFIX crm:     <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX chs:     <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?activityLabel ?resourceLabel ?resourceKind
+WHERE {
+  ?activity a crm:E7_Activity ; rdfs:label ?activityLabel .
+  {
+    ?activity crm:P16_used_specific_object|rpm-rti:usedDevice ?res .
+    ?res a chs:Hardware ; rdfs:label ?resourceLabel .
+    BIND("hardware" AS ?resourceKind)
+  } UNION {
+    ?activity crmdig:L23_used_software_or_firmware|rpm-rti:usedSoftware ?res .
+    ?res a chs:Software ; rdfs:label ?resourceLabel .
+    BIND("software" AS ?resourceKind)
+  }
+}
+ORDER BY ?activityLabel ?resourceKind

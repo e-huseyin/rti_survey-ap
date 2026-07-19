@@ -1,0 +1,151 @@
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix geo:       <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix exif:   <http://www.w3.org/2003/12/exif/ns#> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix dul:    <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+
+@prefix arco:   <https://w3id.org/arco/ontology/arco/> .
+@prefix acd:    <https://w3id.org/arco/ontology/context-description/> .
+@prefix add:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix acore:  <https://w3id.org/arco/ontology/core/> .
+@prefix muapit: <https://w3id.org/italia/onto/MU/> .
+@prefix roapit: <https://w3id.org/italia/onto/RO/> .
+@prefix tiapit: <https://w3id.org/italia/onto/TI/> .
+@prefix cis:    <http://dati.beniculturali.it/cis/#> .
+
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmsci:  <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix crmarch: <http://www.cidoc-crm.org/extensions/CRMarchaeo/> .
+@prefix crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/> .
+@prefix aat:     <http://vocab.getty.edu/aat/> .
+
+@prefix rpm-rti: <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-mod: <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/> .
+
+
+###############################################################################
+# MODULE: AGENT-ROLE  (Group C — Reified agents & role classes; CQ-C1/C2)
+#
+# Imports core.ttl only. Carries full duplicates of hasLocation and hasSite
+# (both also declared in survey.ttl), plus lightweight stubs for the foreign
+# classes those reference. See ../README.md.
+###############################################################################
+
+rpm-mod:agent-role
+  a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/agent-role/1.5> ;
+  owl:imports <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
+  dct:title "Rupe Magna RTI — Agent/Role module (Group C)"@en ;
+  dct:description "PC14-reified agent-role pattern (acore:AgentRole, hasAgentRole/hasAgent, roapit:withRole/Role), PhotographerRole/AnalystRole, foaf:Person / acore:Agent, plus (duplicated, full) hasLocation and hasSite. Corresponds to CQ group C."@en ;
+  rdfs:label "Rupe Magna RTI — Agent/Role module"@en ;
+  owl:versionInfo "1.5" .
+
+
+###############################################################################
+# NATIVE
+###############################################################################
+
+acore:AgentRole
+  a owl:Class ;
+  rdfs:subClassOf crm:PC14_carried_out_by ;
+  rdfs:label "Agent Role"@en ;
+  rdfs:comment "Reified agent–role link for a survey. URI pattern rpm-rti:role-{sessionID}-photographer. acore:hasAgent → the person; roapit:withRole → a roapit:Role individual (e.g. rpm-rti:role-photographer, a rpm-rti:PhotographerRole)."@en .
+
+cis:CulturalInstituteOrSite a owl:Class ;
+  rdfs:label "Cultural Institute or Site"@en .
+
+roapit:Role a owl:Class ;
+  rdfs:subClassOf crm:E55_Type ;
+  rdfs:label "Role"@en .
+
+acore:hasAgentRole
+  a owl:ObjectProperty ;
+  rdfs:domain crm:E7_Activity ;
+  rdfs:range  acore:AgentRole ;
+  rdfs:label "has agent role"@en ;
+  rdfs:comment "Links any activity to a reified AgentRole. Domain broadened from the survey to crm:E7_Activity so the acquisition (D2) and the RAW-development / RTI-fitting executions (D10) can each carry their role: rpm-rti:role-{id}-photographer / -analyst. crm:P14_carried_out_by remains available as the un-reified shortcut."@en ;
+  rdfs:subPropertyOf crm:P01i_is_domain_of .
+
+acore:hasAgent
+  a owl:ObjectProperty ;
+  rdfs:domain acore:AgentRole ;
+  rdfs:range  foaf:Person ;
+  rdfs:label "has agent"@en ;
+  rdfs:comment "Links the AgentRole to the person who plays it (rpm-rti:agent-huseyin-erdogan)."@en ;
+  rdfs:subPropertyOf crm:P02_has_range .
+
+roapit:withRole
+  a owl:ObjectProperty ;
+  rdfs:domain acore:AgentRole ;
+  rdfs:range  roapit:Role ;
+  rdfs:label "with role"@en ;
+  rdfs:comment "Links the AgentRole to the role individual it confers (e.g. rpm-rti:role-photographer)."@en ;
+  rdfs:subPropertyOf crm:P14.1_in_the_role_of .
+
+schema:identifier
+  a owl:ObjectProperty ;
+  rdfs:domain foaf:Person ;
+  rdfs:label "identifier"@en ;
+  rdfs:comment "Links a person to their ORCID URI."@en .
+
+rpm-rti:PhotographerRole
+  a owl:Class ;
+  rdfs:subClassOf roapit:Role ;
+  rdfs:label "Photographer role"@en .
+
+rpm-rti:AnalystRole
+  a owl:Class ;
+  rdfs:subClassOf roapit:Role ;
+  rdfs:label "Analyst role"@en .
+
+foaf:Person
+  a owl:Class ;
+  rdfs:label "Person"@en ;
+  rdfs:comment "One shared individual: rpm-rti:agent-huseyin-erdogan (foaf:Person + acore:Agent)."@en .
+
+acore:Agent
+  a owl:Class ;
+  rdfs:subClassOf crm:E39_Actor ;
+  rdfs:label "Agent"@en ;
+  rdfs:comment "Co-typed with foaf:Person on rpm-rti:agent-huseyin-erdogan — the ArCo-core / CRM-actor side of the same individual, alongside acore:AgentRole's own reified links (acore:hasAgent, roapit:withRole)."@en .
+
+
+###############################################################################
+# DUPLICATED (full) — bridge properties Group C participates in.
+###############################################################################
+
+# Also declared, verbatim, in survey.ttl (domain co-owned there).
+acore:hasLocation
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( cis:CulturalInstituteOrSite chs:CulturalHeritageSurvey arco:ArchaeologicalProperty ) ] ;
+  rdfs:range  acore:Location ;
+  rdfs:label "has location"@en .
+
+# Also declared, verbatim, in survey.ttl (domain owned there).
+cis:hasSite
+  a owl:ObjectProperty ;
+  rdfs:domain arco:ArchaeologicalPark ;
+  rdfs:range  cis:CulturalInstituteOrSite ;
+  rdfs:label "has site"@en .
+
+
+###############################################################################
+# LIGHTWEIGHT STUBS — foreign classes referenced above. Full definitions live
+# in their owning module (noted per stub).
+###############################################################################
+
+chs:CulturalHeritageSurvey a owl:Class ; rdfs:label "Cultural Heritage Survey"@en .  # full definition: survey.ttl
+arco:ArchaeologicalProperty a owl:Class ; rdfs:label "Archaeological Property"@en .  # full definition: survey.ttl
+arco:ArchaeologicalPark a owl:Class ; rdfs:label "Archaeological Park"@en .          # full definition: survey.ttl
+
+# --- end agent-role.ttl -------------------------------------------------------

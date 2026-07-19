@@ -1,0 +1,67 @@
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rpm-rti: <https://w3id.org/rupemagna-rti/ontology#> .
+
+###############################################################################
+# rupemagna-rti-1_5.2 — MODULAR ENTRY POINT
+#
+# This file carries no classes or properties of its own. It exists so that
+# loading ONE file (this one) pulls in the entire ontology via owl:imports:
+#
+#   rupemagna-rti-1_5.2-modular.ttl
+#     -> modules/core.ttl          (Group-agnostic shared foundation)
+#     -> modules/survey.ttl        (Group A)
+#     -> modules/observation.ttl   (Group B)
+#     -> modules/agent-role.ttl    (Group C)
+#     -> modules/technical.ttl     (Group D)
+#     -> modules/measurement.ttl   (Group E)
+#     -> modules/process.ttl       (Group F)
+#     -> modules/publication.ttl   (Group G)
+#
+# There are only 8 files, no separate "integration" module: every class or
+# property whose axioms span two or more modules (e.g. rpm-rti:RTISurvey,
+# chs:hasResult, add:hasMeasurementCollection) is declared IN FULL, verbatim,
+# in EVERY module it touches — not imported from a single canonical location.
+# Each of the 8 modules also carries lightweight stubs for any purely-foreign
+# class its own duplicated axioms reference, so every module is independently
+# complete and renders a full diagram when opened alone in Protégé /
+# OWL2Graffoo. Each module still declares owl:imports core.ttl for the small
+# set of shared CIDOC-CRM/CRMdig top-level class stubs (E7_Activity, D9, etc.)
+# reused by 3+ modules.
+#
+# owl:imports is transitive under OWL 2 semantics, so a reasoner or a tool
+# that resolves imports (Protégé, most SHACL/triple-store setups configured
+# with a catalog) only needs to load THIS file. Tools that do NOT resolve
+# owl:imports automatically (e.g. a bare rdflib Graph().parse() call) must
+# load all 8 files in modules/ explicitly — see build_global.py, which does
+# exactly that, and additionally DEDUPLICATES the intentional cross-module
+# duplicates (RDF triples are a set — parsing the same triple twice is a
+# no-op) to produce the standalone rupemagna-rti-1_5.2-global.ttl.
+#
+# See modules/README.md (one level down) for the full module map, which
+# classes/properties are duplicated where and why, and the verification
+# method/results proving this decomposition (and the global.ttl it recombines
+# into) is semantically identical to the original monolithic
+# rupemagna-rti-1_5.2.ttl.
+###############################################################################
+
+rpm-rti:rti-modular
+  a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modular> ;
+  owl:imports
+    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ,
+    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/survey/1.5> ,
+    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/observation/1.5> ,
+    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/agent-role/1.5> ,
+    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/technical/1.5> ,
+    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/measurement/1.5> ,
+    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/process/1.5> ,
+    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/publication/1.5> ;
+  dct:title "Rupe Magna RTI — Application Profile Ontology (modular entry point)"@en ;
+  dct:description "Modular decomposition of rupemagna-rti-1_5.2.ttl into 8 files under modules/ (core, survey, observation, agent-role, technical, measurement, process, publication), each importing only core.ttl and each carrying full duplicates of every cross-module class/property it touches, so every module is independently Graffoo-renderable. Loading this single file pulls in the whole ontology. See modules/README.md."@en ;
+  rdfs:label "Rupe Magna RTI Application Profile Ontology — modular"@en ;
+  owl:versionInfo "1.5" .
+
+# --- end rupemagna-rti-1_5.2-modular.ttl ----------------------------------

@@ -1,0 +1,37 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcat:      <http://www.w3.org/ns/dcat#> .
+@prefix dct:       <http://purl.org/dc/terms/> .
+@prefix rpm-rti:   <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  New in iter5. From tests/shapes/constraints_definition.md: "11 series total
+#  (F01-F11) ... dct:creator always huseyin-erdogan". The exact-11 total is a
+#  whole-graph count, not a per-instance SHACL constraint, so it is left as a
+#  comment rather than encoded here (see the X-DigCheck coverage-analysis
+#  reports for that check instead); everything checkable on a single focus node
+#  is encoded below. Same dct:creator/dct:license hasValue pattern as
+#  dcat:Dataset, since every series individual in the KG carries both.
+
+rpm-shape:DatasetSeriesShape
+    a sh:NodeShape ;
+    sh:targetClass dcat:DatasetSeries ;
+    rdfs:comment "Groups all RTI datasets for one rock art figure (one series per figure, F01-F11)." ;
+
+    sh:property [
+        sh:path dcat:seriesMember ;
+        sh:class dcat:Dataset ;
+        sh:minCount 1 ;
+        sh:message "A dataset series must have at least one dcat:seriesMember." ] ;
+
+    sh:property [
+        sh:path dct:creator ;
+        sh:hasValue rpm-rti:agent-huseyin-erdogan ;
+        sh:minCount 1 ;
+        sh:message "A dataset series must have dct:creator rpm-rti:agent-huseyin-erdogan." ] ;
+
+    sh:property [
+        sh:path dct:license ;
+        sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
+        sh:minCount 1 ;
+        sh:message "A dataset series must have dct:license CC BY 4.0." ] .
