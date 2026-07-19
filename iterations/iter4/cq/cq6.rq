@@ -16,6 +16,13 @@
 #
 # Best-effort placeholder: enumerate any Interpretation individuals currently present.
 # (Returns empty against the standard v1.4 example data.)
+#
+# Re-verified 2026-07-19 with rdflib against iterations/iter4/rupe-magna-knowledge-graph.ttl
+# + rupemagna-rti-1_5.2.ttl (ontology + data merged): 0 rows, confirmed. This is not a
+# query bug — there are zero chs:Interpretation individuals in the KG, and the ontology
+# still declares no basedOn/supports property. Left unchanged per project decision: fix
+# the other broken CQs' queries, but don't add speculative ontology terms or fabricated
+# example data for the interpretation layer.
 
 PREFIX chs:  <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

@@ -11,13 +11,27 @@
 #    target via crmdig:L1_digitized; both paths are unioned for robustness.
 #  - the target is always an arco:ArchaeologicalProperty, itself ⊑ chs:CulturalProperty
 #    AND ⊑ chs:FeatureOfInterest (the profile's central bridge).
+#
+# FIX (2026-07-19): added DISTINCT — for RTI-03, both UNION branches
+# (acd:isSurveyOn and crmdig:L1_digitized) point at fig-F01, producing a
+# duplicate row without it. Verified with rdflib: 3 rows -> 2 (fig-F01, site).
+#
+# KG-completeness note (verified 2026-07-19): only rpm-rti:survey-RTI-03 has a
+# populated Survey layer in the current iter4 KG (confirmed with rdflib:
+# chs:CulturalHeritageSurvey has exactly 1 instance). The other 23 sessions'
+# survey-RTI-XX individuals are referenced (e.g. via prov:wasGeneratedBy,
+# crmdig:L10_had_input) but never declared as subjects — no type, no label, no
+# properties. Every survey-anchored CQ in this suite (A1/A2/C1/D1/D2/F3, i.e.
+# this file, cq2, cq4/cq15, cq5/cq17, cq8/cq18, cq23) is correctly returning
+# RTI-03-only results; that reflects this KG-generation gap, not a query
+# defect. Not fixed here per project decision to leave the KG/ontology alone.
 
 PREFIX chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
 PREFIX acd:    <https://w3id.org/arco/ontology/context-description/>
 PREFIX crmdig: <http://www.cidoc-crm.org/extensions/CRMdig/>
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?surveyLabel ?targetLabel
+SELECT DISTINCT ?surveyLabel ?targetLabel
 WHERE {
     ?survey a chs:CulturalHeritageSurvey ;
             rdfs:label ?surveyLabel .

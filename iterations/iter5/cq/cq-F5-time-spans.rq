@@ -1,0 +1,29 @@
+# CQ-F5 — When did each pipeline activity run (time-spans)?
+#
+# Exercises the process-module temporal axes: crm:P4_has_time-span -> E52 with
+# P82a/P82b, and the survey's own chs:hasTemporalScope -> tiapit:TimeInterval
+# (start/end). Tests that the CHAD-AP time-span carrier is populated on
+# activities, not only on the survey scope.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+
+PREFIX crm:    <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX tiapit: <https://w3id.org/italia/onto/TI/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?activityLabel ?begin ?end
+WHERE {
+  ?activity a crm:E7_Activity ; rdfs:label ?activityLabel .
+  {
+    ?activity crm:P4_has_time-span ?ts .
+    OPTIONAL { ?ts crm:P82a_begin_of_the_begin ?begin }
+    OPTIONAL { ?ts crm:P82b_end_of_the_end     ?end }
+  } UNION {
+    ?activity chs:hasTemporalScope ?ti .
+    OPTIONAL { ?ti tiapit:startTime ?begin }
+    OPTIONAL { ?ti tiapit:endTime   ?end }
+  }
+}
+ORDER BY ?begin ?activityLabel

@@ -10,6 +10,18 @@
 #    the ObservationCollection: chs:hasObservationCollection → chs:hasMember.
 #  - an Observation yields ONE result via chs:hasResult (the RAF acd:PhotographicDocumentation);
 #    the JPEG is a downstream derivative of rpm-rti:RAWDevelopment, not a sibling result.
+#
+# Data findings (verified 2026-07-19 with rdflib, not fixed per project decision
+# to leave the KG/ontology alone):
+#  1. Only rpm-rti:survey-RTI-03 has a populated Survey/ObservationCollection
+#     layer in the current iter4 KG — see cq1.rq/cq11.rq for the full finding.
+#     This query correctly returns 48 rows, all from RTI-03.
+#  2. chs:hasResult is asserted exactly ONCE in the whole KG — on the
+#     ObservationCollection itself, pointing to the Dataset (rpm-rti:ocoll-RTI-03
+#     chs:hasResult rpm-rti:data-RTI-03), never on an individual chs:Observation.
+#     So ?resultLabel is unbound for all 48 rows; the "one result per
+#     observation" premise in the v1.4 notes above does not hold in this KG
+#     snapshot (see also cq14.rq / CQ-B2, which surfaces the same gap directly).
 
 PREFIX chs:  <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

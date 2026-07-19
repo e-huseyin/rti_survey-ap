@@ -6,17 +6,28 @@
 # chs:EquipmentConfiguration (which IS an add:MeasurementCollection).
 #
 # Expected result: config label + parameter type + value + unit
-# Test dataset:    data/examples/
+# Test dataset:    data/examples/ (run with the ontology graph also loaded — see FIX below)
 # Ontology:        rupemagna-rti 1.4 (CHS-ODP profile) + ArCo a-dd / MU modules
 #
 # v1.4 notes:
 #  - the numeric value property is muapit:value (MU namespace), NOT add:value.
 #  - add:hasMeasurement / add:measurementType are the a-dd properties (same URIs, add: prefix).
-#  - EquipmentConfiguration groups the 4 exposure measurements directly via add:hasMeasurement.
-#    (Per-image file-size/width/height measurements hang off the photograph's own
-#    add:hasMeasurementCollection instead.)
+#  - EquipmentConfiguration does NOT carry add:hasMeasurement directly: it points via
+#    add:hasMeasurementCollection to a separate MeasurementCollection individual, and the
+#    4 exposure measurements hang off THAT collection.
+#  - measurement-type and unit individuals (rdfs:label) are declared in the ontology
+#    (TBox), not in the instance data — the query needs both graphs loaded (Fuseki's
+#    default/union graph, or `g.parse()` both files) or the type/unit labels won't bind.
+#  - measurement units carry both @en and @it rdfs:label — filtered to @en to avoid
+#    duplicate rows per language.
+#
+# FIX (2026-07-19): the original query joined chs:EquipmentConfiguration directly to
+# add:hasMeasurement, skipping the intermediate add:hasMeasurementCollection hop — it
+# returned 0 rows. Verified with rdflib against rupe-magna-knowledge-graph.ttl +
+# rupemagna-rti-1_5.2.ttl: now returns exactly 4 rows for RTI-03 (ISO, exposure time,
+# aperture, focal length), each with its English unit label.
 
-PREFIX chs:   <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
 PREFIX add:    <https://w3id.org/arco/ontology/denotative-description/>
 PREFIX muapit: <https://w3id.org/italia/onto/MU/>
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
@@ -24,8 +35,9 @@ PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?configLabel ?paramTypeLabel ?paramValue ?unitLabel
 WHERE {
     ?config a chs:EquipmentConfiguration ;
-            rdfs:label          ?configLabel ;
-            add:hasMeasurement  ?measurement .
+            rdfs:label                    ?configLabel ;
+            add:hasMeasurementCollection   ?mcoll .
+    ?mcoll  add:hasMeasurement  ?measurement .
     ?measurement add:measurementType ?paramType ;
                  muapit:value        ?paramValue .
     ?paramType rdfs:label ?paramTypeLabel .
@@ -33,6 +45,7 @@ WHERE {
     OPTIONAL {
         ?measurement muapit:hasMeasurementUnit ?unit .
         ?unit        rdfs:label                ?unitLabel .
+        FILTER (LANG(?unitLabel) = "en")
     }
 }
 ORDER BY ?configLabel ?paramTypeLabel

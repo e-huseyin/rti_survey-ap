@@ -1,0 +1,45 @@
+# CQ-D2 — Which exposure parameters (ISO, aperture, shutter, focal length)
+#         characterise a session, with value and unit?
+#
+# Exercises §5/§6: chs:EquipmentConfiguration is itself an
+# add:MeasurementCollection grouping the four exposure measurements directly
+# via add:hasMeasurement; value is muapit:value (MU ns), unit via
+# muapit:hasMeasurementUnit. Supersedes old CQ8.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile) — run with the ontology graph
+#           also loaded (measurement-type/unit rdfs:label live in the TBox, not
+#           the instance data).
+#
+# FIX (2026-07-19): EquipmentConfiguration does not carry add:hasMeasurement
+# directly — it points via add:hasMeasurementCollection to a separate
+# MeasurementCollection individual, and the exposure measurements hang off
+# THAT collection (same bug as old CQ8). Added the missing hop, plus an @en
+# language filter (units carry both @en and @it rdfs:label, which otherwise
+# doubles every row). Verified with rdflib against
+# rupe-magna-knowledge-graph.ttl + rupemagna-rti-1_5.2.ttl: was 0 rows, now
+# returns exactly 4 (ISO, exposure time, aperture, focal length) for RTI-03.
+#
+# KG-completeness note: only RTI-03 has a populated EquipmentConfiguration in
+# the current iter4 KG, so 4 rows (1 session x 4 parameters) is the complete,
+# correct answer, not a partial one — see the master KG-completeness finding
+# noted in cq-A1-survey-figure.rq / cq-D1-hardware-software.rq.
+
+PREFIX chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX add:    <https://w3id.org/arco/ontology/denotative-description/>
+PREFIX muapit: <https://w3id.org/italia/onto/MU/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?configLabel ?paramTypeLabel ?paramValue ?unitLabel
+WHERE {
+  ?config a chs:EquipmentConfiguration ; rdfs:label ?configLabel ;
+          add:hasMeasurementCollection ?mcoll .
+  ?mcoll add:hasMeasurement ?meas .
+  ?meas add:measurementType ?ptype ; muapit:value ?paramValue .
+  ?ptype rdfs:label ?paramTypeLabel .
+  OPTIONAL {
+    ?meas muapit:hasMeasurementUnit ?u . ?u rdfs:label ?unitLabel .
+    FILTER (LANG(?unitLabel) = "en")
+  }
+}
+ORDER BY ?configLabel ?paramTypeLabel

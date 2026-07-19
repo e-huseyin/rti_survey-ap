@@ -10,6 +10,11 @@
 #    only the chs: namespace was corrected.
 #  - the EquipmentConfiguration is also an add:MeasurementCollection carrying the
 #    4 exposure measurements (see CQ8); its Hardware is linked via chs:usesEquipment.
+#
+# KG-completeness note (verified 2026-07-19 with rdflib): only
+# rpm-rti:survey-RTI-03 has a populated Survey layer in the current iter4 KG —
+# see cq1.rq/cq11.rq. This query correctly returns 2 rows (the 2 hardware
+# items on RTI-03's EquipmentConfiguration).
 
 PREFIX chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
