@@ -36,23 +36,26 @@
 ###############################################################################
 # MODULE: AGENT-ROLE  (Group C — Reified agents & role classes; CQ-C1/C2)
 #
-# Declares owl:imports core.ttl for documentation/reasoner purposes, but does
-# NOT rely on it resolving: every core.ttl stub this module's own axioms
-# actually terminate in (crm:E7_Activity, E55_Type, E39_Actor,
-# crmdig:D2_Digitization_Process, D10_Software_Execution) is ALSO duplicated
-# locally, verbatim. This module is therefore fully self-contained and
-# Graffoo-renderable even when opened on its own with imports unresolved
-# (the module's owl:imports IRI is not a fetchable URL and no Protégé catalog
-# maps it to the local file — see ../README.md).
+# Instantiates: the CIDOC-CRM PC14 (Carried Out By) reified n-ary relation
+# pattern, profiled via ArCo's acore:AgentRole and ROAPIT's Role vocabulary.
 #
-# Also carries full duplicates of hasLocation and hasSite (both also declared
-# in survey.ttl), and of chs:CulturalHeritageSurvey / rpm-rti:RTISurvey (also
-# in survey.ttl / process.ttl) — the concrete Survey/Digitization-Process
-# classes that acore:hasAgentRole's crm:E7_Activity domain actually resolves
-# to for this profile — plus lightweight stubs for the remaining foreign
-# classes referenced, and 4 minimal typing stubs for external CIDOC-CRM terms
-# this module's own axioms point to but that were left completely untyped in
-# the original ontology (see the EXTERNAL VOCABULARY STUBS section below).
+# Declares owl:imports core.ttl, resolved via ../catalog-v001.xml (Protégé/
+# OWL2Graffoo) so the shared CIDOC-CRM stubs this module's own axioms
+# terminate in (crm:E7_Activity, E55_Type, E39_Actor,
+# crmdig:D2_Digitization_Process, D10_Software_Execution) come from core.ttl
+# and are no longer duplicated here.
+#
+# Still carries full duplicates of chs:CulturalHeritageSurvey /
+# rpm-rti:RTISurvey (also in survey.ttl / process.ttl) — the concrete
+# Survey/Digitization-Process classes that acore:hasAgentRole's
+# crm:E7_Activity domain actually resolves to for this profile — all
+# SIBLING-module duplicates, unaffected by the catalog fix (no import between
+# siblings by design — see ../README.md) — plus lightweight stubs for the
+# remaining foreign classes referenced, and 4 minimal typing stubs for
+# external CIDOC-CRM terms this module's own axioms point to but that were
+# left completely untyped in the original ontology (see the EXTERNAL
+# VOCABULARY STUBS section below — those are genuinely NOT core.ttl content,
+# so the catalog fix doesn't touch them either).
 ###############################################################################
 
 rpm-mod:agent-role
@@ -60,7 +63,7 @@ rpm-mod:agent-role
   owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/agent-role/1.5> ;
   owl:imports <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
   dct:title "Rupe Magna RTI — Agent/Role module (Group C)"@en ;
-  dct:description "PC14-reified agent-role pattern (acore:AgentRole, hasAgentRole/hasAgent, roapit:withRole/Role), PhotographerRole/AnalystRole, foaf:Person / acore:Agent, plus (duplicated, full) hasLocation, hasSite, chs:CulturalHeritageSurvey and rpm-rti:RTISurvey — showing concretely what an agent role attaches to (Survey, Digitization Process, Software Execution) — plus minimal owl:Class/owl:ObjectProperty typing stubs for external CRM terms (crm:PC14_carried_out_by, P01i_is_domain_of, P02_has_range, P14.1_in_the_role_of) needed for Graffoo rendering. Corresponds to CQ group C."@en ;
+  dct:description "PC14-reified agent-role pattern (acore:AgentRole, hasAgentRole/hasAgent, roapit:withRole/Role), PhotographerRole/AnalystRole, foaf:Person / acore:Agent, plus (duplicated, full) chs:CulturalHeritageSurvey and rpm-rti:RTISurvey — showing concretely what an agent role attaches to (Survey, Digitization Process, Software Execution) — plus minimal owl:Class/owl:ObjectProperty typing stubs for external CRM terms (crm:PC14_carried_out_by, P01i_is_domain_of, P02_has_range, P14.1_in_the_role_of) needed for Graffoo rendering. Corresponds to CQ group C."@en ;
   rdfs:label "Rupe Magna RTI — Agent/Role module"@en ;
   owl:versionInfo "1.5" .
 
@@ -82,31 +85,6 @@ crm:PC14_carried_out_by     a owl:Class ; rdfs:label "carried out by (property c
 crm:P01i_is_domain_of       a owl:ObjectProperty ; rdfs:label "is domain of"@en .
 crm:P02_has_range           a owl:ObjectProperty ; rdfs:label "has range"@en .
 crm:P14.1_in_the_role_of    a owl:ObjectProperty ; rdfs:label "in the role of"@en .
-
-
-###############################################################################
-# CORE STUBS, DUPLICATED LOCALLY (not relied on via owl:imports)
-# core.ttl declares crm:E7_Activity / E55_Type / E39_Actor and
-# crmdig:D2_Digitization_Process / D10_Software_Execution, and this module's
-# owl:imports points at it — but that import IRI is not a resolvable URL, and
-# without a Protégé catalog mapping it to the local file, Protégé/OWL2Graffoo
-# silently fails to load it when this file is opened on its own. Result: every
-# edge below that terminates in one of these classes would render as a
-# dangling/untyped reference — invisible in the diagram — exactly the
-# PC14_carried_out_by problem one level further out. Duplicated here verbatim
-# (identical to core.ttl) so this module never depends on import resolution.
-# Also includes crmdig:D2_Digitization_Process / D10_Software_Execution WITH
-# their rdfs:subClassOf crm:E7_Activity edge, so the diagram shows concretely
-# that Digitization Process and Software Execution activities are eligible to
-# carry an agent role, not just the abstract E7_Activity.
-###############################################################################
-
-crm:E7_Activity   a owl:Class ; rdfs:label "Activity"@en .
-crm:E55_Type      a owl:Class ; rdfs:label "Type"@en .
-crm:E39_Actor     a owl:Class ; rdfs:label "Actor"@en .
-
-crmdig:D2_Digitization_Process a owl:Class ; rdfs:subClassOf crm:E7_Activity ; rdfs:label "Digitization Process"@en .
-crmdig:D10_Software_Execution  a owl:Class ; rdfs:subClassOf crm:E7_Activity ; rdfs:label "Software Execution"@en .
 
 
 ###############################################################################

@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Merge the 8 modules/*.ttl files into a standalone rupemagna-rti-1_5.2-global.ttl.
+"""Merge the 7 modules/*.ttl files into a standalone rupemagna-rti-1_5.2-global.ttl.
 
 Recombination path for the "modular" version of rupemagna-rti-1_5.2.ttl:
 loads every module, drops the per-module owl:Ontology bookkeeping triples
 (module IRIs, their owl:imports, versionIRI, title, description — metadata
 about the split itself, not part of the original ontology's content), and
 keeps everything else, including the single canonical rpm-rti:rti header
-(carried in core.ttl). Each module deliberately carries FULL duplicates of
-every cross-module class/property it touches (so every module is
-independently complete for Protégé/OWL2Graffoo), plus lightweight stubs for
-purely-foreign classes it references — since RDF graphs are triple SETS,
-parsing the same triple from two files is a no-op, so this merge naturally
-deduplicates all of that back down. The result should be triple-set-equivalent
-to the original monolithic rupemagna-rti-1_5.2.ttl.
+(carried in core.ttl). This script always loads core.ttl directly (it doesn't
+resolve owl:imports itself), so it's unaffected by whether a module carries
+its own core.ttl stubs or relies on catalog-v001.xml to resolve them in
+Protégé/OWL2Graffoo (see modules/README.md). Sibling-to-sibling duplicates
+(a class/property genuinely declared in full in 2+ non-core modules, since
+those modules deliberately don't import each other) are real, deliberate
+duplication — since RDF graphs are triple SETS, parsing the same triple from
+two files is a no-op, so this merge naturally deduplicates all of that back
+down. The result should be triple-set-equivalent to the original monolithic
+rupemagna-rti-1_5.2.ttl.
 
 Usage:
     python build_global.py

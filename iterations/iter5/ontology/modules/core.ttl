@@ -36,6 +36,12 @@
 ###############################################################################
 # MODULE: CORE
 #
+# Instantiates: the ARCo/MU-APIT generic Measurement ODP (MeasurementUnit /
+# MeasurementType / MeasurementCollection / Measurement), plus shared
+# CIDOC-CRM/CRMdig top-level class stubs reused by 3+ sibling modules. Not
+# itself a domain-notion module — a shared foundation, imported (via
+# catalog-v001.xml) by every other module.
+#
 # Ontology header, annotation-property declarations, the small set of
 # CIDOC-CRM / CRMdig top-level class stubs (crm:E7_Activity, E52_Time-Span,
 # E55_Type, E39_Actor; crmdig:D1/D2/D8/D9/D10/D14; acore:Method, acore:Location;

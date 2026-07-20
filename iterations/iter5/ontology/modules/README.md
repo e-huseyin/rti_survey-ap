@@ -8,6 +8,8 @@ Two equivalent forms of the same ontology now exist side by side:
 | **Global, rebuilt from modules** | [`../rupemagna-rti-1_5.2-global.ttl`](../rupemagna-rti-1_5.2-global.ttl) — produced by `build_global.py`; **proven graph-isomorphic** to the original (see Verification below) |
 | **Modular** | [`../rupemagna-rti-1_5.2-modular.ttl`](../rupemagna-rti-1_5.2-modular.ttl) (entry point) + the 7 files in this directory |
 
+Two OASIS XML catalogs ([`catalog-v001.xml`](catalog-v001.xml) here, [`../catalog-v001.xml`](../catalog-v001.xml) at the ontology root) map every module's abstract `owl:imports` versionIRI to the local sibling file, so Protégé/OWL2Graffoo (or any OWL-API tool) resolves `owl:imports core.ttl` automatically instead of needing it duplicated by hand — see "Why 7 base modules" below.
+
 ## Clustering — v2
 
 The module set was reclustered around how a domain expert actually thinks
@@ -34,28 +36,39 @@ subclasses both `chs:CulturalHeritageSurvey` and
 `crmdig:D2_Digitization_Process`; `chs:hasResult`'s range spans both
 `chs:Result` and `dcat:Dataset`).
 
-Per project decision, every class or property that spans two or more modules
-is declared **in full, verbatim**, in *every* module it touches — not
-imported from one canonical location. Each module also carries lightweight
-stubs (`X a owl:Class ; rdfs:label "..."@en .`) for any purely-foreign class
-its own duplicated axioms reference, so **every module is independently
+Per project decision, every class or property that spans two or more of the
+**6 domain modules** (everything except `core.ttl`) is declared **in full,
+verbatim**, in *every* module it touches — not imported from one canonical
+location, because those 6 modules deliberately don't import each other.
+`core.ttl` is different: it's a genuine single-owner shared foundation
+imported by all 6, so its content is resolved via `owl:imports` + the two
+`catalog-v001.xml` files instead of being duplicated (see the next section).
+
+Each domain module also carries lightweight stubs
+(`X a owl:Class ; rdfs:label "..."@en .`) for any purely-foreign class its
+own duplicated axioms reference, so **every module is independently
 complete** and renders a full diagram when opened alone in
 [OWL2Graffoo](https://github.com/jduchateau/OWL2Graffoo). `build_global.py`'s
 merge step then collapses all of this back down — RDF triples are a set, so
 an identical triple parsed from two files is a no-op on merge (see the one
-nuance below).
+nuance below). [`check_duplication_consistency.py`](../check_duplication_consistency.py)
+auto-discovers every sibling-duplicated term and verifies all copies stay
+byte-identical (see "Duplication consistency check" below) — it doesn't rely
+on a hand-maintained list, precisely because a hand-maintained list is what
+went stale for `acore:hasLocation`/`cis:hasSite` in an earlier pass (that
+mismatch is now fixed).
 
 ## The 7 base modules (import **core.ttl only**, never each other)
 
-| Module | Native content |
-|---|---|
-| [`core.ttl`](core.ttl) | Ontology header, Dublin-Core annotation-property declarations, the ~15 CIDOC-CRM/CRMdig top-level class stubs (`crm:E7_Activity`, `E52_Time-Span`, `E55_Type`, `E39_Actor`; `crmdig:D1/D2/D8/D9/D10/D14`; `acore:Method`, `acore:Location`; `chs:TemporalScope`) reused by 3+ modules, **and** the generic Measurement pattern (`muapit:MeasurementUnit`, `add:MeasurementType/MeasurementCollection/Measurement` + their properties) — promoted here because it's reused identically, with zero variation, by both `materials-raw-collection.ttl` and `observation-results-measures.ttl` |
-| [`survey.ttl`](survey.ttl) | The CHS-ODP pattern itself: `chs:CulturalHeritageProject/Survey`, `CulturalProperty`, `FeatureOfInterest`, `Method`, method/technique properties, plus the RTI profile's instantiation of the ODP's "target": `arco:ArchaeologicalProperty` (the CulturalProperty ⊓ FeatureOfInterest bridge), `RockArtSite/Figure`, geo/GeoSPARQL, `acd:isSurveyOn`, `crmdig:L1_digitized` |
-| [`agent-role.ttl`](agent-role.ttl) | PC14-reified `acore:AgentRole`, `hasAgentRole`/`hasAgent`, `roapit:withRole/Role`, `PhotographerRole`/`AnalystRole`, `foaf:Person`/`acore:Agent` |
-| [`materials-raw-collection.ttl`](materials-raw-collection.ttl) | `chs:Equipment/Hardware/Software`, `chs:EquipmentConfiguration`, the session-level exposure + hardware-physical measurement vocabulary (4 units, 5 types), and `chs:ObservationCollection` / `rpm-rti:RawCaptureSet` — the raw, unprocessed 48-exposure multi-light batch |
-| [`observation-results-measures.ttl`](observation-results-measures.ttl) | `chs:Observation`, `chs:Result`, `acd:PhotographicDocumentation`, and the per-image + PTM/RTI-processing measurement vocabulary (2 units, 11 types) — everything that characterises an observation's *output*, as opposed to the equipment that captured it |
-| [`process.ttl`](process.ttl) | D10 execution subclasses (`RAWDevelopment`/`RTIFitting`/`RTIExport`), single-parent D9 outputs (`DevelopedImageSet`/`RTIModel`/`RTIRendering`), the L10/L11 provenance chain, `rpm-rti:derivedFrom`, the E55 `tech-rti` individual |
-| [`publication.ttl`](publication.ttl) | `dcat:Dataset/DatasetSeries/Distribution`, `prov:wasGeneratedBy`, `tiapit:TimeInterval`, `rpm-rti:isDistributedAs` |
+| Module | Instantiates (ODP/pattern) | Native content |
+|---|---|---|
+| [`core.ttl`](core.ttl) | ARCo/MU-APIT generic Measurement ODP; shared CIDOC-CRM top-level stubs (not a domain notion — shared foundation) | Ontology header, Dublin-Core annotation-property declarations, the ~15 CIDOC-CRM/CRMdig top-level class stubs (`crm:E7_Activity`, `E52_Time-Span`, `E55_Type`, `E39_Actor`; `crmdig:D1/D2/D8/D9/D10/D14`; `acore:Method`, `acore:Location`; `chs:TemporalScope`) reused by 3+ modules, **and** the generic Measurement pattern (`muapit:MeasurementUnit`, `add:MeasurementType/MeasurementCollection/Measurement` + their properties) — promoted here because it's reused identically, with zero variation, by both `materials-raw-collection.ttl` and `observation-results-measures.ttl` |
+| [`survey.ttl`](survey.ttl) | Cultural Heritage Survey ODP (CHS-ODP), bridged to ArCo's Archaeological Property pattern | The CHS-ODP pattern itself: `chs:CulturalHeritageProject/Survey`, `CulturalProperty`, `FeatureOfInterest`, `Method`, method/technique properties, plus the RTI profile's instantiation of the ODP's "target": `arco:ArchaeologicalProperty` (the CulturalProperty ⊓ FeatureOfInterest bridge), `RockArtSite/Figure`, geo/GeoSPARQL, `acd:isSurveyOn`, `crmdig:L1_digitized` |
+| [`agent-role.ttl`](agent-role.ttl) | CIDOC-CRM PC14 (Carried Out By) reified n-ary relation pattern | PC14-reified `acore:AgentRole`, `hasAgentRole`/`hasAgent`, `roapit:withRole/Role`, `PhotographerRole`/`AnalystRole`, `foaf:Person`/`acore:Agent` |
+| [`materials-raw-collection.ttl`](materials-raw-collection.ttl) | CHS Equipment/EquipmentConfiguration pattern + the Measurement ODP applied to exposure parameters | `chs:Equipment/Hardware/Software`, `chs:EquipmentConfiguration`, the session-level exposure + hardware-physical measurement vocabulary (4 units, 5 types), and `chs:ObservationCollection` / `rpm-rti:RawCaptureSet` — the raw, unprocessed 48-exposure multi-light batch |
+| [`observation-results-measures.ttl`](observation-results-measures.ttl) | CHS Observation/Result pattern + the Measurement ODP applied to output parameters | `chs:Observation`, `chs:Result`, `acd:PhotographicDocumentation`, and the per-image + PTM/RTI-processing measurement vocabulary (2 units, 11 types) — everything that characterises an observation's *output*, as opposed to the equipment that captured it |
+| [`process.ttl`](process.ttl) | CRMdig/CHAD-AP digital-provenance pattern (D2 acquisition → D10 executions via L10/L11 over D9 objects) | D10 execution subclasses (`RAWDevelopment`/`RTIFitting`/`RTIExport`), single-parent D9 outputs (`DevelopedImageSet`/`RTIModel`/`RTIRendering`), the L10/L11 provenance chain, `rpm-rti:derivedFrom`, the E55 `tech-rti` individual |
+| [`publication.ttl`](publication.ttl) | DCAT dataset-publication pattern | `dcat:Dataset/DatasetSeries/Distribution`, `prov:wasGeneratedBy`, `tiapit:TimeInterval`, `rpm-rti:isDistributedAs` |
 
 ### Where the measurement vocabulary's 6 units / 15 types live
 
@@ -67,27 +80,49 @@ individuals are split by what they characterise:
 | `unit-iso-sensitivity`, `unit-f-stop`, `unit-second`, `unit-millimetre`; `mtype-iso`, `mtype-f-number`, `mtype-exposure-time`, `mtype-focal-length`, `mtype-physical-diameter` | `materials-raw-collection.ttl` (session exposure params + hardware physical dims) |
 | `unit-megabyte`, `unit-pixel`; `mtype-file-size`, `mtype-image-width`, `mtype-image-height`, `mtype-ptm-crop-origin`, `mtype-ptm-nplanes`, `mtype-ptm-open`, `mtype-jpeg-quality`, `mtype-rti-basis-type`, `mtype-rti-web-layout`, `mtype-rti-color-profile-mode`, `mtype-rti-openlime` | `observation-results-measures.ttl` (per-image EXIF + PTM/RTI output params) |
 
-## Duplication map — what's declared in more than one file
+## Duplication consistency check
 
-| Item | Declared in full in |
-|---|---|
-| `rpm-rti:RTISurvey` | survey.ttl, process.ttl |
-| `rpm-rti:RawCaptureSet` | materials-raw-collection.ttl, process.ttl, publication.ttl |
-| `acd:PhotographicDocumentation` (+ `digitalFileName`, `hasCaption`) | observation-results-measures.ttl, process.ttl, publication.ttl (**stub only** in materials-raw-collection.ttl) |
-| `chs:hasFeatureOfInterest` | survey.ttl, observation-results-measures.ttl |
-| `chs:hasResult` | observation-results-measures.ttl, publication.ttl |
-| `chs:usesEquipmentConfiguration` (×2 — see note below), `isEquipmentConfigurationOf` | survey.ttl, materials-raw-collection.ttl |
-| `chs:hasObservationCollection` | survey.ttl, materials-raw-collection.ttl |
-| `add:hasMeasurementCollection` | materials-raw-collection.ttl, observation-results-measures.ttl |
-| `acore:hasLocation` | survey.ttl, agent-role.ttl |
-| `cis:hasSite` | survey.ttl, agent-role.ttl |
-| `dct:spatial` | survey.ttl, publication.ttl |
-| `schema:width`, `schema:height` | process.ttl, publication.ttl |
-| `dct:hasPart` | materials-raw-collection.ttl, process.ttl, publication.ttl |
-| `dct:isPartOf` | observation-results-measures.ttl, process.ttl, publication.ttl |
-| `rpm-rti:RTIModel` | process.ttl, publication.ttl |
-| `chs:CulturalHeritageSurvey` | survey.ttl, agent-role.ttl |
-| `rpm-rti:RTISurvey` | survey.ttl, process.ttl, agent-role.ttl |
+Rather than hand-maintain a "what's declared in more than one file" table
+(the previous version of this README did — it went stale: it claimed
+`acore:hasLocation`/`cis:hasSite` were duplicated into `agent-role.ttl`, but
+that module never actually carried those triples, only the claim in its own
+header comment), [`check_duplication_consistency.py`](../check_duplication_consistency.py)
+**auto-discovers** every term substantively declared in 2+ of the 6 domain
+modules and verifies every copy is byte-identical:
+
+```bash
+python check_duplication_consistency.py --check   # exit 1 on any drift
+```
+
+Current output (regenerate any time a module changes — this table is a
+snapshot, the script is the source of truth):
+
+| Term | Modules | Status |
+|---|---|---|
+| `dct:hasPart` | `materials-raw-collection`, `process`, `publication` | OK |
+| `dct:isPartOf` | `observation-results-measures`, `process`, `publication` | OK |
+| `dct:spatial` | `publication`, `survey` | OK |
+| `chs:CulturalHeritageSurvey` | `agent-role`, `survey` | OK |
+| `chs:hasFeatureOfInterest` | `observation-results-measures`, `survey` | OK |
+| `chs:hasMember` | `observation-results-measures`, `publication` | OK |
+| `chs:hasObservationCollection` | `materials-raw-collection`, `survey` | OK |
+| `chs:hasResult` | `observation-results-measures`, `publication` | OK |
+| `chs:inMember` | `observation-results-measures`, `publication` | OK |
+| `chs:isEquipmentConfigurationOf` | `materials-raw-collection`, `survey` | OK |
+| `chs:usesEquipmentConfiguration` (×2 — see note below) | `materials-raw-collection`, `survey` | OK |
+| `schema:height` | `process`, `publication` | OK |
+| `schema:width` | `process`, `publication` | OK |
+| `acd:PhotographicDocumentation` | `observation-results-measures`, `process`, `publication` | OK |
+| `add:digitalFileName` | `observation-results-measures`, `process`, `publication` | OK |
+| `add:hasCaption` | `observation-results-measures`, `process`, `publication` | OK |
+| `add:hasMeasurementCollection` | `materials-raw-collection`, `observation-results-measures` | OK |
+| `rpm-rti:RTIModel` | `process`, `publication` | OK |
+| `rpm-rti:RTISurvey` | `agent-role`, `process`, `survey` | OK |
+| `rpm-rti:RawCaptureSet` | `materials-raw-collection`, `process`, `publication` | OK |
+
+20 terms shared, 0 mismatches. `materials-raw-collection.ttl` also carries a
+**stub-only** (not substantive, so not listed above) reference to
+`acd:PhotographicDocumentation`.
 
 `chs:CulturalHeritageSurvey` and `rpm-rti:RTISurvey` were added to
 `agent-role.ttl` specifically so that module answers "what can actually carry
@@ -143,13 +178,28 @@ invisible in the diagram, including the domain of `acore:hasAgentRole` itself
 (`D2_Digitization_Process` "Digitization Process",
 `D10_Software_Execution` "Software Execution").
 
-**Fixed in all 7 modules**: each one now carries a "CORE STUBS, DUPLICATED
-LOCALLY" section duplicating — verbatim, identical labels and subClassOf
-edges — exactly the `core.ttl` terms *that module's own axioms reference*.
-Because these are byte-identical duplicates of triples already in `core.ttl`,
-they add **zero** triples to the merged `global.ttl` (RDF graph union
-collapses exact duplicates for free) — confirmed by re-running the full
-verification after each module's fix.
+**First fix (superseded)**: each of the 6 domain modules briefly carried a
+"CORE STUBS, DUPLICATED LOCALLY" section duplicating — verbatim, identical
+labels and subClassOf edges — exactly the `core.ttl` terms *that module's own
+axioms reference*. This worked (byte-identical duplicates of `core.ttl`
+content add zero triples to the merged `global.ttl`, since RDF graph union
+collapses exact duplicates for free) but treated the symptom, not the cause:
+it left 7 more little lists to keep in sync by hand every time `core.ttl`
+changed.
+
+**Actual fix**: [`catalog-v001.xml`](catalog-v001.xml) (this directory) and
+[`../catalog-v001.xml`](../catalog-v001.xml) (ontology root) are OASIS XML
+catalogs that map every module's abstract `owl:imports` versionIRI to the
+local sibling `.ttl` file. Protégé, OWL2Graffoo, and any other OWL-API-based
+tool read a `catalog-v001.xml` in the directory of the file being opened
+automatically — no configuration needed beyond the file being present. With
+it in place, `owl:imports core.ttl` genuinely resolves when any module is
+opened standalone, so the "CORE STUBS, DUPLICATED LOCALLY" sections have been
+**removed from all 6 domain modules** — `core.ttl`'s content is imported, not
+copied. This only covers `core.ttl` (the one module every other module
+imports); it does not and cannot cover the sibling-to-sibling duplicates
+below, since those modules deliberately don't import each other — see
+"Duplication consistency check" above for how those stay in sync instead.
 
 **A missing link found by the same audit**: `materials-raw-collection.ttl`
 and `observation-results-measures.ttl` each declared `add:MeasurementType` /
@@ -159,8 +209,11 @@ connect a `MeasurementCollection` to those individuals
 (`add:hasMeasurement`, `add:measurementType`, `muapit:hasMeasurementUnit`,
 `muapit:value`) — so every `MeasurementType`/`MeasurementUnit` individual in
 both modules was an orphan, with nothing showing how it's actually used.
-Fixed by duplicating the full chain (`add:Measurement` class + all 4
-properties) into both modules, matching `core.ttl` verbatim. (Also confirmed:
+Fixed at the time by duplicating the full chain (`add:Measurement` class +
+all 4 properties) into both modules, matching `core.ttl` verbatim; that
+duplication has since been removed along with the rest of "CORE STUBS,
+DUPLICATED LOCALLY" (see above) — `catalog-v001.xml` now resolves the whole
+chain from `core.ttl` directly. (Also confirmed:
 **there is no direct property between `add:MeasurementCollection` and
 `chs:ObservationCollection`** — the real path is
 `ObservationCollection --hasMember--> Observation --hasResult-->
@@ -201,10 +254,11 @@ modules that use it (see below): `crm:E54_Dimension` (superclass of
 `muapit:MeasurementUnit`), and `crm:P43_has_dimension` / `P91_has_unit` /
 `P90_has_value` (the `subPropertyOf` targets of `hasMeasurement` /
 `hasMeasurementUnit` / `value`) were never typed anywhere, not even in
-`core.ttl`. Fixed with the same minimal-stub treatment, directly in `core.ttl`
-(and duplicated into `materials-raw-collection.ttl` /
-`observation-results-measures.ttl` alongside the properties that need them —
-see "A missing link" above).
+`core.ttl`. Fixed with the same minimal-stub treatment, directly in
+`core.ttl` (at the time, also duplicated into `materials-raw-collection.ttl`
+/ `observation-results-measures.ttl` alongside the properties that need
+them — see "A missing link" above; that per-module copy has since been
+removed, now resolved via `catalog-v001.xml` instead).
 
 These are the **only** triples anywhere in this modular decomposition with no
 counterpart in the original file — deliberate, minimal additions (mostly pure
@@ -223,6 +277,48 @@ may still recur in the remaining modules (e.g. `survey.ttl`'s
 (a module losing its own `core.ttl` dependencies) is now fixed everywhere;
 category 2 has only been audited for `agent-role.ttl` and `process.ttl` so
 far.
+
+## CQ ↔ module traceability
+
+The v1 module split mapped 1:1 onto the CQ group letters (A–G); the v2
+recluster deliberately broke that mapping (see "Clustering — v2" above), so
+individual module headers' "Corresponds to CQ group X" comments are now only
+approximately true — a CQ can legitimately touch several modules once they're
+grouped by domain-expert intuition instead of by CQ group.
+[`cq_module_traceability.py`](../cq_module_traceability.py) regenerates the
+real mapping by parsing each of the 19 v1.4 CQ queries
+(`../../iter4/cq/cq11.rq`–`cq29.rq`, i.e. CQ-A1..G4 — the older `cq1`–`cq10`
+generic set predates the CRM alignment and isn't mapped here) and checking
+which modules substantively declare the terms it references:
+
+```bash
+python cq_module_traceability.py --check   # exit 1 if any CQ matches 0 modules
+```
+
+| CQ | Modules exercised |
+|---|---|
+| [CQ-A1 — Which rock-art figure did a given RTI survey document? ⚙](../../iter4/cq/cq11.rq) | `core`, `survey`, `agent-role`, `process` |
+| [CQ-A2 — Which procedure (E29) and which technique (E55) characterise an](../../iter4/cq/cq12.rq) | `survey`, `agent-role` |
+| [CQ-B1 — Which observations belong to a session, and what single RAF result](../../iter4/cq/cq13.rq) | `survey`, `agent-role`, `materials-raw-collection`, `observation-results-measures`, `publication` |
+| [CQ-B2 — Confirm the JPEG is a derivative, not a sibling result of the](../../iter4/cq/cq14.rq) | `observation-results-measures`, `process`, `publication` |
+| [CQ-C1 — Which agent carried out each activity, in which typed role?](../../iter4/cq/cq15.rq) | `agent-role` |
+| [CQ-C2 — Does role assignment reach the processing stages, not just](../../iter4/cq/cq16.rq) | `core`, `agent-role` |
+| [CQ-D1 — Which hardware and which software were used across a session's](../../iter4/cq/cq17.rq) | `materials-raw-collection`, `process` |
+| [CQ-D2 — Which exposure parameters (ISO, aperture, shutter, focal length)](../../iter4/cq/cq18.rq) | `core`, `materials-raw-collection`, `observation-results-measures` |
+| [CQ-E1 — Which per-image measurements (file size, width, height) does a given](../../iter4/cq/cq19.rq) | `core`, `materials-raw-collection`, `observation-results-measures`, `process`, `publication` |
+| [CQ-E2 — Which PTM/RTI header parameters (crop origin, n-planes, open flag)](../../iter4/cq/cq20.rq) | `core`, `materials-raw-collection`, `observation-results-measures`, `process`, `publication` |
+| [CQ-F1 — What is the processing chain of a session: which execution produced](../../iter4/cq/cq21.rq) | `core`, `process` |
+| [CQ-F2 — From which raw capture set is a given RTI model derived](../../iter4/cq/cq22.rq) | `materials-raw-collection`, `process`, `publication` |
+| [CQ-F3 — Full lineage of an RTI model back to the physical figure, with](../../iter4/cq/cq23.rq) | `core`, `survey`, `agent-role`, `process`, `publication` |
+| [CQ-F4 — Can every activity of one acquisition session be enumerated](../../iter4/cq/cq24.rq) | `core`, `survey`, `agent-role`, `process` |
+| [CQ-F5 — When did each pipeline activity run (time-spans)?](../../iter4/cq/cq25.rq) | `survey`, `process`, `publication` |
+| [CQ-G1 — How is each data object published — which distribution, format, and](../../iter4/cq/cq26.rq) | `core`, `materials-raw-collection`, `process`, `publication` |
+| [CQ-G2 — Which acquisition datasets make up a figure's series, and how many](../../iter4/cq/cq27.rq) | `publication` |
+| [CQ-G3 — Where is a rock-art figure located, and which site is it part of?](../../iter4/cq/cq28.rq) | `survey` |
+| [CQ-G4 — Which renderings were produced from a given RTI model? ⚠](../../iter4/cq/cq29.rq) | `process`, `publication` |
+
+All 19 CQs match at least one module. `core` shows up often because most
+CQs traverse `crm:E7_Activity`/CRMdig top-level classes that live there.
 
 ## Verification
 
@@ -256,8 +352,35 @@ ontology TBox at all. Since this modularization touched only the ontology
 file — not the KG data or the shapes — SHACL results are unaffected by
 construction, independent of the isomorphism proof above.
 
+**5. Catalog-based `core.ttl` fix + duplication removal, re-verified.** After
+adding `catalog-v001.xml` and removing the "CORE STUBS, DUPLICATED LOCALLY"
+sections from all 6 domain modules, `build_global.py` was re-run and its
+output re-compared triple-for-triple (not just isomorphism-checked) against
+the pre-change `global.ttl`: **identical**, as expected — `build_global.py`
+always parses `core.ttl` directly regardless of whether a module also
+duplicates it, so removing the duplication changes nothing about the merged
+result. All 29 CQ queries were re-run against the rebuilt global + KG: **0
+errors**; the same 4 queries return 0 rows as before (`cq6`, `cq14`, `cq16`,
+`cq29` — pre-existing KG-data gaps documented in each query's own header
+comment, not a regression from this change).
+
 ## Build
 
 ```bash
-python build_global.py   # regenerates rupemagna-rti-1_5.2-global.ttl from modules/*.ttl
+python build_global.py                  # regenerates rupemagna-rti-1_5.2-global.ttl from modules/*.ttl
+python build_graffoo_modules.py         # regenerates graffoo/<module>_core.ttl (core.ttl merged into each domain module, for standalone Graffoo diagramming — no catalog needed)
+python check_duplication_consistency.py --check   # verifies sibling-to-sibling duplicates haven't drifted
+python cq_module_traceability.py --check           # verifies every CQ still matches at least one module
 ```
+
+### Graffoo diagrams
+
+[OWL2Graffoo](https://github.com/jduchateau/OWL2Graffoo) diagrams a single
+opened file's own axioms — it won't traverse `owl:imports` even with
+`catalog-v001.xml` present. Open `graffoo/<module>_core.ttl` (not the plain
+`modules/<module>.ttl`) to get a complete diagram including `core.ttl`'s
+shared classes. Existing exports: [`graffoo/AgentModule.png`](graffoo/AgentModule.png),
+[`graffoo/SurveyModule.png`](graffoo/SurveyModule.png). The other 4
+(`materials-raw-collection`, `observation-results-measures`, `process`,
+`publication`) plus a composed whole-ontology diagram are not yet exported —
+manual Protégé/OWL2Graffoo work, not scriptable.

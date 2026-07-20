@@ -36,16 +36,20 @@
 ###############################################################################
 # MODULE: PUBLICATION  (Group G — DCAT publication bridge; CQ-G1/G2)
 #
-# Declares owl:imports core.ttl but does not rely on it resolving (that IRI
-# isn't a fetchable URL and no Protégé catalog maps it locally) — every
-# core.ttl stub this module's own axioms reference (crm:E7_Activity,
-# E52_Time-Span, crmdig:D9_Data_Object, chs:TemporalScope) is duplicated
-# locally too. Also carries full duplicates of hasResult, dct:spatial,
-# schema:width/height, dct:hasPart, dct:isPartOf, RawCaptureSet,
-# acd:PhotographicDocumentation + its own properties, and RTIModel (also
-# declared in observation-results-measures.ttl, materials-raw-collection.ttl,
-# and/or process.ttl as noted per item), plus lightweight stubs.
-# See ../README.md.
+# Instantiates: the DCAT dataset-publication pattern (dcat:Dataset /
+# Distribution / DatasetSeries), bridged to the process activity chain via
+# prov:wasGeneratedBy.
+#
+# Declares owl:imports core.ttl, resolved via ../catalog-v001.xml (Protégé/
+# OWL2Graffoo) so the shared CIDOC-CRM stubs this module references
+# (crm:E7_Activity, E52_Time-Span, crmdig:D9_Data_Object, chs:TemporalScope)
+# come from core.ttl and are no longer duplicated here. Still carries full
+# duplicates of hasResult, dct:spatial, schema:width/height, dct:hasPart,
+# dct:isPartOf, RawCaptureSet, acd:PhotographicDocumentation + its own
+# properties, and RTIModel (also declared in observation-results-measures.ttl,
+# materials-raw-collection.ttl, and/or process.ttl as noted per item) — all
+# SIBLING-module duplicates, unaffected by the catalog fix — plus lightweight
+# stubs. See ../README.md.
 ###############################################################################
 
 rpm-mod:publication
@@ -56,22 +60,6 @@ rpm-mod:publication
   dct:description "dcat:Dataset / DatasetSeries / Distribution, prov:wasGeneratedBy, the temporal-interval carrier, rpm-rti:isDistributedAs, plus (duplicated, full) hasResult, dct:spatial, schema:width/height, dct:hasPart, dct:isPartOf, RawCaptureSet, acd:PhotographicDocumentation, RTIModel. Corresponds to CQ group G."@en ;
   rdfs:label "Rupe Magna RTI — Publication module"@en ;
   owl:versionInfo "1.5" .
-
-
-###############################################################################
-# CORE STUBS, DUPLICATED LOCALLY (not relied on via owl:imports)
-# This module's owl:imports points at core.ttl, but that import IRI is not a
-# resolvable URL and no Protégé catalog maps it to the local file — so
-# Protégé/OWL2Graffoo silently fails to load it when this file is opened on
-# its own, leaving every edge into one of these classes dangling/untyped.
-# Duplicated here verbatim (identical to core.ttl) so this module never
-# depends on import resolution. See ../README.md.
-###############################################################################
-
-crm:E7_Activity   a owl:Class ; rdfs:label "Activity"@en .
-crm:E52_Time-Span a owl:Class ; rdfs:label "Time-Span"@en .
-crmdig:D9_Data_Object a owl:Class ; rdfs:label "Data Object"@en .
-chs:TemporalScope a owl:Class ; rdfs:label "Temporal Scope"@en .
 
 
 ###############################################################################

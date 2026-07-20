@@ -37,6 +37,10 @@
 # MODULE: OBSERVATION-RESULTS-MEASURES  (Group B + the Result/output half of
 #                                         Group E; CQ-B1/B2, CQ-E1/E2)
 #
+# Instantiates: the CHS Observation/Result pattern (CRMsci S4_Observation-
+# aligned), plus core.ttl's generic Measurement ODP applied to per-image
+# EXIF and PTM/RTI output parameters.
+#
 # The single-LED chs:Observation, its chs:Result / acd:PhotographicDocumentation
 # output, and every MeasurementType individual that characterises an
 # OBSERVATION's OUTPUT rather than the equipment that captured it: per-image
@@ -45,12 +49,13 @@
 # OpenLime flag). Session-level exposure params and hardware physical
 # dimensions live in materials-raw-collection.ttl instead.
 #
-# Declares owl:imports core.ttl but does not rely on it resolving (that IRI
-# isn't a fetchable URL and no Protégé catalog maps it locally) — every
-# core.ttl stub this module's own axioms reference (crmdig:D1/D9,
-# crm:E55_Type, the generic Measurement pattern) is duplicated locally too.
-# Also carries full duplicates of every bridge class/property this layer
-# participates in, plus lightweight stubs. See ../README.md.
+# Declares owl:imports core.ttl, resolved via ../catalog-v001.xml (Protégé/
+# OWL2Graffoo) so the shared CIDOC-CRM stubs and the generic Measurement
+# pattern (crmdig:D1/D9, crm:E55_Type, MeasurementUnit/Type/Collection/
+# Measurement) come from core.ttl and are no longer duplicated here. Still
+# carries full duplicates of every bridge class/property this layer shares
+# with SIBLING modules (no import between siblings by design — see
+# ../README.md), plus lightweight stubs.
 ###############################################################################
 
 rpm-mod:observation-results-measures
@@ -61,90 +66,6 @@ rpm-mod:observation-results-measures
   dct:description "chs:Observation / chs:Result, acd:PhotographicDocumentation, and the per-image + PTM/RTI-processing measurement vocabulary. Plus (duplicated, full) hasFeatureOfInterest, hasResult, hasMeasurementCollection, dct:isPartOf. Corresponds to CQ groups B and the output half of E."@en ;
   rdfs:label "Rupe Magna RTI — Observation, Results & Measures module"@en ;
   owl:versionInfo "1.5" .
-
-
-###############################################################################
-# CORE STUBS, DUPLICATED LOCALLY (not relied on via owl:imports)
-# This module's owl:imports points at core.ttl, but that import IRI is not a
-# resolvable URL and no Protégé catalog maps it to the local file — so
-# Protégé/OWL2Graffoo silently fails to load it when this file is opened on
-# its own, leaving every edge into one of these classes dangling/untyped.
-# Duplicated here verbatim (identical to core.ttl) so this module never
-# depends on import resolution. See ../README.md.
-###############################################################################
-
-crmdig:D1_Digital_Object a owl:Class .
-crmdig:D9_Data_Object    a owl:Class ; rdfs:label "Data Object"@en .
-
-muapit:MeasurementUnit
-  a owl:Class ;
-  rdfs:subClassOf crm:E58_Measurement_Unit ;
-  rdfs:label "Measurement Unit"@en ;
-  rdfs:comment "6 units: rpm-rti:unit-iso-sensitivity, rpm-rti:unit-f-stop, rpm-rti:unit-second, rpm-rti:unit-millimetre, rpm-rti:unit-megabyte, rpm-rti:unit-pixel."@en .
-
-add:MeasurementType
-  a owl:Class ;
-  rdfs:subClassOf crm:E55_Type ;
-  rdfs:label "Measurement Type"@en ;
-  rdfs:comment "15 types. EXIF/file-level (7): rpm-rti:mtype-iso, rpm-rti:mtype-f-number, rpm-rti:mtype-exposure-time, rpm-rti:mtype-focal-length, rpm-rti:mtype-file-size, rpm-rti:mtype-image-width, rpm-rti:mtype-image-height. PTM header (3): rpm-rti:mtype-ptm-crop-origin, rpm-rti:mtype-ptm-nplanes, rpm-rti:mtype-ptm-open. RTI processing params (5): rpm-rti:mtype-jpeg-quality, rpm-rti:mtype-rti-basis-type, rpm-rti:mtype-rti-web-layout, rpm-rti:mtype-rti-color-profile-mode, rpm-rti:mtype-rti-openlime."@en .
-
-add:MeasurementCollection
-  a owl:Class ;
-  rdfs:subClassOf dul:Collection ;
-  rdfs:label "Measurement Collection"@en ;
-  rdfs:comment "Session-level: groups the 4 camera-exposure measurements (ISO, aperture, shutter, focal length) — this is the role played by chs:EquipmentConfiguration. Image-level: groups 3 measurements for JPEG (file size, width, height) or 2 for RAF (width, height)."@en .
-
-# add:Measurement itself, and the 3 properties that connect
-# MeasurementCollection -> Measurement -> MeasurementType/Unit, were
-# previously missing from this module — every add:MeasurementType/
-# muapit:MeasurementUnit individual declared below had no property visibly
-# leading to it, making them orphans in the diagram. Duplicated here verbatim
-# from core.ttl.
-add:Measurement
-  a owl:Class ;
-  rdfs:subClassOf crm:E54_Dimension ;
-  rdfs:label "Measurement"@en ;
-  rdfs:comment "One quantitative measurement with type, unit and value. URI pattern rpm-rti:meas-{sessionID}-{type} (session-level) or rpm-rti:meas-{basename}-{format}-{type} (image-level). Value datatype validated in SHACL."@en .
-
-add:hasMeasurement
-  a owl:ObjectProperty ;
-  rdfs:domain add:MeasurementCollection ;
-  rdfs:range  add:Measurement ;
-  rdfs:label "has measurement"@en ;
-  rdfs:subPropertyOf crm:P43_has_dimension .
-
-add:measurementType
-  a owl:ObjectProperty ;
-  rdfs:domain add:Measurement ;
-  rdfs:range  add:MeasurementType ;
-  rdfs:label "measurement type"@en ;
-  rdfs:subPropertyOf crm:P2_has_type .
-
-muapit:hasMeasurementUnit
-  a owl:ObjectProperty ;
-  rdfs:domain add:Measurement ;
-  rdfs:range  muapit:MeasurementUnit ;
-  rdfs:label "has measurement unit"@en ;
-  rdfs:subPropertyOf crm:P91_has_unit .
-
-muapit:value
-  a owl:DatatypeProperty ;
-  rdfs:domain add:Measurement ;
-  rdfs:label "value"@en ;
-  rdfs:comment "Numeric value. xsd:integer for ISO, file-size, image-width, image-height; xsd:decimal for aperture, exposure-time, focal-length. Datatype enforced in SHACL."@en ;
-  rdfs:subPropertyOf crm:P90_has_value .
-
-# EXTERNAL VOCABULARY STUBS — never typed anywhere in the whole ontology
-# (same untyped-everywhere pattern as crm:PC14_carried_out_by); needed so the
-# subClassOf/subPropertyOf edges above render instead of dangling.
-crm:E55_Type a owl:Class ; rdfs:label "Type"@en .  # needed because add:MeasurementType above subclasses it.
-crm:E54_Dimension     a owl:Class ; rdfs:label "Dimension"@en .
-crm:E58_Measurement_Unit a owl:Class ; rdfs:label "Measurement Unit (CRM)"@en .
-crm:P43_has_dimension a owl:ObjectProperty ; rdfs:label "has dimension"@en .
-crm:P91_has_unit      a owl:ObjectProperty ; rdfs:label "has unit"@en .
-crm:P90_has_value     a owl:ObjectProperty ; rdfs:label "has value"@en .
-# crm:P2_has_type has a full declaration in process.ttl; duplicated here too.
-crm:P2_has_type       a owl:ObjectProperty ; rdfs:range crm:E55_Type ; rdfs:label "has type"@en .
 
 
 ###############################################################################
