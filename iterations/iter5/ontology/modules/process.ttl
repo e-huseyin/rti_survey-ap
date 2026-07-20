@@ -34,22 +34,52 @@
 
 
 ###############################################################################
-# MODULE: PROCESS  (Group F — CHAD-AP process module & provenance; CQ-F1..F5)
+# MODULE: PROCESS  (Group F — "Digitalization process": CHAD-AP process
+#                    module & provenance; CQ-F1..F5)
 #
-# Imports core.ttl only. Carries full duplicates of RTISurvey (also in
-# survey.ttl), RawCaptureSet and acd:PhotographicDocumentation + its own
-# properties (also in observation.ttl and elsewhere), and schema:width/height
-# (also in publication.ttl), plus lightweight stubs. See ../README.md.
+# Declares owl:imports core.ttl but does not rely on it resolving (that IRI
+# isn't a fetchable URL and no Protégé catalog maps it locally) — every
+# core.ttl stub this module's own axioms reference (crm:E7_Activity,
+# E52_Time-Span, E55_Type, E39_Actor, crmdig:D2/D8/D9/D10/D14) is duplicated
+# locally too. Also carries full duplicates of RTISurvey (also in survey.ttl),
+# RawCaptureSet and acd:PhotographicDocumentation + its own properties (also
+# in materials-raw-collection.ttl, observation-results-measures.ttl and
+# publication.ttl), and schema:width/height (also in publication.ttl), plus
+# lightweight stubs. See ../README.md.
 ###############################################################################
 
 rpm-mod:process
   a owl:Ontology ;
   owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/process/1.5> ;
   owl:imports <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
-  dct:title "Rupe Magna RTI — Process module (Group F)"@en ;
-  dct:description "CHAD-AP-aligned process module: D10 execution subclasses, D9 outputs, the L10/L11 provenance chain, rpm-rti:derivedFrom, the E55 RTI Technique, plus (duplicated, full) RTISurvey, RawCaptureSet, acd:PhotographicDocumentation, and schema:width/height. Corresponds to CQ group F."@en ;
-  rdfs:label "Rupe Magna RTI — Process module"@en ;
+  dct:title "Rupe Magna RTI — Digitalization Process module (Group F)"@en ;
+  dct:description "CHAD-AP-aligned process module: D10 execution subclasses, D9 outputs, the L10/L11 provenance chain, rpm-rti:derivedFrom, the E55 RTI Technique, plus (duplicated, full) RTISurvey, RawCaptureSet, acd:PhotographicDocumentation, dct:hasPart/isPartOf, and schema:width/height. Corresponds to CQ group F."@en ;
+  rdfs:label "Rupe Magna RTI — Digitalization Process module"@en ;
   owl:versionInfo "1.5" .
+
+
+###############################################################################
+# CORE STUBS, DUPLICATED LOCALLY (not relied on via owl:imports)
+# This module's owl:imports points at core.ttl, but that import IRI is not a
+# resolvable URL and no Protégé catalog maps it to the local file — so
+# Protégé/OWL2Graffoo silently fails to load it when this file is opened on
+# its own, leaving every edge into one of these classes dangling/untyped.
+# Duplicated here verbatim (identical to core.ttl) so this module never
+# depends on import resolution. See ../README.md.
+###############################################################################
+
+crm:E52_Time-Span a owl:Class ; rdfs:label "Time-Span"@en .
+crm:E55_Type      a owl:Class ; rdfs:label "Type"@en .
+crm:E39_Actor     a owl:Class ; rdfs:label "Actor"@en .
+
+crmdig:D2_Digitization_Process a owl:Class ; rdfs:subClassOf crm:E7_Activity ; rdfs:label "Digitization Process"@en .
+crmdig:D8_Digital_Device       a owl:Class ; rdfs:label "Digital Device"@en .
+crmdig:D9_Data_Object          a owl:Class ; rdfs:label "Data Object"@en .
+crmdig:D10_Software_Execution  a owl:Class ; rdfs:subClassOf crm:E7_Activity ; rdfs:label "Software Execution"@en .
+crmdig:D14_Software            a owl:Class ; rdfs:label "Software"@en .
+
+# Needed because D2/D10 above subclass it.
+crm:E7_Activity a owl:Class ; rdfs:label "Activity"@en .
 
 
 ###############################################################################
@@ -97,6 +127,17 @@ rpm-rti:RTIRendering
   rdfs:label "RTI Rendering"@en ;
   rdfs:comment "A snapshot rendered from an rpm-rti:RTIModel under a chosen light direction. Distinct from the model itself."@en .
 
+# FIX (content addition, authorized — not a pure reorganization): the original
+# monolithic ontology never types crmdig:D3_Formal_Derivation anywhere (like
+# crm:PC14_carried_out_by before it), leaving this class's only edge dangling
+# and RTIProcessing a fully disconnected orphan in Graffoo (it also has 0
+# instances in the KG and no property references it). Added a minimal typing
+# stub, exactly as done for PC14_carried_out_by — preserves the ontology's own
+# stated intent (RTIProcessing IS a formal-derivation activity) rather than
+# redefining what it subclasses. This triple has no counterpart in
+# rupemagna-rti-1_5.2.ttl — see ../README.md.
+crmdig:D3_Formal_Derivation a owl:Class ; rdfs:label "Formal Derivation"@en .
+
 rpm-rti:RTIProcessing
   a owl:Class ;
   rdfs:subClassOf crmdig:D3_Formal_Derivation ;
@@ -138,20 +179,30 @@ crm:P16_used_specific_object
   rdfs:label "used specific object"@en ;
   rdfs:comment "Acquisition → hardware used (dome, camera)."@en .
 
+# FIX (content addition, authorized — not a pure reorganization): the original
+# monolithic ontology declares this property with NO rdfs:domain at all, which
+# left crm:E39_Actor with no visible source edge in Graffoo (an orphan node —
+# nothing formally states what can "be carried out by" an Actor). Added
+# rdfs:domain crm:E7_Activity, mirroring acore:hasAgentRole's own domain
+# (agent-role.ttl's comment already describes this property as "the
+# un-reified shortcut" to that same E7_Activity->Actor link). This triple has
+# no counterpart in rupemagna-rti-1_5.2.ttl — see ../README.md.
 crm:P14_carried_out_by
   a owl:ObjectProperty ;
+  rdfs:domain crm:E7_Activity ;
   rdfs:range  crm:E39_Actor ;
   rdfs:label "carried out by"@en .
 
-crm:P4_has_time-span
-  a owl:ObjectProperty ;
-  rdfs:range  crm:E52_Time-Span ;
-  rdfs:label "has time-span"@en .
 
 crm:P2_has_type
   a owl:ObjectProperty ;
   rdfs:range  crm:E55_Type ;
   rdfs:label "has type"@en .
+
+crm:P4_has_time-span
+  a owl:ObjectProperty ;
+  rdfs:range  crm:E52_Time-Span ;
+  rdfs:label "has time-span"@en .
 
 rpm-rti:derivedFrom
   a owl:ObjectProperty ;
@@ -186,7 +237,6 @@ rpm-rti:tech-rti
   rdfs:label "Reflectance Transformation Imaging (dome-based)"@en ;
   rdfs:comment "No exact AAT term for RTI; local E55 type. Complements rpm-rti:RTIMethod (the E29 procedure). Add skos:closeMatch to an AAT/Wikidata term if a suitable one is adopted."@en .
 
-
 ###############################################################################
 # CIDOC-CRM ALIGNMENT SHORTCUTS  — native
 ###############################################################################
@@ -218,14 +268,16 @@ rpm-rti:RTISurvey
   rdfs:label "RTI Survey"@en ;
   rdfs:comment "An RTI acquisition session over a rock art figure. As a crmdig:D2_Digitization_Process it is the Stage-1 acquisition activity: crmdig:L1_digitized → the figure, crmdig:L11_had_output → the rpm-rti:RawCaptureSet, which is also its chs:hasObservationCollection."@en .
 
-# Also declared, verbatim, in observation.ttl (domain owned there).
+# Also declared, verbatim, in materials-raw-collection.ttl (domain owned
+# there) and publication.ttl.
 rpm-rti:RawCaptureSet
   a owl:Class ;
   rdfs:subClassOf chs:ObservationCollection, crmdig:D9_Data_Object ;
   rdfs:label "Raw Capture Set"@en ;
   rdfs:comment "The 48-image RAW multi-light set. It IS the chs:ObservationCollection of the session, co-typed as a single composite crmdig:D9_Data_Object, and is the crmdig:L11_had_output of the D2 acquisition. Reachable from the acquisition by either chs:hasObservationCollection or crmdig:L11_had_output. Individual RAF frames are the chs:hasMember Observations' results (acd:PhotographicDocumentation). Corresponds to the -raw dcat:Distribution."@en .
 
-# Also declared, verbatim, in observation.ttl, measurement.ttl, publication.ttl.
+# Also declared, verbatim, in observation-results-measures.ttl (domain owned
+# there), materials-raw-collection.ttl (stub only), publication.ttl.
 acd:PhotographicDocumentation
   a owl:Class ;
   rdfs:subClassOf chs:Result, crmdig:D9_Data_Object, crm:E36_Visual_Item ;
@@ -244,7 +296,8 @@ add:hasCaption  a owl:ObjectProperty ;
     rdfs:label "Caption"@en ;
     rdfs:comment "The caption of a Photographic Documenetation"@en .
 
-# Also declared, verbatim, in observation.ttl and publication.ttl.
+# Also declared, verbatim, in materials-raw-collection.ttl (domain owned
+# there) and publication.ttl.
 dct:hasPart
   a owl:ObjectProperty ;
   rdfs:domain dcat:Dataset ;
@@ -252,7 +305,8 @@ dct:hasPart
   rdfs:label "has part"@en ;
   rdfs:comment "Dataset → its raw capture set (= the ObservationCollection). Replaces the former acd:PhotographicRecording, which duplicated this node."@en .
 
-# Also declared, verbatim, in observation.ttl and publication.ttl.
+# Also declared, verbatim, in observation-results-measures.ttl (range owned
+# there) and publication.ttl.
 dct:isPartOf
   a owl:ObjectProperty ;
   rdfs:domain acd:PhotographicDocumentation ;
@@ -261,7 +315,7 @@ dct:isPartOf
   rdfs:comment "Links each photograph to its distribution (JPEG → -jpg, RAF → -raw)."@en .
 
 # Also declared, verbatim, in publication.ttl (Distribution half of domain,
-# structural home).
+# structural home there).
 schema:width
   a owl:DatatypeProperty ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( rpm-rti:RTIModel dcat:Distribution ) ] ;
@@ -277,13 +331,14 @@ schema:height
   rdfs:comment "Vertical pixel dimension of the relightable RTI output raster. Unit implicitly rpm-rti:unit-pixel."@en .
 
 
+
 ###############################################################################
 # LIGHTWEIGHT STUBS — foreign classes referenced above.
 ###############################################################################
 
 chs:CulturalHeritageSurvey a owl:Class ; rdfs:label "Cultural Heritage Survey"@en .  # full definition: survey.ttl
-chs:ObservationCollection a owl:Class ; rdfs:label "Observation Collection"@en .     # full definition: observation.ttl
-chs:Result a owl:Class ; rdfs:label "Result"@en .                                    # full definition: observation.ttl
+chs:ObservationCollection a owl:Class ; rdfs:label "Observation Collection"@en .     # full definition: materials-raw-collection.ttl
+chs:Result a owl:Class ; rdfs:label "Result"@en .                                    # full definition: observation-results-measures.ttl
 dcat:Dataset a owl:Class ; rdfs:label "Dataset"@en .                                 # full definition: publication.ttl
 dcat:Distribution a owl:Class ; rdfs:label "Distribution"@en .                       # full definition: publication.ttl
 

@@ -11,31 +11,30 @@
 # loading ONE file (this one) pulls in the entire ontology via owl:imports:
 #
 #   rupemagna-rti-1_5.2-modular.ttl
-#     -> modules/core.ttl          (Group-agnostic shared foundation)
-#     -> modules/survey.ttl        (Group A)
-#     -> modules/observation.ttl   (Group B)
-#     -> modules/agent-role.ttl    (Group C)
-#     -> modules/technical.ttl     (Group D)
-#     -> modules/measurement.ttl   (Group E)
-#     -> modules/process.ttl       (Group F)
-#     -> modules/publication.ttl   (Group G)
+#     -> modules/core.ttl                            (shared foundation)
+#     -> modules/survey.ttl                           (CHS-ODP survey/target — Group A)
+#     -> modules/agent-role.ttl                       (reified agent/role — Group C)
+#     -> modules/materials-raw-collection.ttl         (equipment + raw capture batch — Group D + raw half of B)
+#     -> modules/observation-results-measures.ttl     (observation/result + output measures — Group B + E)
+#     -> modules/process.ttl                          (digitalization process — Group F)
+#     -> modules/publication.ttl                      (DCAT publication — Group G)
 #
-# There are only 8 files, no separate "integration" module: every class or
-# property whose axioms span two or more modules (e.g. rpm-rti:RTISurvey,
+# There are only 7 base modules, no separate "integration" module: every class
+# or property whose axioms span two or more modules (e.g. rpm-rti:RTISurvey,
 # chs:hasResult, add:hasMeasurementCollection) is declared IN FULL, verbatim,
 # in EVERY module it touches — not imported from a single canonical location.
-# Each of the 8 modules also carries lightweight stubs for any purely-foreign
+# Each of the 7 modules also carries lightweight stubs for any purely-foreign
 # class its own duplicated axioms reference, so every module is independently
 # complete and renders a full diagram when opened alone in Protégé /
 # OWL2Graffoo. Each module still declares owl:imports core.ttl for the small
 # set of shared CIDOC-CRM/CRMdig top-level class stubs (E7_Activity, D9, etc.)
-# reused by 3+ modules.
+# and the generic Measurement pattern, both reused identically by 2+ modules.
 #
 # owl:imports is transitive under OWL 2 semantics, so a reasoner or a tool
 # that resolves imports (Protégé, most SHACL/triple-store setups configured
 # with a catalog) only needs to load THIS file. Tools that do NOT resolve
 # owl:imports automatically (e.g. a bare rdflib Graph().parse() call) must
-# load all 8 files in modules/ explicitly — see build_global.py, which does
+# load all 7 files in modules/ explicitly — see build_global.py, which does
 # exactly that, and additionally DEDUPLICATES the intentional cross-module
 # duplicates (RDF triples are a set — parsing the same triple twice is a
 # no-op) to produce the standalone rupemagna-rti-1_5.2-global.ttl.
@@ -53,14 +52,13 @@ rpm-rti:rti-modular
   owl:imports
     <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ,
     <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/survey/1.5> ,
-    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/observation/1.5> ,
     <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/agent-role/1.5> ,
-    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/technical/1.5> ,
-    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/measurement/1.5> ,
+    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/materials-raw-collection/1.5> ,
+    <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/observation-results-measures/1.5> ,
     <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/process/1.5> ,
     <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/publication/1.5> ;
   dct:title "Rupe Magna RTI — Application Profile Ontology (modular entry point)"@en ;
-  dct:description "Modular decomposition of rupemagna-rti-1_5.2.ttl into 8 files under modules/ (core, survey, observation, agent-role, technical, measurement, process, publication), each importing only core.ttl and each carrying full duplicates of every cross-module class/property it touches, so every module is independently Graffoo-renderable. Loading this single file pulls in the whole ontology. See modules/README.md."@en ;
+  dct:description "Modular decomposition of rupemagna-rti-1_5.2.ttl into 7 base modules under modules/ (core, survey, agent-role, materials-raw-collection, observation-results-measures, process, publication), each importing only core.ttl and each carrying full duplicates of every cross-module class/property it touches, so every module is independently Graffoo-renderable. Loading this single file pulls in the whole ontology. See modules/README.md."@en ;
   rdfs:label "Rupe Magna RTI Application Profile Ontology — modular"@en ;
   owl:versionInfo "1.5" .
 

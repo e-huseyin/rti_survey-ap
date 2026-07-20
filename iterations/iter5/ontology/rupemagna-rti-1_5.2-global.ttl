@@ -73,6 +73,7 @@ dct:title a owl:AnnotationProperty .
 
 crm:P14_carried_out_by a owl:ObjectProperty ;
     rdfs:label "carried out by"@en ;
+    rdfs:domain crm:E7_Activity ;
     rdfs:range crm:E39_Actor .
 
 crm:P16_used_specific_object a owl:ObjectProperty ;
@@ -289,11 +290,6 @@ acd:isSurveyOn a owl:ObjectProperty ;
     rdfs:label "is survey on"@en ;
     rdfs:domain chs:CulturalHeritageSurvey ;
     rdfs:range arco:ArchaeologicalProperty .
-
-acore:Agent a owl:Class ;
-    rdfs:label "Agent"@en ;
-    rdfs:comment "Co-typed with foaf:Person on rpm-rti:agent-huseyin-erdogan — the ArCo-core / CRM-actor side of the same individual, alongside acore:AgentRole's own reified links (acore:hasAgent, roapit:withRole)."@en ;
-    rdfs:subClassOf crm:E39_Actor .
 
 acore:hasAgent a owl:ObjectProperty ;
     rdfs:label "has agent"@en ;
@@ -604,11 +600,41 @@ rpm-rti:usedSoftware a owl:ObjectProperty ;
     rdfs:label "used software"@en ;
     rdfs:subPropertyOf crmdig:L23_used_software_or_firmware .
 
+crm:E54_Dimension a owl:Class ;
+    rdfs:label "Dimension"@en .
+
+crm:E58_Measurement_Unit a owl:Class ;
+    rdfs:label "Measurement Unit (CRM)"@en .
+
+crm:P01i_is_domain_of a owl:ObjectProperty ;
+    rdfs:label "is domain of"@en .
+
+crm:P02_has_range a owl:ObjectProperty ;
+    rdfs:label "has range"@en .
+
+crm:P14.1_in_the_role_of a owl:ObjectProperty ;
+    rdfs:label "in the role of"@en .
+
 crm:P2_has_type a owl:ObjectProperty ;
     rdfs:label "has type"@en ;
     rdfs:range crm:E55_Type .
 
+crm:P43_has_dimension a owl:ObjectProperty ;
+    rdfs:label "has dimension"@en .
+
+crm:P90_has_value a owl:ObjectProperty ;
+    rdfs:label "has value"@en .
+
+crm:P91_has_unit a owl:ObjectProperty ;
+    rdfs:label "has unit"@en .
+
+crm:PC14_carried_out_by a owl:Class ;
+    rdfs:label "carried out by (property class)"@en .
+
 crmdig:D1_Digital_Object a owl:Class .
+
+crmdig:D3_Formal_Derivation a owl:Class ;
+    rdfs:label "Formal Derivation"@en .
 
 crmdig:L10_had_input a owl:ObjectProperty ;
     rdfs:label "had input"@en ;
@@ -673,6 +699,11 @@ chs:usesEquipmentConfiguration a owl:ObjectProperty ;
     rdfs:range chs:EquipmentConfiguration ;
     owl:inverseOf chs:isEquipmentConfigurationOf .
 
+acore:Agent a owl:Class ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "Co-typed with foaf:Person on rpm-rti:agent-huseyin-erdogan — the ArCo-core / CRM-actor side of the same individual, alongside acore:AgentRole's own reified links (acore:hasAgent, roapit:withRole)."@en ;
+    rdfs:subClassOf crm:E39_Actor .
+
 acore:Method a owl:Class ;
     rdfs:label "Method"@en .
 
@@ -729,7 +760,8 @@ geosparql:Geometry a owl:Class ;
 
 foaf:Person a owl:Class ;
     rdfs:label "Person"@en ;
-    rdfs:comment "One shared individual: rpm-rti:agent-huseyin-erdogan (foaf:Person + acore:Agent)."@en .
+    rdfs:comment "One shared individual: rpm-rti:agent-huseyin-erdogan (foaf:Person + acore:Agent)."@en ;
+    rdfs:subClassOf acore:Agent .
 
 arco:ArchaeologicalPark a owl:Class ;
     rdfs:label "Archaeological Park"@en .
@@ -805,13 +837,13 @@ add:Measurement a owl:Class ;
 crm:E55_Type a owl:Class ;
     rdfs:label "Type"@en .
 
-crm:E7_Activity a owl:Class ;
-    rdfs:label "Activity"@en .
-
 chs:ObservationCollection a owl:Class ;
     rdfs:label "Observation Collection"@en ;
     rdfs:comment "The 48 Observations of one RTI session. URI pattern rpm-rti:ocoll-{sessionID}. Cardinality validated in SHACL. In the Process Module this sits UNDER the rpm-rti:RawCaptureSet as acquisition paradata (per-LED light geometry), not on the process spine."@en ;
     rdfs:subClassOf dul:Collection .
+
+crm:E7_Activity a owl:Class ;
+    rdfs:label "Activity"@en .
 
 crmdig:D10_Software_Execution a owl:Class ;
     rdfs:label "Software Execution"@en ;

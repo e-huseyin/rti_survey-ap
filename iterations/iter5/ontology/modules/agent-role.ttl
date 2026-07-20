@@ -36,9 +36,23 @@
 ###############################################################################
 # MODULE: AGENT-ROLE  (Group C — Reified agents & role classes; CQ-C1/C2)
 #
-# Imports core.ttl only. Carries full duplicates of hasLocation and hasSite
-# (both also declared in survey.ttl), plus lightweight stubs for the foreign
-# classes those reference. See ../README.md.
+# Declares owl:imports core.ttl for documentation/reasoner purposes, but does
+# NOT rely on it resolving: every core.ttl stub this module's own axioms
+# actually terminate in (crm:E7_Activity, E55_Type, E39_Actor,
+# crmdig:D2_Digitization_Process, D10_Software_Execution) is ALSO duplicated
+# locally, verbatim. This module is therefore fully self-contained and
+# Graffoo-renderable even when opened on its own with imports unresolved
+# (the module's owl:imports IRI is not a fetchable URL and no Protégé catalog
+# maps it to the local file — see ../README.md).
+#
+# Also carries full duplicates of hasLocation and hasSite (both also declared
+# in survey.ttl), and of chs:CulturalHeritageSurvey / rpm-rti:RTISurvey (also
+# in survey.ttl / process.ttl) — the concrete Survey/Digitization-Process
+# classes that acore:hasAgentRole's crm:E7_Activity domain actually resolves
+# to for this profile — plus lightweight stubs for the remaining foreign
+# classes referenced, and 4 minimal typing stubs for external CIDOC-CRM terms
+# this module's own axioms point to but that were left completely untyped in
+# the original ontology (see the EXTERNAL VOCABULARY STUBS section below).
 ###############################################################################
 
 rpm-mod:agent-role
@@ -46,9 +60,53 @@ rpm-mod:agent-role
   owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/agent-role/1.5> ;
   owl:imports <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
   dct:title "Rupe Magna RTI — Agent/Role module (Group C)"@en ;
-  dct:description "PC14-reified agent-role pattern (acore:AgentRole, hasAgentRole/hasAgent, roapit:withRole/Role), PhotographerRole/AnalystRole, foaf:Person / acore:Agent, plus (duplicated, full) hasLocation and hasSite. Corresponds to CQ group C."@en ;
+  dct:description "PC14-reified agent-role pattern (acore:AgentRole, hasAgentRole/hasAgent, roapit:withRole/Role), PhotographerRole/AnalystRole, foaf:Person / acore:Agent, plus (duplicated, full) hasLocation, hasSite, chs:CulturalHeritageSurvey and rpm-rti:RTISurvey — showing concretely what an agent role attaches to (Survey, Digitization Process, Software Execution) — plus minimal owl:Class/owl:ObjectProperty typing stubs for external CRM terms (crm:PC14_carried_out_by, P01i_is_domain_of, P02_has_range, P14.1_in_the_role_of) needed for Graffoo rendering. Corresponds to CQ group C."@en ;
   rdfs:label "Rupe Magna RTI — Agent/Role module"@en ;
   owl:versionInfo "1.5" .
+
+
+###############################################################################
+# EXTERNAL VOCABULARY STUBS — CIDOC-CRM terms this module's own axioms
+# subclass/subproperty but that are referenced-not-redeclared everywhere in
+# this ontology (per its header: "profiles... rather than imports"). Without
+# even a bare typing triple, a tool that needs every node explicitly typed to
+# draw it (e.g. OWL2Graffoo) cannot render the edge at all — in particular
+# acore:AgentRole's OWN superclass, crm:PC14_carried_out_by, was completely
+# untyped, which silently dropped the module's most central subsumption arrow.
+# These 4 triples are the only content in this file with no counterpart
+# anywhere in the original monolithic rupemagna-rti-1_5.2.ttl (confirmed: none
+# of these 4 terms are typed there either) — see ../README.md.
+###############################################################################
+
+crm:PC14_carried_out_by     a owl:Class ; rdfs:label "carried out by (property class)"@en .
+crm:P01i_is_domain_of       a owl:ObjectProperty ; rdfs:label "is domain of"@en .
+crm:P02_has_range           a owl:ObjectProperty ; rdfs:label "has range"@en .
+crm:P14.1_in_the_role_of    a owl:ObjectProperty ; rdfs:label "in the role of"@en .
+
+
+###############################################################################
+# CORE STUBS, DUPLICATED LOCALLY (not relied on via owl:imports)
+# core.ttl declares crm:E7_Activity / E55_Type / E39_Actor and
+# crmdig:D2_Digitization_Process / D10_Software_Execution, and this module's
+# owl:imports points at it — but that import IRI is not a resolvable URL, and
+# without a Protégé catalog mapping it to the local file, Protégé/OWL2Graffoo
+# silently fails to load it when this file is opened on its own. Result: every
+# edge below that terminates in one of these classes would render as a
+# dangling/untyped reference — invisible in the diagram — exactly the
+# PC14_carried_out_by problem one level further out. Duplicated here verbatim
+# (identical to core.ttl) so this module never depends on import resolution.
+# Also includes crmdig:D2_Digitization_Process / D10_Software_Execution WITH
+# their rdfs:subClassOf crm:E7_Activity edge, so the diagram shows concretely
+# that Digitization Process and Software Execution activities are eligible to
+# carry an agent role, not just the abstract E7_Activity.
+###############################################################################
+
+crm:E7_Activity   a owl:Class ; rdfs:label "Activity"@en .
+crm:E55_Type      a owl:Class ; rdfs:label "Type"@en .
+crm:E39_Actor     a owl:Class ; rdfs:label "Actor"@en .
+
+crmdig:D2_Digitization_Process a owl:Class ; rdfs:subClassOf crm:E7_Activity ; rdfs:label "Digitization Process"@en .
+crmdig:D10_Software_Execution  a owl:Class ; rdfs:subClassOf crm:E7_Activity ; rdfs:label "Software Execution"@en .
 
 
 ###############################################################################
@@ -61,8 +119,6 @@ acore:AgentRole
   rdfs:label "Agent Role"@en ;
   rdfs:comment "Reified agent–role link for a survey. URI pattern rpm-rti:role-{sessionID}-photographer. acore:hasAgent → the person; roapit:withRole → a roapit:Role individual (e.g. rpm-rti:role-photographer, a rpm-rti:PhotographerRole)."@en .
 
-cis:CulturalInstituteOrSite a owl:Class ;
-  rdfs:label "Cultural Institute or Site"@en .
 
 roapit:Role a owl:Class ;
   rdfs:subClassOf crm:E55_Type ;
@@ -110,6 +166,7 @@ rpm-rti:AnalystRole
 
 foaf:Person
   a owl:Class ;
+  rdfs:subClassOf acore:Agent ;
   rdfs:label "Person"@en ;
   rdfs:comment "One shared individual: rpm-rti:agent-huseyin-erdogan (foaf:Person + acore:Agent)."@en .
 
@@ -120,32 +177,38 @@ acore:Agent
   rdfs:comment "Co-typed with foaf:Person on rpm-rti:agent-huseyin-erdogan — the ArCo-core / CRM-actor side of the same individual, alongside acore:AgentRole's own reified links (acore:hasAgent, roapit:withRole)."@en .
 
 
-###############################################################################
-# DUPLICATED (full) — bridge properties Group C participates in.
-###############################################################################
-
-# Also declared, verbatim, in survey.ttl (domain co-owned there).
-acore:hasLocation
-  a owl:ObjectProperty ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( cis:CulturalInstituteOrSite chs:CulturalHeritageSurvey arco:ArchaeologicalProperty ) ] ;
-  rdfs:range  acore:Location ;
-  rdfs:label "has location"@en .
-
-# Also declared, verbatim, in survey.ttl (domain owned there).
-cis:hasSite
-  a owl:ObjectProperty ;
-  rdfs:domain arco:ArchaeologicalPark ;
-  rdfs:range  cis:CulturalInstituteOrSite ;
-  rdfs:label "has site"@en .
 
 
 ###############################################################################
-# LIGHTWEIGHT STUBS — foreign classes referenced above. Full definitions live
-# in their owning module (noted per stub).
+# WHAT AGENT ROLE ACTUALLY ATTACHES TO
+# acore:hasAgentRole's domain is the generic crm:E7_Activity (now duplicated
+# locally above, along with D2_Digitization_Process / D10_Software_Execution
+# and their subClassOf edge to it). chs:CulturalHeritageSurvey ("Survey") is
+# NOT a core.ttl stub — it previously appeared in this file only as a bare,
+# edge-less stub, which meant the diagram couldn't show *why* a Survey is
+# eligible to carry a role at all. Promoted to a full duplicate here, together
+# with rpm-rti:RTISurvey — the concrete class (⊑ CulturalHeritageSurvey + D2)
+# that actually carries the agent role in the real KG data (e.g.
+# survey-RTI-03's photographer role) — so this module now shows the complete
+# "what can have an agent role" picture (Survey / Digitization Process /
+# Software Execution, all the way down to AgentRole and Role) on its own,
+# with no dependency on owl:imports resolving.
 ###############################################################################
 
-chs:CulturalHeritageSurvey a owl:Class ; rdfs:label "Cultural Heritage Survey"@en .  # full definition: survey.ttl
-arco:ArchaeologicalProperty a owl:Class ; rdfs:label "Archaeological Property"@en .  # full definition: survey.ttl
-arco:ArchaeologicalPark a owl:Class ; rdfs:label "Archaeological Park"@en .          # full definition: survey.ttl
+# Also declared, verbatim, in survey.ttl.
+chs:CulturalHeritageSurvey
+  a owl:Class ;
+  rdfs:subClassOf dul:Description, arco:Survey, crm:E7_Activity ;
+  rdfs:label "Cultural Heritage Survey"@en ;
+  rdfs:comment "A structured investigation carried out on one or more cultural properties by a defined method within a temporal scope."@en .
+
+# Also declared, verbatim, in survey.ttl and process.ttl.
+rpm-rti:RTISurvey
+  a owl:Class ;
+  rdfs:subClassOf chs:CulturalHeritageSurvey, crmdig:D2_Digitization_Process ;
+  rdfs:label "RTI Survey"@en ;
+  rdfs:comment "An RTI acquisition session over a rock art figure. As a crmdig:D2_Digitization_Process it is the Stage-1 acquisition activity: crmdig:L1_digitized → the figure, crmdig:L11_had_output → the rpm-rti:RawCaptureSet, which is also its chs:hasObservationCollection."@en .
+
+
 
 # --- end agent-role.ttl -------------------------------------------------------

@@ -28,10 +28,9 @@ OUTPUT = HERE / "rupemagna-rti-1_5.2-global.ttl"
 MODULE_FILES = [
     "core.ttl",
     "survey.ttl",
-    "observation.ttl",
     "agent-role.ttl",
-    "technical.ttl",
-    "measurement.ttl",
+    "materials-raw-collection.ttl",
+    "observation-results-measures.ttl",
     "process.ttl",
     "publication.ttl",
 ]

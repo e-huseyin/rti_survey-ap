@@ -36,19 +36,21 @@
 ###############################################################################
 # MODULE: SURVEY  (Group A — Survey, target, method/technique; CQ-A1/A2)
 #
-# Imports core.ttl only, but is designed to be COMPLETE on its own for
-# Protégé / OWL2Graffoo: every bridge class/property this layer participates
-# in is duplicated here in FULL (not a stub) — e.g. rpm-rti:RTISurvey also
-# appears, verbatim, in process.ttl. A handful of purely-foreign classes that
-# duplicated properties reference (chs:Observation, chs:ObservationCollection,
-# chs:EquipmentConfiguration, cis:CulturalInstituteOrSite, dcat:Dataset,
-# dcat:Distribution) get a lightweight stub (bare "a owl:Class ; rdfs:label")
-# so this file's own diagram is fully typed; their full definitions live in
-# their owning module. build_global.py's graph union deduplicates all repeated
-# triples across modules — exact duplicates cost nothing in the final
-# rupemagna-rti-1_5.2-global.ttl.
+# This module is the closest thing to a direct rendering of the CHS-ODP
+# pattern itself (chs:CulturalHeritageProject/Survey/CulturalProperty/
+# FeatureOfInterest/Method), plus the RTI profile's instantiation of the
+# ODP's "target" side (arco:ArchaeologicalProperty as the CulturalProperty ⊓
+# FeatureOfInterest bridge, RockArtSite/Figure, geo/GeoSPARQL, acd:isSurveyOn).
+# No new classes or properties beyond what the ODP + profile already define —
+# this module only reorganises where they live.
 #
-# See ../README.md for the complete duplication map across all 8 modules.
+# Declares owl:imports core.ttl but does not rely on it resolving (that IRI
+# isn't a fetchable URL and no Protégé catalog maps it locally) — every
+# core.ttl stub this module's own axioms reference (crm:E7_Activity, E55_Type,
+# crmdig:D2_Digitization_Process, acore:Method/Location, chs:TemporalScope) is
+# duplicated locally too. Also carries full duplicates of every bridge class/
+# property this layer participates in, plus lightweight stubs for the
+# purely-foreign classes those reference. See ../README.md.
 ###############################################################################
 
 rpm-mod:survey
@@ -56,13 +58,31 @@ rpm-mod:survey
   owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/survey/1.5> ;
   owl:imports <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
   dct:title "Rupe Magna RTI — Survey module (Group A)"@en ;
-  dct:description "Cultural Heritage Survey / Project, method, temporal/spatial scope, the site/figure target side of the profile, and (duplicated, full) every bridge class/property Group A participates in: RTISurvey, hasFeatureOfInterest, usesEquipmentConfiguration/isEquipmentConfigurationOf, hasObservationCollection, hasLocation, hasSite, dct:spatial. Corresponds to CQ group A."@en ;
+  dct:description "The CHS-ODP survey/project/method pattern itself, plus the RTI target side: arco:ArchaeologicalProperty, RockArtSite/Figure, acd:isSurveyOn, crmdig:L1_digitized. Also carries (duplicated, full) every bridge class/property Group A participates in: RTISurvey, hasFeatureOfInterest, usesEquipmentConfiguration/isEquipmentConfigurationOf, hasObservationCollection, hasLocation, hasSite, dct:spatial. Corresponds to CQ group A."@en ;
   rdfs:label "Rupe Magna RTI — Survey module"@en ;
   owl:versionInfo "1.5" .
 
 
 ###############################################################################
-# SURVEY / PROJECT CLASSES  (native)
+# CORE STUBS, DUPLICATED LOCALLY (not relied on via owl:imports)
+# This module's owl:imports points at core.ttl, but that import IRI is not a
+# resolvable URL and no Protégé catalog maps it to the local file — so
+# Protégé/OWL2Graffoo silently fails to load it when this file is opened on
+# its own, leaving every edge into one of these classes dangling/untyped.
+# Duplicated here verbatim (identical to core.ttl) so this module never
+# depends on import resolution. See ../README.md.
+###############################################################################
+
+crm:E7_Activity   a owl:Class ; rdfs:label "Activity"@en .
+crm:E55_Type      a owl:Class ; rdfs:label "Type"@en .
+crmdig:D2_Digitization_Process a owl:Class ; rdfs:subClassOf crm:E7_Activity ; rdfs:label "Digitization Process"@en .
+acore:Method   a owl:Class ; rdfs:label "Method"@en .
+acore:Location a owl:Class ; rdfs:label "Location"@en .
+chs:TemporalScope a owl:Class ; rdfs:label "Temporal Scope"@en .
+
+
+###############################################################################
+# SURVEY / PROJECT CLASSES  (native — the CHS-ODP pattern)
 ###############################################################################
 
 chs:CulturalHeritageProject
@@ -225,7 +245,6 @@ geosparql:asWKT
 
 ###############################################################################
 # DUPLICATED (full) — bridge classes/properties Group A participates in.
-# Canonical/primary declaration also appears in the module named per item.
 ###############################################################################
 
 # Also declared, verbatim, in process.ttl (dual parent: this module + core D2).
@@ -235,7 +254,7 @@ rpm-rti:RTISurvey
   rdfs:label "RTI Survey"@en ;
   rdfs:comment "An RTI acquisition session over a rock art figure. As a crmdig:D2_Digitization_Process it is the Stage-1 acquisition activity: crmdig:L1_digitized → the figure, crmdig:L11_had_output → the rpm-rti:RawCaptureSet, which is also its chs:hasObservationCollection."@en .
 
-# Also declared, verbatim, in observation.ttl (domain owned there).
+# Also declared, verbatim, in observation-results-measures.ttl (domain owned there).
 chs:hasFeatureOfInterest
   a owl:ObjectProperty ;
   rdfs:domain chs:Observation ;
@@ -244,7 +263,7 @@ chs:hasFeatureOfInterest
   rdfs:comment "Links each Observation to the rock art figure it documents. Valid because arco:ArchaeologicalProperty is a subclass of chs:FeatureOfInterest."@en ;
   rdfs:subPropertyOf crmsci:O8_observed, crmdig:L1_digitized .
 
-# Also declared, verbatim, in measurement.ttl (range owned there).
+# Also declared, verbatim, in materials-raw-collection.ttl (range owned there).
 chs:usesEquipmentConfiguration
   a owl:ObjectProperty ;
   rdfs:domain chs:CulturalHeritageSurvey ;
@@ -271,7 +290,8 @@ chs:isEquipmentConfigurationOf
   rdfs:range  chs:CulturalHeritageSurvey ;
   rdfs:label "uses equipment"@en .
 
-# Also declared, verbatim, in observation.ttl (range owned there).
+# Also declared, verbatim, in materials-raw-collection.ttl (range owned there,
+# since chs:ObservationCollection now lives in that module).
 chs:hasObservationCollection
   a owl:ObjectProperty ;
   rdfs:domain chs:CulturalHeritageSurvey ;
@@ -308,9 +328,9 @@ dct:spatial
 # source for its OWN classes.
 ###############################################################################
 
-chs:Observation a owl:Class ; rdfs:label "Observation (single LED exposure)"@en .              # full definition: observation.ttl
-chs:ObservationCollection a owl:Class ; rdfs:label "Observation Collection"@en .                # full definition: observation.ttl
-chs:EquipmentConfiguration a owl:Class ; rdfs:label "Equipment Configuration"@en .               # full definition: measurement.ttl
+chs:Observation a owl:Class ; rdfs:label "Observation (single LED exposure)"@en .              # full definition: observation-results-measures.ttl
+chs:ObservationCollection a owl:Class ; rdfs:label "Observation Collection"@en .                # full definition: materials-raw-collection.ttl
+chs:EquipmentConfiguration a owl:Class ; rdfs:label "Equipment Configuration"@en .               # full definition: materials-raw-collection.ttl
 cis:CulturalInstituteOrSite a owl:Class ; rdfs:label "Cultural Institute or Site"@en .            # full definition: agent-role.ttl
 dcat:Dataset a owl:Class ; rdfs:label "Dataset"@en .                                              # full definition: publication.ttl
 dcat:Distribution a owl:Class ; rdfs:label "Distribution"@en .                                    # full definition: publication.ttl
