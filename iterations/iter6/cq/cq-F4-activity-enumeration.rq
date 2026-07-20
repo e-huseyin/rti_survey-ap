@@ -1,0 +1,48 @@
+# CQ-F4 — Can every activity of one acquisition session be enumerated
+#         uniformly as crm:E7_Activity, with its aat type?
+#
+# Exercises §2 (the point of the CRM alignment) together with §3. Acquisition
+# (D2) and all processing steps (D10) should be reachable as E7_Activity and
+# carry a crm:P2_has_type AAT code (data processing / modelling / saving).
+# Tests whether the alignment actually enables cross-stage abstraction.
+# Executions are gathered through the shared data-object chain, since there is
+# no direct session->step link (see Gaps).
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# Verification caveat (2026-07-19): rdflib returns 49 rows (full 24-session
+# coverage: 1 RTISurvey + 24 RAWDevelopment + 24 RTIFitting). Isolating the
+# join manually (`?acq a crmdig:D2_Digitization_Process ; crmdig:L11_had_output
+# ?seed` — which only ever binds to survey-RTI-03/ocoll-RTI-03, since the other
+# 23 sessions' Survey individuals are unpopulated, see cq-chsodp1-survey-target.rq / cq-A1-survey-figure.rq) suggests
+# the UNION branch's `?obj rpm-rti:derivedFrom* ?seed` should restrict to
+# RTI-03's own chain only (~3 activities), not all 24 sessions'. The 49-row
+# result may be an rdflib property-path/UNION evaluation artifact rather than
+# ground truth — I could not fully resolve the discrepancy with local tooling
+# and did not want to guess-edit a query whose bug status is unconfirmed.
+# Left unchanged; recommend re-checking this one against the actual production
+# endpoint (Jena/Fuseki via the X-DigCheck portal) before trusting either
+# row count.
+
+PREFIX crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX crm:     <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?activityLabel ?activityClass ?aatType
+WHERE {
+  ?acq a crmdig:D2_Digitization_Process ; crmdig:L11_had_output ?seed .
+  {
+    BIND(?acq AS ?activity)
+  } UNION {
+    ?obj rpm-rti:derivedFrom* ?seed .
+    ?activity crmdig:L11_had_output ?obj .
+    ?activity a crmdig:D10_Software_Execution .
+  }
+  ?activity a ?activityClass ; rdfs:label ?activityLabel .
+  FILTER (?activityClass IN (rpm-rti:RTISurvey, rpm-rti:RAWDevelopment,
+                             rpm-rti:RTIFitting, rpm-rti:RTIExport))
+  OPTIONAL { ?activity crm:P2_has_type ?aatType }
+}
+ORDER BY ?activityLabel

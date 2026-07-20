@@ -1,0 +1,48 @@
+# CQ-G2 — Which acquisition datasets make up a figure's series, and how many
+#         files does each distribution hold?
+#
+# Exercises the DCAT dataset/series structure: dcat:DatasetSeries (F01-F11),
+# dcat:inSeries/seriesMember, dcat:distribution, schema:numberOfItems (48 for
+# jpg/raf, 1 for ptm).
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# FIX (2026-07-19): dcat:DatasetSeries individuals in the KG carry dct:title
+# but no rdfs:label (e.g. rpm-rti:series-F01); the same is true of the member
+# dataset itself (rpm-rti:data-RTI-03 has dct:title only) and of some
+# distributions (e.g. the JPEG distribution) — a plain `rdfs:label` join on any
+# of the three silently dropped them, returning 0 rows. Fixed with
+# COALESCE(rdfs:label, dct:title) for the series, dataset, and distribution
+# labels (same pattern as CQ7's fix). Verified with rdflib: 0 rows -> 1 row
+# (series-F01 / RTI-03 / both distributions).
+#
+# KG-completeness note: rpm-rti:series-F01 is the only dcat:DatasetSeries whose
+# member dataset (data-RTI-03) is fully populated in the current iter4 KG — see
+# the master finding in cq-A1-survey-figure.rq / cq-D1-hardware-software.rq. 1 row is the correct, complete answer.
+
+PREFIX dcat:   <http://www.w3.org/ns/dcat#>
+PREFIX dct:    <http://purl.org/dc/terms/>
+PREFIX schema: <https://schema.org/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?seriesLabel ?datasetLabel ?distLabel ?nItems
+WHERE {
+  ?series a dcat:DatasetSeries .
+  OPTIONAL { ?series rdfs:label ?sLabel1 }
+  OPTIONAL { ?series dct:title  ?sLabel2 }
+  BIND (COALESCE(?sLabel1, ?sLabel2) AS ?seriesLabel)
+
+  ?dataset dcat:inSeries ?series .
+  OPTIONAL { ?dataset rdfs:label ?dsLabel1 }
+  OPTIONAL { ?dataset dct:title  ?dsLabel2 }
+  BIND (COALESCE(?dsLabel1, ?dsLabel2) AS ?datasetLabel)
+  OPTIONAL {
+    ?dataset dcat:distribution ?dist .
+    OPTIONAL { ?dist rdfs:label ?dLabel1 }
+    OPTIONAL { ?dist dct:title  ?dLabel2 }
+    BIND (COALESCE(?dLabel1, ?dLabel2) AS ?distLabel)
+    OPTIONAL { ?dist schema:numberOfItems ?nItems }
+  }
+}
+ORDER BY ?seriesLabel ?datasetLabel

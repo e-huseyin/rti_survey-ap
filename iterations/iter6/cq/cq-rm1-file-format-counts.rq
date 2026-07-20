@@ -1,0 +1,13 @@
+# CQ1 How many files are there for each file format in the dataset?"
+#
+# Expected result: survey label + target entity label, for each survey
+# Test dataset:    data/examples/
+# Ontology:        ontology/core.owl + patterns/chs-odp.owl
+
+PREFIX dct: <http://purl.org/dc/terms/>
+
+SELECT ?format (COUNT(?file) AS ?count)
+WHERE {
+  ?file dct:format ?format .
+}
+GROUP BY ?format

@@ -1,0 +1,325 @@
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix geo:       <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix exif:   <http://www.w3.org/2003/12/exif/ns#> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix dul:    <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+
+@prefix arco:   <https://w3id.org/arco/ontology/arco/> .
+@prefix acd:    <https://w3id.org/arco/ontology/context-description/> .
+@prefix add:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix acore:  <https://w3id.org/arco/ontology/core/> .
+@prefix muapit: <https://w3id.org/italia/onto/MU/> .
+@prefix roapit: <https://w3id.org/italia/onto/RO/> .
+@prefix tiapit: <https://w3id.org/italia/onto/TI/> .
+@prefix cis:    <http://dati.beniculturali.it/cis/#> .
+
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmsci:  <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix crmarch: <http://www.cidoc-crm.org/extensions/CRMarchaeo/> .
+@prefix crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/> .
+@prefix aat:     <http://vocab.getty.edu/aat/> .
+
+@prefix rpm-rti: <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-mod: <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/> .
+
+
+###############################################################################
+# MODULE: SURVEY  (Group A — Survey, target, method/technique; CQ-A1/A2)
+#
+# Instantiates: the Cultural Heritage Survey ODP (CHS-ODP) itself, bridged to
+# ArCo's Archaeological Property pattern (arco:ArchaeologicalProperty as the
+# CulturalProperty ⊓ FeatureOfInterest join).
+#
+# This module is the closest thing to a direct rendering of the CHS-ODP
+# pattern itself (chs:CulturalHeritageProject/Survey/CulturalProperty/
+# FeatureOfInterest/Method), plus the RTI profile's instantiation of the
+# ODP's "target" side (arco:ArchaeologicalProperty as the CulturalProperty ⊓
+# FeatureOfInterest bridge, RockArtSite/Figure, geo/GeoSPARQL, acd:isSurveyOn).
+# No new classes or properties beyond what the ODP + profile already define —
+# this module only reorganises where they live.
+#
+# Declares owl:imports core.ttl, resolved via ../catalog-v001.xml (Protégé/
+# OWL2Graffoo) so the shared CIDOC-CRM stubs this module references
+# (crm:E7_Activity, E55_Type, crmdig:D2_Digitization_Process, acore:Method/
+# Location, chs:TemporalScope) come from core.ttl and are no longer
+# duplicated here. Still carries full duplicates of every bridge class/
+# property this layer shares with SIBLING modules (no import between siblings
+# by design — see ../README.md), plus lightweight stubs for the purely-
+# foreign classes those reference.
+###############################################################################
+
+rpm-mod:survey
+  a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/survey/1.5> ;
+  owl:imports <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
+  dct:title "Rupe Magna RTI — Survey module (Group A)"@en ;
+  dct:description "The CHS-ODP survey/project/method pattern itself, plus the RTI target side: arco:ArchaeologicalProperty, RockArtSite/Figure, acd:isSurveyOn, crmdig:L1_digitized. Also carries (duplicated, full) every bridge class/property Group A participates in: RTISurvey, hasFeatureOfInterest, usesEquipmentConfiguration/isEquipmentConfigurationOf, hasObservationCollection, hasLocation, hasSite, dct:spatial. Corresponds to CQ group A."@en ;
+  rdfs:label "Rupe Magna RTI — Survey module"@en ;
+  owl:versionInfo "1.5" .
+
+
+###############################################################################
+# SURVEY / PROJECT CLASSES  (native — the CHS-ODP pattern)
+###############################################################################
+
+chs:CulturalHeritageProject
+  a owl:Class ;
+  rdfs:subClassOf dul:Description ;
+  rdfs:label "Cultural Heritage Project"@en ;
+  rdfs:comment "A research initiative documenting cultural properties through structured survey activities."@en .
+
+chs:CulturalHeritageSurvey
+  a owl:Class ;
+  rdfs:subClassOf dul:Description, arco:Survey, crm:E7_Activity ;
+  rdfs:label "Cultural Heritage Survey"@en ;
+  rdfs:comment "A structured investigation carried out on one or more cultural properties by a defined method within a temporal scope."@en .
+
+chs:CulturalProperty
+  a owl:Class ;
+  rdfs:subClassOf crm:E24_Physical_Human-Made_Thing ;
+  rdfs:label "Cultural Property"@en .
+
+chs:FeatureOfInterest
+  a owl:Class ;
+  rdfs:subClassOf crmsci:S15_Observable_Entity ;
+  rdfs:label "Feature of Interest"@en .
+
+chs:Interpretation
+  a owl:Class ;
+  rdfs:subClassOf crmsci:S6_Data_Evaluation ;
+  rdfs:label "Interpretation"@en .
+
+chs:Method
+  a owl:Class ;
+  rdfs:subClassOf acore:Method, crm:E29_Design_or_Procedure ;
+  rdfs:label "Method"@en .
+
+chs:SpaceProjectScope a owl:Class ;
+  rdfs:subClassOf acore:Location ;
+  rdfs:label "Spatial Project Scope"@en .
+
+
+###############################################################################
+# SURVEY / PROJECT PROPERTIES  (native)
+###############################################################################
+
+chs:hasSurvey
+  a owl:ObjectProperty ;
+  owl:inverseOf chs:isSurveyOf ;
+  rdfs:domain chs:CulturalHeritageProject ;
+  rdfs:range  chs:CulturalHeritageSurvey ;
+  rdfs:label "has survey"@en .
+
+chs:isSurveyOf
+  a owl:ObjectProperty ;
+  rdfs:domain chs:CulturalHeritageSurvey ;
+  rdfs:range  chs:CulturalHeritageProject ;
+  rdfs:label "is survey of"@en .
+
+chs:useMethod
+  a owl:ObjectProperty ;
+  rdfs:domain chs:CulturalHeritageSurvey ;
+  rdfs:range  chs:Method ;
+  rdfs:label "uses method"@en ;
+  rdfs:subPropertyOf crm:P33_used_specific_technique .
+
+chs:hasSpaceScope
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( chs:CulturalHeritageProject chs:CulturalHeritageSurvey arco:ArchaeologicalProperty ) ] ;
+  rdfs:range  chs:SpaceProjectScope ;
+  rdfs:label "spatial scope"@en .
+
+chs:hasTemporalScope
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( chs:CulturalHeritageProject chs:CulturalHeritageSurvey ) ] ;
+  rdfs:range  chs:TemporalScope ;
+  rdfs:label "temporal scope"@en .
+
+crm:P32_used_general_technique
+  a owl:ObjectProperty ;
+  rdfs:range  crm:E55_Type ;
+  rdfs:label "used general technique"@en ;
+  rdfs:comment "Activity → E55 technique type. Complements chs:useMethod (⊑ P33 → E29 procedure); P32 gives the CHAD-AP-style E55 typing."@en .
+
+
+###############################################################################
+# SITE / TARGET  (native — arco:ArchaeologicalProperty bridge, RockArtSite/Figure)
+###############################################################################
+
+arco:ArchaeologicalProperty
+  a owl:Class ;
+  rdfs:subClassOf chs:CulturalProperty, chs:FeatureOfInterest ;
+  rdfs:label "Archaeological Property"@en ;
+  rdfs:comment "Used at two levels: (1) the overall site (rpm-rti:site-rupe-magna, also typed arco:ArchaeologicalPark / rpm-rti:RockArtSite); (2) individual rock art figures (rpm-rti:fig-F01–F11, also typed rpm-rti:RockArtFigure). Figures link to the site via arco:isPartOf. In the Process Module a figure serves as the F5_Item digitised by an acquisition (crmdig:L1_digitized). Declared subclass of BOTH chs:CulturalProperty and chs:FeatureOfInterest — the central bridge of this profile."@en .
+
+acd:PhotoInterpretationRendering
+  a owl:Class ;
+  rdfs:subClassOf chs:CulturalHeritageSurvey ;
+  rdfs:label "Photo-Interpretation Rendering"@en ;
+  rdfs:comment "A survey producing an interpretative rendering. NOTE: RTI acquisition is modelled directly as chs:CulturalHeritageSurvey (see rpm-rti:RTISurvey), not as interpretation; use this class only for genuine interpretation/rendering steps."@en .
+
+rpm-rti:RTIMethod
+  a owl:Class ;
+  rdfs:subClassOf chs:Method ;
+  rdfs:label "Reflectance Transformation Imaging Method"@en ;
+  rdfs:comment "The RTI procedure (E29), linked via chs:useMethod (⊑ P33). Complements the E55 technique rpm-rti:tech-rti (linked via P32) — keep whichever your competency questions need; both are provided for CHAD-AP compatibility."@en .
+
+acd:isSurveyOn
+  a owl:ObjectProperty ;
+  rdfs:domain chs:CulturalHeritageSurvey ;
+  rdfs:range  arco:ArchaeologicalProperty ;
+  rdfs:label "is survey on"@en .
+
+crmdig:L1_digitized
+  a owl:ObjectProperty ;
+  rdfs:domain crmdig:D2_Digitization_Process ;
+  rdfs:range  arco:ArchaeologicalProperty ;
+  rdfs:label "digitized"@en ;
+  rdfs:comment "Acquisition → the engraved surface it digitises. ArchaeologicalProperty serves as the F5_Item here (both ⊑ crm:E24)."@en .
+
+rpm-rti:RockArtSite
+  a owl:Class ;
+  rdfs:subClassOf crm:E27_Site ;
+  rdfs:label "Rock Art Site"@en .
+
+rpm-rti:RockArtFigure
+  a owl:Class ;
+  rdfs:subClassOf crm:E25_Human-Made_Feature ;
+  rdfs:label "Rock Art Figure"@en .
+
+arco:ArchaeologicalPark a owl:Class ;
+  rdfs:label "Archaeological Park"@en .
+
+arco:isPartOf
+  a owl:ObjectProperty ;
+  rdfs:domain arco:ArchaeologicalProperty ;
+  rdfs:range  arco:ArchaeologicalPark ;
+  rdfs:label "is part of"@en ;
+  rdfs:comment "Links each rock art figure (rpm-rti:fig-F01–F11) to the site (rpm-rti:site-rupe-magna)."@en .
+
+geo:lat  a owl:DatatypeProperty ; rdfs:domain arco:ArchaeologicalProperty ; rdfs:range xsd:decimal ; rdfs:label "latitude"@en .
+geo:long a owl:DatatypeProperty ; rdfs:domain arco:ArchaeologicalProperty ; rdfs:range xsd:decimal ; rdfs:label "longitude"@en .
+geo:alt  a owl:DatatypeProperty ; rdfs:domain arco:ArchaeologicalProperty ; rdfs:range xsd:decimal ; rdfs:label "altitude"@en .
+
+geosparql:Geometry
+  a owl:Class ;
+  rdfs:subClassOf crm:E53_Place ;
+  rdfs:label "Geometry"@en ;
+  rdfs:comment "A GeoSPARQL geometry (point, line or polygon) serialised as a WKT literal. Complements the scalar geo:lat / geo:long / geo:alt for cases needing an extent rather than a single coordinate."@en .
+
+geosparql:hasGeometry
+  a owl:ObjectProperty ;
+  rdfs:domain arco:ArchaeologicalProperty ;
+  rdfs:range  geosparql:Geometry ;
+  rdfs:label "has geometry"@en .
+
+geosparql:asWKT
+  a owl:DatatypeProperty ;
+  rdfs:domain geosparql:Geometry ;
+  rdfs:range  geosparql:wktLiteral ;
+  rdfs:label "as WKT"@en .
+
+
+###############################################################################
+# DUPLICATED (full) — bridge classes/properties Group A participates in.
+###############################################################################
+
+# Also declared, verbatim, in process.ttl (dual parent: this module + core D2).
+rpm-rti:RTISurvey
+  a owl:Class ;
+  rdfs:subClassOf chs:CulturalHeritageSurvey, crmdig:D2_Digitization_Process ;
+  rdfs:label "RTI Survey"@en ;
+  rdfs:comment "An RTI acquisition session over a rock art figure. As a crmdig:D2_Digitization_Process it is the Stage-1 acquisition activity: crmdig:L1_digitized → the figure, crmdig:L11_had_output → the rpm-rti:RawCaptureSet, which is also its chs:hasObservationCollection."@en .
+
+# Also declared, verbatim, in observation-results-measures.ttl (domain owned there).
+chs:hasFeatureOfInterest
+  a owl:ObjectProperty ;
+  rdfs:domain chs:Observation ;
+  rdfs:range  arco:ArchaeologicalProperty ;
+  rdfs:label "has feature of interest"@en ;
+  rdfs:comment "Links each Observation to the rock art figure it documents. Valid because arco:ArchaeologicalProperty is a subclass of chs:FeatureOfInterest."@en ;
+  rdfs:subPropertyOf crmsci:O8_observed, crmdig:L1_digitized .
+
+# Also declared, verbatim, in materials-raw-collection.ttl (range owned there).
+chs:usesEquipmentConfiguration
+  a owl:ObjectProperty ;
+  rdfs:domain chs:CulturalHeritageSurvey ;
+  rdfs:range  chs:EquipmentConfiguration ;
+  rdfs:label "uses equipment configuration"@en ;
+  rdfs:comment "Associates a survey with the equipment configuration used during acquisition."@en .
+
+# NB: declared TWICE in a row in the original monolithic file (an exact
+# pre-existing redundancy — the second declaration adds owl:inverseOf).
+# Preserved verbatim per project decision: the split must not change what the
+# ontology asserts, including its existing quirks.
+chs:usesEquipmentConfiguration
+  a owl:ObjectProperty ;
+  owl:inverseOf chs:isEquipmentConfigurationOf;
+  rdfs:domain chs:CulturalHeritageSurvey ;
+  rdfs:range  chs:EquipmentConfiguration ;
+  rdfs:label "uses equipment configuration"@en ;
+  rdfs:comment "Associates a survey with the equipment configuration used during acquisition."@en .
+
+chs:isEquipmentConfigurationOf
+  a owl:ObjectProperty ;
+  owl:inverseOf chs:usesEquipmentConfiguration;
+  rdfs:domain chs:EquipmentConfiguration ;
+  rdfs:range  chs:CulturalHeritageSurvey ;
+  rdfs:label "uses equipment"@en .
+
+# Also declared, verbatim, in materials-raw-collection.ttl (range owned there,
+# since chs:ObservationCollection now lives in that module).
+chs:hasObservationCollection
+  a owl:ObjectProperty ;
+  rdfs:domain chs:CulturalHeritageSurvey ;
+  rdfs:range  chs:ObservationCollection ;
+  rdfs:label "has observation collection"@en .
+
+# Also declared, verbatim, in agent-role.ttl (domain co-owned there).
+acore:hasLocation
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( cis:CulturalInstituteOrSite chs:CulturalHeritageSurvey arco:ArchaeologicalProperty ) ] ;
+  rdfs:range  acore:Location ;
+  rdfs:label "has location"@en .
+
+# Also declared, verbatim, in agent-role.ttl (range owned there).
+cis:hasSite
+  a owl:ObjectProperty ;
+  rdfs:domain arco:ArchaeologicalPark ;
+  rdfs:range  cis:CulturalInstituteOrSite ;
+  rdfs:label "has site"@en .
+
+# Also declared, verbatim, in publication.ttl (domain owned there).
+dct:spatial
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( dcat:Dataset dcat:Distribution ) ] ;
+  rdfs:range  arco:ArchaeologicalProperty ;
+  rdfs:label "spatial"@en ;
+  rdfs:comment "Links a Dataset or Distribution to the site it was captured at (rpm-rti:site-rupe-magna)."@en .
+
+
+###############################################################################
+# LIGHTWEIGHT STUBS — foreign classes referenced (as domain/range) by the
+# duplicated properties above. Full definitions live in their owning module
+# (noted per stub); kept minimal here so this file stays a single canonical
+# source for its OWN classes.
+###############################################################################
+
+chs:Observation a owl:Class ; rdfs:label "Observation (single LED exposure)"@en .              # full definition: observation-results-measures.ttl
+chs:ObservationCollection a owl:Class ; rdfs:label "Observation Collection"@en .                # full definition: materials-raw-collection.ttl
+chs:EquipmentConfiguration a owl:Class ; rdfs:label "Equipment Configuration"@en .               # full definition: materials-raw-collection.ttl
+cis:CulturalInstituteOrSite a owl:Class ; rdfs:label "Cultural Institute or Site"@en .            # full definition: agent-role.ttl
+dcat:Dataset a owl:Class ; rdfs:label "Dataset"@en .                                              # full definition: publication.ttl
+dcat:Distribution a owl:Class ; rdfs:label "Distribution"@en .                                    # full definition: publication.ttl
+
+# --- end survey.ttl ----------------------------------------------------------

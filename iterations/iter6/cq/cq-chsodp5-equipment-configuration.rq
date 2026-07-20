@@ -1,0 +1,34 @@
+# CQ5 — Which hardware, software, and technical configurations were used to
+#        conduct a specific survey or investigation activity?
+#
+# Expected result: survey label + equipment label + configuration label
+# Test dataset:    data/examples/
+# Ontology:        rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# v1.4 notes:
+#  - property names unchanged (chs:usesEquipmentConfiguration, chs:usesEquipment);
+#    only the chs: namespace was corrected.
+#  - the EquipmentConfiguration is also an add:MeasurementCollection carrying the
+#    4 exposure measurements (see CQ8); its Hardware is linked via chs:usesEquipment.
+#
+# KG-completeness note (verified 2026-07-19 with rdflib): only
+# rpm-rti:survey-RTI-03 has a populated Survey layer in the current iter4 KG —
+# see cq-chsodp1-survey-target.rq / cq-A1-survey-figure.rq. This query correctly returns 2 rows (the 2 hardware
+# items on RTI-03's EquipmentConfiguration).
+
+PREFIX chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?surveyLabel ?equipmentLabel ?configLabel
+WHERE {
+    ?survey a chs:CulturalHeritageSurvey ;
+            rdfs:label                      ?surveyLabel ;
+            chs:usesEquipmentConfiguration  ?config .
+    ?config rdfs:label                      ?configLabel .
+
+    OPTIONAL {
+        ?config chs:usesEquipment ?equipment .
+        ?equipment rdfs:label     ?equipmentLabel .
+    }
+}
+ORDER BY ?surveyLabel ?equipmentLabel

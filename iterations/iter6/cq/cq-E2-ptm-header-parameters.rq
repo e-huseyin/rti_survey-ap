@@ -1,0 +1,57 @@
+# CQ-E2 — Which PTM/RTI header parameters (crop origin, n-planes, open flag)
+#         are recorded, and on what? ⚠
+#
+# Exercises §6's three new mtype-ptm-* types. Surfaces a gap (see "Gaps" in
+# competency-questions-v1.4.md) — the profile narrows
+# add:hasMeasurementCollection to PhotographicDocumentation, so there is no
+# profiled path attaching these header measurements to the rpm-rti:RTIModel /
+# -ptm distribution. The query is written attachment-agnostically and will
+# bind only if the data (or a fixed TBox) provides a link.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# FIX (2026-07-19): the carrier path
+# `(add:hasMeasurementCollection|^rpm-rti:isDistributedAs)?` used a trailing
+# `?` (zero-or-one) on the whole alternation. Since the group is already inside
+# an OPTIONAL{}, the extra `?` let the zero-length match bind ?carrier to the
+# MeasurementCollection itself (which also carries an rdfs:label) IN ADDITION
+# TO the real 1-hop carrier (the distribution) — doubling every row (48->96
+# for 2 param types x 24 hits x 2 carrier bindings). Removed the `?`; the
+# outer OPTIONAL{} already handles "no carrier found" gracefully. Verified
+# with rdflib: 96 rows -> 48.
+#
+# Two genuine, unrelated data findings surfaced (not fixed, per project
+# decision to leave the KG/ontology alone):
+#  1. rpm-rti:mtype-ptm-open is declared in the ontology (comment at
+#     rupemagna-rti-1_5.2.ttl line ~156, "PTM header (3): ...crop-origin,
+#     nplanes, open") but has 0 uses anywhere in the KG. The closest data
+#     analog — the "OpenLime viewer" boolean flag — is typed
+#     rpm-rti:mtype-rti-openlime instead. Left the VALUES clause as originally
+#     specified (matching the ontology's own documented PTM-header triad)
+#     rather than silently swapping in a differently-scoped type.
+#  2. Same KG-completeness gap as elsewhere: PTM header measurements exist for
+#     all 24 sessions, but distributions only carry a label for the small
+#     subset with a-dd:hasMeasurementCollection asserted; verified counts are
+#     per-session-correct (24 hits per populated param type), not per-CQ-doc's
+#     illustrative "how many total" framing.
+
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX add:     <https://w3id.org/arco/ontology/denotative-description/>
+PREFIX muapit:  <https://w3id.org/italia/onto/MU/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?carrierLabel ?paramTypeLabel ?value
+WHERE {
+  VALUES ?ptype { rpm-rti:mtype-ptm-crop-origin
+                  rpm-rti:mtype-ptm-nplanes
+                  rpm-rti:mtype-ptm-open }
+  ?meas add:measurementType ?ptype ; muapit:value ?value .
+  ?ptype rdfs:label ?paramTypeLabel .
+  OPTIONAL {
+    ?coll add:hasMeasurement ?meas .
+    ?carrier add:hasMeasurementCollection|^rpm-rti:isDistributedAs ?coll .
+    ?carrier rdfs:label ?carrierLabel .
+  }
+}
+ORDER BY ?carrierLabel ?paramTypeLabel

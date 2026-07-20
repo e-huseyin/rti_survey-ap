@@ -1,0 +1,172 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
+@prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:       <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig:    <http://www.cidoc-crm.org/extensions/CRMdig/> .
+@prefix rpm-rti:   <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+# ═════════════════════════════════════════════════════════════════════════
+# QUALITY ASSESSMENT — reinstated as a SHACL-only profile (iter5)
+# ═════════════════════════════════════════════════════════════════════════
+#
+# Origin: an intermediate ontology version (v1.2/1.3, see
+# iterations/iter3/tempo_onto/rupe-magna-rti-1.2.ttl §"PROCESS MODULE - QUALITY
+# FILTER") modelled a specialist review that grades a fitted RTI model against
+# an acquisition standard and gates enrichment — a crm:E13_Attribute_Assignment
+# ("QualityAssessment") carrying a 4-tier ordinal Grade (gold/silver/usable/
+# rejected) against named AssessmentCriterion individuals. The v1.4 rewrite
+# deliberately dropped the whole subsystem from the OWL TBox — see
+# rupemagna-rti-1_5.2.ttl's own header ("v1.4 removes the dataset revision/
+# quality grading design") and iterations/iter5/changelog.md §10 ("Added, then
+# removed"). No trace of these classes/properties remains in the current
+# ontology.
+#
+# This file reinstates the design as a SHACL-only module, per the request to
+# recover previously-defined profiles that were deleted from the ontology
+# rather than re-adding them to the TBox: since SHACL shapes need only an
+# rdf:type value at validation time (not a declared owl:Class), the profile
+# can be fully re-expressed here, including its small closed vocabulary
+# (4 grades, 4 criteria — carried as supporting instance data in this same
+# file, since the ontology no longer has anywhere to declare them). If/when
+# review data is (re-)introduced into the KG it is validated immediately,
+# without first requiring an ontology change — the same "SHACL as a 7th SAMOD
+# artifact" workflow already used by iterations/plan_1_ontology_cleaning.
+#
+# Namespace adaptation from rupe-magna-rti-1.2.ttl: rm: / rm-grade: / rm-crit:
+# all gathered under the single rpm-rti: namespace, matching every other class
+# introduced since v1.4 (fragment-distinguished, not prefix-family-distinguished).
+# crm:P140_assigned_attribute_to's range is kept as the generic
+# crmdig:D9_Data_Object (unchanged from v1.2) rather than narrowed to
+# rpm-rti:RTIModel, since a review could equally target a DevelopedImageSet or
+# RawCaptureSet before it reaches the modelling stage.
+
+rpm-shape:QualityAssessmentShape
+    a sh:NodeShape ;
+    sh:targetClass rpm-rti:QualityAssessment ;
+    rdfs:comment "The specialist review that grades a fitted RTI model (or another process data object) against the acquisition standard and gates enrichment. One assessment per reviewed object."@en ;
+
+    sh:property [
+        sh:path crm:P140_assigned_attribute_to ;
+        sh:qualifiedValueShape [ sh:class crmdig:D9_Data_Object ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A QualityAssessment must be assigned to exactly one crmdig:D9_Data_Object (the RTI model / dataset being graded)." ] ;
+
+    sh:property [
+        sh:path crm:P141_assigned ;
+        sh:qualifiedValueShape [ sh:class rpm-rti:Grade ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A QualityAssessment must assign exactly one rpm-rti:Grade." ] ;
+
+    sh:property [
+        sh:path crm:P177_assigned_property_of_type ;
+        sh:class rpm-rti:AssessmentCriterion ;
+        sh:minCount 1 ;
+        sh:message "A QualityAssessment must record at least one rpm-rti:AssessmentCriterion (typically rpm-rti:crit-acquisition-standard, the umbrella criterion)." ] ;
+
+    sh:property [
+        sh:path crm:P3_has_note ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "If present, crm:P3_has_note must be a single free-text reviewer comment." ] ;
+
+    sh:property [
+        sh:path rpm-rti:flaggedForReacquisition ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1 ;
+        sh:message "If present, rpm-rti:flaggedForReacquisition must be a single boolean." ] .
+
+rpm-shape:GradeShape
+    a sh:NodeShape ;
+    sh:targetClass rpm-rti:Grade ;
+    rdfs:comment "Four-tier acquisition-quality grade, ordered by rpm-rti:rank so queries can threshold (\"pass to enrichment iff rank >= Usable\")."@en ;
+
+    sh:property [
+        sh:path rpm-rti:rank ;
+        sh:datatype xsd:integer ;
+        sh:in ( 1 2 3 4 ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A Grade must have exactly one rpm-rti:rank, one of 1 (Rejected) .. 4 (Gold)." ] .
+
+rpm-shape:AssessmentCriterionShape
+    a sh:NodeShape ;
+    sh:targetClass rpm-rti:AssessmentCriterion ;
+    rdfs:comment "A named criterion a QualityAssessment can be scoped to (e.g. sphere sharpness, absence of light leaks)."@en ;
+
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "An AssessmentCriterion must have at least one rdfs:label." ] .
+
+
+# ─────────────────────────────────────────────────────────────────────────
+# SUPPORTING VOCABULARY (reinstated instance data, adapted from rm-grade:/
+# rm-crit: to rpm-rti:). Carried in the shapes graph, not the ontology, since
+# the ontology has no class to hang these individuals off any more. Load this
+# file alongside the ontology/KG when validating review data so the sh:in
+# grade list and the AssessmentCriterion targets above resolve.
+# ─────────────────────────────────────────────────────────────────────────
+
+rpm-rti:Grade a owl:Class ;
+    rdfs:subClassOf crm:E55_Type ;
+    rdfs:label "Acquisition Grade"@en ;
+    rdfs:comment "Four-tier quality grade. rpm-rti:rank gives a total order so queries can threshold (\"pass to enrichment iff rank >= Usable\")."@en .
+
+rpm-rti:AssessmentCriterion a owl:Class ;
+    rdfs:subClassOf crm:E55_Type ;
+    rdfs:label "Assessment Criterion"@en .
+
+rpm-rti:QualityAssessment a owl:Class ;
+    rdfs:subClassOf crm:E13_Attribute_Assignment ;
+    rdfs:label "Quality Assessment"@en ;
+    rdfs:comment "The specialist review that grades a fitted RTI model against the acquisition standard and gates enrichment. Sub-standard datasets carry rpm-rti:flaggedForReacquisition true."@en .
+
+rpm-rti:flaggedForReacquisition a owl:DatatypeProperty ;
+    rdfs:domain crm:E13_Attribute_Assignment ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "flagged for re-acquisition"@en .
+
+rpm-rti:rank a owl:DatatypeProperty ;
+    rdfs:domain rpm-rti:Grade ;
+    rdfs:range xsd:integer ;
+    rdfs:label "rank"@en .
+
+rpm-rti:grade-scheme a skos:ConceptScheme ;
+    rdfs:label "Rupe Magna RTI acquisition grade scale"@en .
+
+rpm-rti:grade-gold a owl:NamedIndividual, rpm-rti:Grade, skos:Concept ;
+    skos:inScheme rpm-rti:grade-scheme ;
+    rdfs:label "Gold"@en ; skos:notation "GOLD" ; rpm-rti:rank 4 .
+
+rpm-rti:grade-silver a owl:NamedIndividual, rpm-rti:Grade, skos:Concept ;
+    skos:inScheme rpm-rti:grade-scheme ;
+    rdfs:label "Silver"@en ; skos:notation "SILVER" ; rpm-rti:rank 3 .
+
+rpm-rti:grade-usable a owl:NamedIndividual, rpm-rti:Grade, skos:Concept ;
+    skos:inScheme rpm-rti:grade-scheme ;
+    rdfs:label "Usable"@en ; skos:notation "USABLE" ; rpm-rti:rank 2 ;
+    rdfs:comment "Lowest grade that still passes to enrichment."@en .
+
+rpm-rti:grade-rejected a owl:NamedIndividual, rpm-rti:Grade, skos:Concept ;
+    skos:inScheme rpm-rti:grade-scheme ;
+    rdfs:label "Rejected"@en ; skos:notation "REJECTED" ; rpm-rti:rank 1 ;
+    rdfs:comment "Sub-standard; figure flagged for re-acquisition."@en .
+
+rpm-rti:crit-acquisition-standard a owl:NamedIndividual, rpm-rti:AssessmentCriterion ;
+    rdfs:label "compliance with the acquisition standard"@en ;
+    rdfs:comment "Umbrella criterion used as the P177 property type of the review."@en .
+
+rpm-rti:crit-sphere-sharpness a owl:NamedIndividual, rpm-rti:AssessmentCriterion ;
+    rdfs:label "reflective-sphere sharpness"@en .
+
+rpm-rti:crit-light-leaks a owl:NamedIndividual, rpm-rti:AssessmentCriterion ;
+    rdfs:label "absence of light leaks"@en .
+
+rpm-rti:crit-sequence-consistency a owl:NamedIndividual, rpm-rti:AssessmentCriterion ;
+    rdfs:label "multi-light sequence consistency"@en .

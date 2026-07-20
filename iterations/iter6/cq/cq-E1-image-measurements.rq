@@ -1,0 +1,26 @@
+# CQ-E1 — Which per-image measurements (file size, width, height) does a given
+#         photograph carry?
+#
+# Exercises §5: add:hasMeasurementCollection is now narrowed to
+# acd:PhotographicDocumentation — this is the image-level tier, distinct from
+# the session-level exposure tier of CQ-D2. Distinguishing the two tiers is a
+# v1.4-specific test.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+
+PREFIX acd:    <https://w3id.org/arco/ontology/context-description/>
+PREFIX add:    <https://w3id.org/arco/ontology/denotative-description/>
+PREFIX muapit: <https://w3id.org/italia/onto/MU/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?photoLabel ?paramTypeLabel ?value ?unitLabel
+WHERE {
+  ?photo a acd:PhotographicDocumentation ; rdfs:label ?photoLabel ;
+         add:hasMeasurementCollection ?mc .
+  ?mc add:hasMeasurement ?meas .
+  ?meas add:measurementType ?ptype ; muapit:value ?value .
+  ?ptype rdfs:label ?paramTypeLabel .
+  OPTIONAL { ?meas muapit:hasMeasurementUnit ?u . ?u rdfs:label ?unitLabel }
+}
+ORDER BY ?photoLabel ?paramTypeLabel

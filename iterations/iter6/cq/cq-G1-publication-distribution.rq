@@ -1,0 +1,27 @@
+# CQ-G1 — How is each data object published — which distribution, format, and
+#         item count?
+#
+# Exercises §8 and the DCAT layer: rpm-rti:isDistributedAs (D9->Distribution),
+# dct:format, schema:numberOfItems. Reformulates old CQ7's intent ("relate
+# outputs to acquisition") onto the actual v1.4 publication path.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+
+PREFIX crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX dct:     <http://purl.org/dc/terms/>
+PREFIX schema:  <https://schema.org/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?objectLabel ?objectType ?distLabel ?format ?nItems
+WHERE {
+  ?obj a crmdig:D9_Data_Object ; rdfs:label ?objectLabel ;
+       rpm-rti:isDistributedAs ?dist .
+  OPTIONAL { ?obj a ?objectType .
+             FILTER (?objectType IN (rpm-rti:RawCaptureSet, rpm-rti:DevelopedImageSet, rpm-rti:RTIModel)) }
+  ?dist rdfs:label ?distLabel .
+  OPTIONAL { ?dist dct:format ?format }
+  OPTIONAL { ?dist schema:numberOfItems ?nItems }
+}
+ORDER BY ?objectLabel
