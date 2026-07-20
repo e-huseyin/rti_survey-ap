@@ -34,11 +34,12 @@
 
 
 ###############################################################################
-# MODULE: MATERIALS-RAW-COLLECTION  (Group D equipment side + the raw capture
-#                                     batch; CQ-D1, plus CQ-B1's "raw" half)
+# MODULE 03: EQUIPMENT-AND-RAW-CAPTURE (was MATERIALS-RAW-COLLECTION)
+#            (Group D equipment side + the raw capture batch; CQ-D1, plus
+#             CQ-B1's "raw" half)
 #
 # Instantiates: the CHS Equipment/EquipmentConfiguration pattern (CRMdig
-# D8/D14-typed hardware/software), plus core.ttl's generic Measurement ODP
+# D8/D14-typed hardware/software), plus 00-core.ttl's generic Measurement ODP
 # applied to session-level exposure parameters and hardware physical
 # dimensions.
 #
@@ -50,12 +51,12 @@
 # shutter, focal length) and the v1.5 hardware-physical-dimension type, since
 # both characterise this module's own classes (EquipmentConfiguration,
 # Hardware) rather than a downstream photo or process output — those live in
-# observation-results-measures.ttl instead.
+# 04-observation-and-photo-documentation.ttl instead.
 #
-# Declares owl:imports core.ttl, resolved via ../catalog-v001.xml (Protégé/
+# Declares owl:imports 00-core.ttl, resolved via ../catalog-v001.xml (Protégé/
 # OWL2Graffoo) so the shared CIDOC-CRM stubs and the generic Measurement
 # pattern (crmdig:D8/D9/D14, crm:E55_Type, MeasurementUnit/Type/Collection/
-# Measurement) come from core.ttl and are no longer duplicated here. Still
+# Measurement) come from 00-core.ttl and are no longer duplicated here. Still
 # carries full duplicates of every bridge class/property this layer shares
 # with SIBLING modules (no import between siblings by design — see
 # ../README.md), plus lightweight stubs.
@@ -112,7 +113,7 @@ foaf:page
 ###############################################################################
 # EXPOSURE / HARDWARE MEASUREMENT VOCABULARY  (native — 4 units, 5 types)
 # The remaining 2 units + 11 types (per-image, PTM header, RTI processing)
-# live in observation-results-measures.ttl.
+# live in 04-observation-and-photo-documentation.ttl.
 ###############################################################################
 
 rpm-rti:unit-iso-sensitivity
@@ -165,7 +166,7 @@ rpm-rti:mtype-focal-length
 
 # v1.5 GAP CLOSURE item (3): physical dimensions of hardware.
 # Was: schema:width "460 mm" on the dome (a physical length that needs a unit,
-# NOT a pixel count). Modelled through the measurement pattern (core.ttl) with
+# NOT a pixel count). Modelled through the measurement pattern (00-core.ttl) with
 # the millimetre unit above. On regeneration, "460 mm" splits into value 460
 # (muapit:value) + rpm-rti:unit-millimetre.
 rpm-rti:mtype-physical-diameter
@@ -176,7 +177,7 @@ rpm-rti:mtype-physical-diameter
 
 
 ###############################################################################
-# EQUIPMENT CONFIGURATION  (native — ⊑ core.ttl's add:MeasurementCollection)
+# EQUIPMENT CONFIGURATION  (native — ⊑ 00-core.ttl's add:MeasurementCollection)
 ###############################################################################
 
 chs:EquipmentConfiguration
@@ -196,20 +197,33 @@ chs:ObservationCollection
   rdfs:label "Observation Collection"@en ;
   rdfs:comment "The 48 Observations of one RTI session. URI pattern rpm-rti:ocoll-{sessionID}. Cardinality validated in SHACL. In the Process Module this sits UNDER the rpm-rti:RawCaptureSet as acquisition paradata (per-LED light geometry), not on the process spine."@en .
 
+# FIX (typing stub, authorized — see ../../validation/ontology-analysis-2026-07-20.md
+# and ../README.md "Two distinct typing gaps"): crm:E22_Human-Made_Object is
+# chs:Equipment's own rdfs:subClassOf target above; dul:Collection is
+# chs:ObservationCollection's, just above (also 00-core.ttl's own dependency, for
+# add:MeasurementCollection — duplicated here since this module's own axiom
+# needs it too and modules don't import each other, only 00-core.ttl). Neither
+# was ever typed anywhere in the whole ontology, not even the original
+# monolithic file — same untyped-everywhere pattern as crm:PC14_carried_out_by
+# in 02-agent-role.ttl. Minimal stubs only, no domain/range invented — see
+# ../README.md.
+crm:E22_Human-Made_Object  a owl:Class ; rdfs:label "Human-Made Object"@en .
+dul:Collection             a owl:Class ; rdfs:label "Collection"@en .
+
 
 ###############################################################################
 # DUPLICATED (full) — bridge classes/properties this module participates in.
 ###############################################################################
 
-# Also declared, verbatim, in process.ttl (dual parent: this module + core D9)
-# and publication.ttl (dct:hasPart's range).
+# Also declared, verbatim, in 05-digitization-process.ttl (dual parent: this module + core D9)
+# and 06-dcat-publication.ttl (dct:hasPart's range).
 rpm-rti:RawCaptureSet
   a owl:Class ;
   rdfs:subClassOf chs:ObservationCollection, crmdig:D9_Data_Object ;
   rdfs:label "Raw Capture Set"@en ;
   rdfs:comment "The 48-image RAW multi-light set. It IS the chs:ObservationCollection of the session, co-typed as a single composite crmdig:D9_Data_Object, and is the crmdig:L11_had_output of the D2 acquisition. Reachable from the acquisition by either chs:hasObservationCollection or crmdig:L11_had_output. Individual RAF frames are the chs:hasMember Observations' results (acd:PhotographicDocumentation). Corresponds to the -raw dcat:Distribution."@en .
 
-# Also declared, verbatim, in survey.ttl (domain owned there).
+# Also declared, verbatim, in 01-survey.ttl (domain owned there).
 chs:usesEquipmentConfiguration
   a owl:ObjectProperty ;
   rdfs:domain chs:CulturalHeritageSurvey ;
@@ -232,14 +246,24 @@ chs:isEquipmentConfigurationOf
   rdfs:range  chs:CulturalHeritageSurvey ;
   rdfs:label "uses equipment"@en .
 
-# Also declared, verbatim, in survey.ttl (domain owned there).
+# FIX (content addition, authorized — see ../../rupemagna-rti-1_5.2.ttl):
+# referenced by chs:EquipmentConfiguration's own rdfs:comment above and used
+# directly in the KG, but never actually declared anywhere until now.
+chs:usesEquipment
+  a owl:ObjectProperty ;
+  rdfs:domain chs:EquipmentConfiguration ;
+  rdfs:range  chs:Equipment ;
+  rdfs:label "uses equipment"@en ;
+  rdfs:comment "Associates an equipment configuration with the physical hardware/software used during acquisition (e.g. the dome, the camera)."@en .
+
+# Also declared, verbatim, in 01-survey.ttl (domain owned there).
 chs:hasObservationCollection
   a owl:ObjectProperty ;
   rdfs:domain chs:CulturalHeritageSurvey ;
   rdfs:range  chs:ObservationCollection ;
   rdfs:label "has observation collection"@en .
 
-# Also declared, verbatim, in observation-results-measures.ttl
+# Also declared, verbatim, in 04-observation-and-photo-documentation.ttl
 # (acd:PhotographicDocumentation half, structural home there).
 add:hasMeasurementCollection
   a owl:ObjectProperty ;
@@ -248,7 +272,7 @@ add:hasMeasurementCollection
   rdfs:label "has measurement collection"@en ;
   rdfs:comment "Links a photograph — or (since v1.5) a piece of chs:Equipment — to the collection grouping its technical measurements. On a photograph: per-image measurements (file size, width, height). On Equipment: physical measurements of the device (e.g. the dome diameter, via rpm-rti:mtype-physical-diameter + rpm-rti:unit-millimetre). Domain WIDENED in v1.5 from acd:PhotographicDocumentation to (acd:PhotographicDocumentation ⊔ chs:Equipment): a widening, so all pre-v1.5 usage stays valid. (Session-level exposure measurements are still carried by chs:EquipmentConfiguration, which is itself an add:MeasurementCollection.)"@en .
 
-# Also declared, verbatim, in process.ttl and publication.ttl (domain owned
+# Also declared, verbatim, in 05-digitization-process.ttl and 06-dcat-publication.ttl (domain owned
 # there).
 dct:hasPart
   a owl:ObjectProperty ;
@@ -262,8 +286,8 @@ dct:hasPart
 # LIGHTWEIGHT STUBS — foreign classes referenced above.
 ###############################################################################
 
-chs:CulturalHeritageSurvey a owl:Class ; rdfs:label "Cultural Heritage Survey"@en .            # full definition: survey.ttl
-acd:PhotographicDocumentation a owl:Class ; rdfs:label "Photographic Documentation"@en .         # full definition: observation-results-measures.ttl
-dcat:Dataset a owl:Class ; rdfs:label "Dataset"@en .                                             # full definition: publication.ttl
+chs:CulturalHeritageSurvey a owl:Class ; rdfs:label "Cultural Heritage Survey"@en .            # full definition: 01-survey.ttl
+acd:PhotographicDocumentation a owl:Class ; rdfs:label "Photographic Documentation"@en .         # full definition: 04-observation-and-photo-documentation.ttl
+dcat:Dataset a owl:Class ; rdfs:label "Dataset"@en .                                             # full definition: 06-dcat-publication.ttl
 
-# --- end materials-raw-collection.ttl -----------------------------------------
+# --- end 03-equipment-and-raw-capture.ttl -----------------------------------------

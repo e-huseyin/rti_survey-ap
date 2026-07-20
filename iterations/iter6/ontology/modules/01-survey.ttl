@@ -34,7 +34,7 @@
 
 
 ###############################################################################
-# MODULE: SURVEY  (Group A — Survey, target, method/technique; CQ-A1/A2)
+# MODULE 01: SURVEY  (Group A — Survey, target, method/technique; CQ-A1/A2)
 #
 # Instantiates: the Cultural Heritage Survey ODP (CHS-ODP) itself, bridged to
 # ArCo's Archaeological Property pattern (arco:ArchaeologicalProperty as the
@@ -48,10 +48,10 @@
 # No new classes or properties beyond what the ODP + profile already define —
 # this module only reorganises where they live.
 #
-# Declares owl:imports core.ttl, resolved via ../catalog-v001.xml (Protégé/
+# Declares owl:imports 00-core.ttl, resolved via ../catalog-v001.xml (Protégé/
 # OWL2Graffoo) so the shared CIDOC-CRM stubs this module references
 # (crm:E7_Activity, E55_Type, crmdig:D2_Digitization_Process, acore:Method/
-# Location, chs:TemporalScope) come from core.ttl and are no longer
+# Location, chs:TemporalScope) come from 00-core.ttl and are no longer
 # duplicated here. Still carries full duplicates of every bridge class/
 # property this layer shares with SIBLING modules (no import between siblings
 # by design — see ../README.md), plus lightweight stubs for the purely-
@@ -151,6 +151,31 @@ crm:P32_used_general_technique
   rdfs:label "used general technique"@en ;
   rdfs:comment "Activity → E55 technique type. Complements chs:useMethod (⊑ P33 → E29 procedure); P32 gives the CHAD-AP-style E55 typing."@en .
 
+# FIX (typing stub, authorized — see ../../validation/ontology-analysis-2026-07-20.md
+# and ../README.md "Two distinct typing gaps"): these 9 terms are each the
+# rdfs:subClassOf/subPropertyOf target of a native class/property declared in
+# THIS module (dul:Description ← CulturalHeritageProject/Survey; arco:Survey ←
+# CulturalHeritageSurvey; crm:E24_Physical_Human-Made_Thing ← CulturalProperty;
+# crmsci:S15_Observable_Entity ← FeatureOfInterest; crm:E29_Design_or_Procedure
+# ← Method; crm:P33_used_specific_technique ← useMethod; crm:E27_Site ←
+# RockArtSite; crm:E25_Human-Made_Feature ← RockArtFigure; crm:E53_Place ←
+# geosparql:Geometry, below) but were never typed anywhere in the whole
+# ontology, not even the original monolithic file — same untyped-everywhere
+# pattern as crm:PC14_carried_out_by in 02-agent-role.ttl. crmsci:O8_observed is
+# the same gap for chs:hasFeatureOfInterest's subPropertyOf target below;
+# duplicated here too since this module also declares that property in full.
+# Minimal stubs only, no domain/range invented — see ../README.md.
+dul:Description                     a owl:Class ; rdfs:label "Description"@en .
+arco:Survey                         a owl:Class ; rdfs:label "Survey"@en .
+crm:E24_Physical_Human-Made_Thing   a owl:Class ; rdfs:label "Physical Human-Made Thing"@en .
+crmsci:S15_Observable_Entity        a owl:Class ; rdfs:label "Observable Entity"@en .
+crm:E29_Design_or_Procedure         a owl:Class ; rdfs:label "Design or Procedure"@en .
+crm:E27_Site                        a owl:Class ; rdfs:label "Site"@en .
+crm:E25_Human-Made_Feature          a owl:Class ; rdfs:label "Human-Made Feature"@en .
+crm:E53_Place                       a owl:Class ; rdfs:label "Place"@en .
+crm:P33_used_specific_technique     a owl:ObjectProperty ; rdfs:label "used specific technique"@en .
+crmsci:O8_observed                  a owl:ObjectProperty ; rdfs:label "observed"@en .
+
 
 ###############################################################################
 # SITE / TARGET  (native — arco:ArchaeologicalProperty bridge, RockArtSite/Figure)
@@ -189,13 +214,15 @@ crmdig:L1_digitized
 
 rpm-rti:RockArtSite
   a owl:Class ;
-  rdfs:subClassOf crm:E27_Site ;
-  rdfs:label "Rock Art Site"@en .
+  rdfs:subClassOf crm:E27_Site, cis:CulturalInstituteOrSite ;
+  rdfs:label "Rock Art Site"@en ;
+  rdfs:comment "A rock art site is a specific kind of cis:CulturalInstituteOrSite (rpm-rti:site-rupe-magna is the sole individual)."@en .
 
 rpm-rti:RockArtFigure
   a owl:Class ;
-  rdfs:subClassOf crm:E25_Human-Made_Feature ;
-  rdfs:label "Rock Art Figure"@en .
+  rdfs:subClassOf crm:E25_Human-Made_Feature, arco:ArchaeologicalProperty ;
+  rdfs:label "Rock Art Figure"@en ;
+  rdfs:comment "A rock art figure is a specific kind of arco:ArchaeologicalProperty — every rpm-rti:fig-F01–F11 individual is co-typed both classes in the KG; this axiom makes that invariant formal rather than relying on per-individual co-typing."@en .
 
 arco:ArchaeologicalPark a owl:Class ;
   rdfs:label "Archaeological Park"@en .
@@ -234,14 +261,14 @@ geosparql:asWKT
 # DUPLICATED (full) — bridge classes/properties Group A participates in.
 ###############################################################################
 
-# Also declared, verbatim, in process.ttl (dual parent: this module + core D2).
+# Also declared, verbatim, in 05-digitization-process.ttl (dual parent: this module + core D2).
 rpm-rti:RTISurvey
   a owl:Class ;
   rdfs:subClassOf chs:CulturalHeritageSurvey, crmdig:D2_Digitization_Process ;
   rdfs:label "RTI Survey"@en ;
   rdfs:comment "An RTI acquisition session over a rock art figure. As a crmdig:D2_Digitization_Process it is the Stage-1 acquisition activity: crmdig:L1_digitized → the figure, crmdig:L11_had_output → the rpm-rti:RawCaptureSet, which is also its chs:hasObservationCollection."@en .
 
-# Also declared, verbatim, in observation-results-measures.ttl (domain owned there).
+# Also declared, verbatim, in 04-observation-and-photo-documentation.ttl (domain owned there).
 chs:hasFeatureOfInterest
   a owl:ObjectProperty ;
   rdfs:domain chs:Observation ;
@@ -250,7 +277,7 @@ chs:hasFeatureOfInterest
   rdfs:comment "Links each Observation to the rock art figure it documents. Valid because arco:ArchaeologicalProperty is a subclass of chs:FeatureOfInterest."@en ;
   rdfs:subPropertyOf crmsci:O8_observed, crmdig:L1_digitized .
 
-# Also declared, verbatim, in materials-raw-collection.ttl (range owned there).
+# Also declared, verbatim, in 03-equipment-and-raw-capture.ttl (range owned there).
 chs:usesEquipmentConfiguration
   a owl:ObjectProperty ;
   rdfs:domain chs:CulturalHeritageSurvey ;
@@ -277,7 +304,7 @@ chs:isEquipmentConfigurationOf
   rdfs:range  chs:CulturalHeritageSurvey ;
   rdfs:label "uses equipment"@en .
 
-# Also declared, verbatim, in materials-raw-collection.ttl (range owned there,
+# Also declared, verbatim, in 03-equipment-and-raw-capture.ttl (range owned there,
 # since chs:ObservationCollection now lives in that module).
 chs:hasObservationCollection
   a owl:ObjectProperty ;
@@ -285,21 +312,21 @@ chs:hasObservationCollection
   rdfs:range  chs:ObservationCollection ;
   rdfs:label "has observation collection"@en .
 
-# Also declared, verbatim, in agent-role.ttl (domain co-owned there).
+# Also declared, verbatim, in 02-agent-role.ttl (domain co-owned there).
 acore:hasLocation
   a owl:ObjectProperty ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( cis:CulturalInstituteOrSite chs:CulturalHeritageSurvey arco:ArchaeologicalProperty ) ] ;
   rdfs:range  acore:Location ;
   rdfs:label "has location"@en .
 
-# Also declared, verbatim, in agent-role.ttl (range owned there).
+# Also declared, verbatim, in 02-agent-role.ttl (range owned there).
 cis:hasSite
   a owl:ObjectProperty ;
   rdfs:domain arco:ArchaeologicalPark ;
   rdfs:range  cis:CulturalInstituteOrSite ;
   rdfs:label "has site"@en .
 
-# Also declared, verbatim, in publication.ttl (domain owned there).
+# Also declared, verbatim, in 06-dcat-publication.ttl (domain owned there).
 dct:spatial
   a owl:ObjectProperty ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( dcat:Dataset dcat:Distribution ) ] ;
@@ -315,11 +342,11 @@ dct:spatial
 # source for its OWN classes.
 ###############################################################################
 
-chs:Observation a owl:Class ; rdfs:label "Observation (single LED exposure)"@en .              # full definition: observation-results-measures.ttl
-chs:ObservationCollection a owl:Class ; rdfs:label "Observation Collection"@en .                # full definition: materials-raw-collection.ttl
-chs:EquipmentConfiguration a owl:Class ; rdfs:label "Equipment Configuration"@en .               # full definition: materials-raw-collection.ttl
-cis:CulturalInstituteOrSite a owl:Class ; rdfs:label "Cultural Institute or Site"@en .            # full definition: agent-role.ttl
-dcat:Dataset a owl:Class ; rdfs:label "Dataset"@en .                                              # full definition: publication.ttl
-dcat:Distribution a owl:Class ; rdfs:label "Distribution"@en .                                    # full definition: publication.ttl
+chs:Observation a owl:Class ; rdfs:label "Observation (single LED exposure)"@en .              # full definition: 04-observation-and-photo-documentation.ttl
+chs:ObservationCollection a owl:Class ; rdfs:label "Observation Collection"@en .                # full definition: 03-equipment-and-raw-capture.ttl
+chs:EquipmentConfiguration a owl:Class ; rdfs:label "Equipment Configuration"@en .               # full definition: 03-equipment-and-raw-capture.ttl
+cis:CulturalInstituteOrSite a owl:Class ; rdfs:label "Cultural Institute or Site"@en .            # full definition: 02-agent-role.ttl
+dcat:Dataset a owl:Class ; rdfs:label "Dataset"@en .                                              # full definition: 06-dcat-publication.ttl
+dcat:Distribution a owl:Class ; rdfs:label "Distribution"@en .                                    # full definition: 06-dcat-publication.ttl
 
-# --- end survey.ttl ----------------------------------------------------------
+# --- end 01-survey.ttl ----------------------------------------------------------

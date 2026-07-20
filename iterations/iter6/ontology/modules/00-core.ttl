@@ -34,7 +34,7 @@
 
 
 ###############################################################################
-# MODULE: CORE
+# MODULE 00: CORE
 #
 # Instantiates: the ARCo/MU-APIT generic Measurement ODP (MeasurementUnit /
 # MeasurementType / MeasurementCollection / Measurement), plus shared
@@ -47,8 +47,8 @@
 # E55_Type, E39_Actor; crmdig:D1/D2/D8/D9/D10/D14; acore:Method, acore:Location;
 # chs:TemporalScope) reused across 3+ of the other modules, and the generic
 # Measurement pattern (MeasurementUnit/Type/Collection/Measurement + their
-# properties) shared identically by materials-raw-collection.ttl and
-# observation-results-measures.ttl. This is the ONLY module every other base
+# properties) shared identically by 03-equipment-and-raw-capture.ttl and
+# 04-observation-and-photo-documentation.ttl. This is the ONLY module every other base
 # module imports. It imports nothing itself.
 #
 # Part of the modular decomposition of rupemagna-rti-1_5.2.ttl — see
@@ -86,28 +86,121 @@ Key alignment bridge: arco:ArchaeologicalProperty is a subclass of BOTH chs:Cult
 
 ###############################################################################
 # ANNOTATION PROPERTIES
-# Dublin Core metadata terms are declared as annotation properties only,
-# to keep the profile in OWL 2 DL (no annotation/object/datatype punning).
 ###############################################################################
 
 skos:exactMatch  a owl:AnnotationProperty .
 skos:closeMatch  a owl:AnnotationProperty .
 skos:notation    a owl:AnnotationProperty .
 
-dct:title       a owl:AnnotationProperty .
-dct:description a owl:AnnotationProperty .
-dct:creator     a owl:AnnotationProperty .
-dct:license     a owl:AnnotationProperty .
-dct:rights      a owl:AnnotationProperty .
-dct:created     a owl:AnnotationProperty .
-dct:issued      a owl:AnnotationProperty .
-dct:identifier  a owl:AnnotationProperty ;
-  rdfs:comment "Human-readable local ID. On dcat:Dataset: session code (e.g. \"RTI-09\"); on arco:ArchaeologicalProperty: figure code (e.g. \"F01\")."@en .
-dct:format      a owl:AnnotationProperty ;
-  rdfs:comment "MIME type string: \"image/jpeg\", \"image/x-fujifilm-raf\", \"image/x-ptm\"."@en .
-
 foaf:name a owl:AnnotationProperty .
 foaf:mbox a owl:AnnotationProperty .
+
+###############################################################################
+# DUBLIN CORE METADATA TERMS  (properly typed, authorized by user)
+# FIX (content upgrade, authorized by user — 2026-07-20): previously all 9 dct:
+# terms below were bare `owl:AnnotationProperty` with no rdfs:range or
+# rdfs:domain, per a stated (but, on audit, unnecessary) "avoid punning"
+# rationale — each term is in fact used with exactly ONE consistent value
+# shape across the whole KG (never both object- and literal-valued), so
+# promoting each to its actual single OWL2 DL property kind introduces no
+# punning at all. Ranges AND domains below are derived from the real Rupe
+# Magna KG data (computed as the minimal rdfs:subClassOf antichain covering
+# every individual actually observed with that predicate), not invented.
+#
+# Domain-declaring these forced 12 classes that are otherwise only DECLARED
+# in a specific domain module (RockArtFigure/RockArtSite/RTIMethod/
+# ArchaeologicalPark in 01-survey.ttl; Hardware/Software in
+# 03-equipment-and-raw-capture.ttl; PhotographicDocumentation in
+# 04-observation-and-photo-documentation.ttl; RTIFitting in 05-digitization-process.ttl;
+# Dataset/DatasetSeries/Distribution in 06-dcat-publication.ttl; CulturalHeritageProject
+# in 01-survey.ttl) to get a lightweight stub here too — same
+# "EXTERNAL VOCABULARY STUBS" treatment already used above for CIDOC-CRM terms,
+# now extended to native project classes because 00-core.ttl (imported by every
+# module) is the only file that can see all 6 domain modules' classes at once.
+# This is the one place in the whole modular split where 00-core.ttl "reaches
+# into" domain-module territory — a direct, known consequence of making
+# genuinely cross-cutting Dublin Core metadata's domain visible in Graffoo,
+# not an accident. If this coupling turns out to be unwanted, reverting to
+# range-only (no domain) on these 9 terms is a clean, isolated rollback.
+###############################################################################
+
+chs:CulturalHeritageProject   a owl:Class ; rdfs:label "Cultural Heritage Project"@en .   # full definition: 01-survey.ttl
+chs:Hardware                  a owl:Class ; rdfs:label "Hardware"@en .                    # full definition: 03-equipment-and-raw-capture.ttl
+chs:Software                  a owl:Class ; rdfs:label "Software"@en .                    # full definition: 03-equipment-and-raw-capture.ttl
+chs:Result                    a owl:Class ; rdfs:label "Result"@en .                      # full definition: 04-observation-and-photo-documentation.ttl
+acd:PhotographicDocumentation a owl:Class ; rdfs:label "Photographic Documentation"@en .  # full definition: 04-observation-and-photo-documentation.ttl
+arco:ArchaeologicalPark       a owl:Class ; rdfs:label "Archaeological Park"@en .          # full definition: 01-survey.ttl
+rpm-rti:RTIMethod             a owl:Class ; rdfs:label "Reflectance Transformation Imaging Method"@en .  # full definition: 01-survey.ttl
+rpm-rti:RockArtFigure         a owl:Class ; rdfs:label "Rock Art Figure"@en .              # full definition: 01-survey.ttl
+rpm-rti:RockArtSite           a owl:Class ; rdfs:label "Rock Art Site"@en .                # full definition: 01-survey.ttl
+rpm-rti:RTIFitting            a owl:Class ; rdfs:label "RTI Fitting"@en .                  # full definition: 05-digitization-process.ttl
+dcat:Dataset                  a owl:Class ; rdfs:label "Dataset"@en .                      # full definition: 06-dcat-publication.ttl
+dcat:DatasetSeries            a owl:Class ; rdfs:label "Dataset Series"@en .               # full definition: 06-dcat-publication.ttl
+dcat:Distribution              a owl:Class ; rdfs:label "Distribution"@en .                # full definition: 06-dcat-publication.ttl
+
+dct:LicenseDocument a owl:Class ; rdfs:label "License Document"@en ;
+  rdfs:comment "An external license resource, e.g. a Creative Commons deed URI. Not further modelled locally — range target for dct:license/dct:rights only."@en .
+
+dct:creator
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( chs:CulturalHeritageProject dcat:Dataset dcat:DatasetSeries dcat:Distribution acd:PhotographicDocumentation ) ] ;
+  rdfs:range crm:E39_Actor ;
+  rdfs:label "creator"@en ;
+  rdfs:comment "Always an individual in the KG (e.g. rpm-rti:agent-huseyin-erdogan, co-typed acore:Agent ⊑ crm:E39_Actor), never a literal name."@en .
+
+dct:license
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( chs:CulturalHeritageProject crmdig:D9_Data_Object dcat:Dataset dcat:DatasetSeries dcat:Distribution chs:Result ) ] ;
+  rdfs:range dct:LicenseDocument ;
+  rdfs:label "license"@en ;
+  rdfs:comment "Always the same external URI in this KG: <https://creativecommons.org/licenses/by/4.0/>."@en .
+
+dct:rights
+  a owl:ObjectProperty ;
+  rdfs:domain acd:PhotographicDocumentation ;
+  rdfs:range dct:LicenseDocument ;
+  rdfs:label "rights"@en ;
+  rdfs:comment "In this KG always asserted alongside dct:license, pointing at the same CC-BY-4.0 URI (not free-text rights language)."@en .
+
+dct:title
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( crmdig:D9_Data_Object dcat:Dataset dcat:DatasetSeries dcat:Distribution chs:Result ) ] ;
+  rdfs:range rdfs:Literal ;
+  rdfs:label "title"@en ;
+  rdfs:comment "rdfs:Literal, not rdf:langString: the KG is inconsistent — 13/37 values carry @en, 24/37 do not."@en .
+
+dct:description
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( arco:ArchaeologicalPark chs:CulturalHeritageProject crmdig:D9_Data_Object dcat:Dataset dcat:DatasetSeries chs:Hardware rpm-rti:RTIMethod rpm-rti:RockArtFigure rpm-rti:RockArtSite chs:Software ) ] ;
+  rdfs:range rdf:langString ;
+  rdfs:label "description"@en ;
+  rdfs:comment "Always @en-tagged in this KG (30/30)."@en .
+
+dct:created
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( dcat:Distribution acd:PhotographicDocumentation rpm-rti:RTIFitting ) ] ;
+  rdfs:range xsd:dateTime ;
+  rdfs:label "created"@en .
+
+dct:issued
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( crmdig:D9_Data_Object dcat:Dataset ) ] ;
+  rdfs:range xsd:date ;
+  rdfs:label "issued"@en .
+
+dct:identifier
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( crmdig:D9_Data_Object dcat:Dataset dcat:Distribution chs:Result rpm-rti:RockArtFigure ) ] ;
+  rdfs:range xsd:string ;
+  rdfs:label "identifier"@en ;
+  rdfs:comment "Human-readable local ID. On dcat:Dataset: session code (e.g. \"RTI-09\"); on arco:ArchaeologicalProperty: figure code (e.g. \"F01\")."@en .
+
+dct:format
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( dcat:Distribution acd:PhotographicDocumentation ) ] ;
+  rdfs:range xsd:string ;
+  rdfs:label "format"@en ;
+  rdfs:comment "MIME type string: \"image/jpeg\", \"image/x-fujifilm-raf\", \"image/x-ptm\"."@en .
 
 schema:affiliation     a owl:AnnotationProperty .
 schema:jobTitle        a owl:AnnotationProperty .
@@ -122,7 +215,7 @@ schema:addressCountry  a owl:AnnotationProperty .
 # SHARED CIDOC-CRM TOP-LEVEL CLASS STUBS
 # Bare "a owl:Class" declarations, reused (as rdfs:subClassOf parents or
 # rdfs:domain/range targets) across 3+ other modules. Declaring them once here
-# is what lets every base module import ONLY core.ttl instead of each other.
+# is what lets every base module import ONLY 00-core.ttl instead of each other.
 ###############################################################################
 
 crm:E7_Activity   a owl:Class ; rdfs:label "Activity"@en .
@@ -147,8 +240,8 @@ chs:TemporalScope a owl:Class ; rdfs:label "Temporal Scope"@en .
 # GENERIC MEASUREMENT PATTERN
 # Promoted here (rather than living in one module) because it is reused
 # IDENTICALLY, with no variation, by two sibling modules:
-# materials-raw-collection.ttl (session-level exposure params + hardware
-# physical dimensions) and observation-results-measures.ttl (per-image + PTM
+# 03-equipment-and-raw-capture.ttl (session-level exposure params + hardware
+# physical dimensions) and 04-observation-and-photo-documentation.ttl (per-image + PTM
 # output params). Only the pattern itself lives here; the 6 MeasurementUnit
 # and 15 MeasurementType INDIVIDUALS are split between those two modules by
 # which layer they characterise.
@@ -183,15 +276,21 @@ add:Measurement
 # P90_has_value / P2_has_type (the rdfs:subPropertyOf targets below) are never
 # typed anywhere in the whole ontology, not even here — the same
 # untyped-everywhere pattern as crm:PC14_carried_out_by. P2_has_type is the
-# one exception: it's given a full declaration in process.ttl (range
+# one exception: it's given a full declaration in 05-digitization-process.ttl (range
 # crm:E55_Type); duplicated here too so the Measurement pattern is
-# self-contained wherever it's used. See ../README.md.
+# self-contained wherever it's used. dul:Collection is add:MeasurementCollection's
+# own rdfs:subClassOf target just above — same untyped-everywhere gap,
+# identified in the 2026-07-20 KG/ontology consistency audit (see
+# ../../validation/ontology-analysis-2026-07-20.md); also duplicated into
+# 03-equipment-and-raw-capture.ttl, whose own chs:ObservationCollection needs the
+# same stub. See ../README.md.
 crm:E54_Dimension        a owl:Class ; rdfs:label "Dimension"@en .
 crm:E58_Measurement_Unit a owl:Class ; rdfs:label "Measurement Unit (CRM)"@en .
 crm:P43_has_dimension    a owl:ObjectProperty ; rdfs:label "has dimension"@en .
 crm:P91_has_unit         a owl:ObjectProperty ; rdfs:label "has unit"@en .
 crm:P90_has_value        a owl:ObjectProperty ; rdfs:label "has value"@en .
 crm:P2_has_type          a owl:ObjectProperty ; rdfs:range crm:E55_Type ; rdfs:label "has type"@en .
+dul:Collection            a owl:Class ; rdfs:label "Collection"@en .
 
 add:hasMeasurement
   a owl:ObjectProperty ;
@@ -221,4 +320,4 @@ muapit:value
   rdfs:comment "Numeric value. xsd:integer for ISO, file-size, image-width, image-height; xsd:decimal for aperture, exposure-time, focal-length. Datatype enforced in SHACL."@en ;
   rdfs:subPropertyOf crm:P90_has_value .
 
-# --- end core.ttl -----------------------------------------------------------
+# --- end 00-core.ttl -----------------------------------------------------------

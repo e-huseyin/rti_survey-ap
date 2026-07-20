@@ -21,14 +21,32 @@
 @prefix tiapit: <https://w3id.org/italia/onto/TI/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-dct:created a owl:AnnotationProperty .
+dct:created a owl:DatatypeProperty ;
+    rdfs:label "created"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dcat:Distribution acd:PhotographicDocumentation rpm-rti:RTIFitting ) ] ;
+    rdfs:range xsd:dateTime .
 
-dct:creator a owl:AnnotationProperty .
+dct:creator a owl:ObjectProperty ;
+    rdfs:label "creator"@en ;
+    rdfs:comment "Always an individual in the KG (e.g. rpm-rti:agent-huseyin-erdogan, co-typed acore:Agent ⊑ crm:E39_Actor), never a literal name."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( chs:CulturalHeritageProject dcat:Dataset dcat:DatasetSeries dcat:Distribution acd:PhotographicDocumentation ) ] ;
+    rdfs:range crm:E39_Actor .
 
-dct:description a owl:AnnotationProperty .
+dct:description a owl:DatatypeProperty ;
+    rdfs:label "description"@en ;
+    rdfs:comment "Always @en-tagged in this KG (30/30)."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( arco:ArchaeologicalPark chs:CulturalHeritageProject crmdig:D9_Data_Object dcat:Dataset dcat:DatasetSeries chs:Hardware rpm-rti:RTIMethod rpm-rti:RockArtFigure rpm-rti:RockArtSite chs:Software ) ] ;
+    rdfs:range rdf:langString .
 
-dct:format a owl:AnnotationProperty ;
-    rdfs:comment "MIME type string: \"image/jpeg\", \"image/x-fujifilm-raf\", \"image/x-ptm\"."@en .
+dct:format a owl:DatatypeProperty ;
+    rdfs:label "format"@en ;
+    rdfs:comment "MIME type string: \"image/jpeg\", \"image/x-fujifilm-raf\", \"image/x-ptm\"."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dcat:Distribution acd:PhotographicDocumentation ) ] ;
+    rdfs:range xsd:string .
 
 dct:hasPart a owl:ObjectProperty ;
     rdfs:label "has part"@en ;
@@ -36,8 +54,12 @@ dct:hasPart a owl:ObjectProperty ;
     rdfs:domain dcat:Dataset ;
     rdfs:range rpm-rti:RawCaptureSet .
 
-dct:identifier a owl:AnnotationProperty ;
-    rdfs:comment "Human-readable local ID. On dcat:Dataset: session code (e.g. \"RTI-09\"); on arco:ArchaeologicalProperty: figure code (e.g. \"F01\")."@en .
+dct:identifier a owl:DatatypeProperty ;
+    rdfs:label "identifier"@en ;
+    rdfs:comment "Human-readable local ID. On dcat:Dataset: session code (e.g. \"RTI-09\"); on arco:ArchaeologicalProperty: figure code (e.g. \"F01\")."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( crmdig:D9_Data_Object dcat:Dataset dcat:Distribution chs:Result rpm-rti:RockArtFigure ) ] ;
+    rdfs:range xsd:string .
 
 dct:isPartOf a owl:ObjectProperty ;
     rdfs:label "is part of"@en ;
@@ -45,11 +67,24 @@ dct:isPartOf a owl:ObjectProperty ;
     rdfs:domain acd:PhotographicDocumentation ;
     rdfs:range dcat:Distribution .
 
-dct:issued a owl:AnnotationProperty .
+dct:issued a owl:DatatypeProperty ;
+    rdfs:label "issued"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( crmdig:D9_Data_Object dcat:Dataset ) ] ;
+    rdfs:range xsd:date .
 
-dct:license a owl:AnnotationProperty .
+dct:license a owl:ObjectProperty ;
+    rdfs:label "license"@en ;
+    rdfs:comment "Always the same external URI in this KG: <https://creativecommons.org/licenses/by/4.0/>."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( chs:CulturalHeritageProject crmdig:D9_Data_Object dcat:Dataset dcat:DatasetSeries dcat:Distribution chs:Result ) ] ;
+    rdfs:range dct:LicenseDocument .
 
-dct:rights a owl:AnnotationProperty .
+dct:rights a owl:ObjectProperty ;
+    rdfs:label "rights"@en ;
+    rdfs:comment "In this KG always asserted alongside dct:license, pointing at the same CC-BY-4.0 URI (not free-text rights language)."@en ;
+    rdfs:domain acd:PhotographicDocumentation ;
+    rdfs:range dct:LicenseDocument .
 
 dct:spatial a owl:ObjectProperty ;
     rdfs:label "spatial"@en ;
@@ -58,10 +93,12 @@ dct:spatial a owl:ObjectProperty ;
             owl:unionOf ( dcat:Dataset dcat:Distribution ) ] ;
     rdfs:range arco:ArchaeologicalProperty .
 
-dct:title a owl:AnnotationProperty .
-
-crm:E39_Actor a owl:Class ;
-    rdfs:label "Actor"@en .
+dct:title a owl:DatatypeProperty ;
+    rdfs:label "title"@en ;
+    rdfs:comment "rdfs:Literal, not rdf:langString: the KG is inconsistent — 13/37 values carry @en, 24/37 do not."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( crmdig:D9_Data_Object dcat:Dataset dcat:DatasetSeries dcat:Distribution chs:Result ) ] ;
+    rdfs:range rdfs:Literal .
 
 crmdig:D10_Software_Execution a owl:Class ;
     rdfs:label "Software Execution"@en ;
@@ -87,12 +124,6 @@ chs:hasResult a owl:ObjectProperty ;
     rdfs:range [ a owl:Class ;
             owl:unionOf ( chs:Result dcat:Dataset ) ] ;
     rdfs:subPropertyOf crmdig:L11_had_output .
-
-chs:inMember a owl:ObjectProperty ;
-    rdfs:label "is member"@en ;
-    rdfs:domain chs:Observation ;
-    rdfs:range chs:ObservationCollection ;
-    owl:inverseOf chs:hasMember .
 
 skos:closeMatch a owl:AnnotationProperty .
 
@@ -165,23 +196,23 @@ schema:width a owl:DatatypeProperty ;
             owl:unionOf ( rpm-rti:RTIModel dcat:Distribution ) ] ;
     rdfs:range xsd:integer .
 
-acore:Location a owl:Class ;
-    rdfs:label "Location"@en .
-
-acore:Method a owl:Class ;
-    rdfs:label "Method"@en .
-
-add:digitalFileName a owl:ObjectProperty ;
+acd:digitalFileName a owl:ObjectProperty ;
     rdfs:label "Digital File Name"@en ;
     rdfs:comment "The digital file name of a Photographic Documenetation"@en ;
     rdfs:domain acd:PhotographicDocumentation ;
     rdfs:range xsd:string .
 
-add:hasCaption a owl:ObjectProperty ;
+acd:hasCaption a owl:ObjectProperty ;
     rdfs:label "Caption"@en ;
     rdfs:comment "The caption of a Photographic Documenetation"@en ;
     rdfs:domain acd:PhotographicDocumentation ;
     rdfs:range xsd:string .
+
+acore:Location a owl:Class ;
+    rdfs:label "Location"@en .
+
+acore:Method a owl:Class ;
+    rdfs:label "Method"@en .
 
 add:hasMeasurement a owl:ObjectProperty ;
     rdfs:label "has measurement"@en ;
@@ -242,13 +273,23 @@ Key alignment bridge: arco:ArchaeologicalProperty is a subclass of BOTH chs:Cult
     owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5> ;
     owl:versionInfo "1.5" .
 
+rpm-mod:06-dcat-publication rdfs:comment "Graffoo-viewing merge of core.ttl + 06-dcat-publication.ttl, generated by build_graffoo_modules.py. Not a new source of truth — see modules/README.md."@en .
+
+<https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/06-dcat-publication/1.5> rdfs:comment "Graffoo-viewing merge of core.ttl + 06-dcat-publication.ttl, generated by build_graffoo_modules.py. Not a new source of truth — see modules/README.md."@en .
+
 rpm-mod:publication a owl:Ontology ;
     rdfs:label "Rupe Magna RTI — Publication module"@en ;
     dct:description "dcat:Dataset / DatasetSeries / Distribution, prov:wasGeneratedBy, the temporal-interval carrier, rpm-rti:isDistributedAs, plus (duplicated, full) hasResult, dct:spatial, schema:width/height, dct:hasPart, dct:isPartOf, RawCaptureSet, acd:PhotographicDocumentation, RTIModel. Corresponds to CQ group G."@en ;
     dct:title "Rupe Magna RTI — Publication module (Group G)"@en ;
-    rdfs:comment "Graffoo-viewing merge of core.ttl + publication.ttl, generated by build_graffoo_modules.py. Not a new source of truth — see modules/README.md."@en ;
+    owl:imports <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
     owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/publication/1.5> ;
     owl:versionInfo "1.5" .
+
+crm:E36_Visual_Item a owl:Class ;
+    rdfs:label "Visual Item"@en .
+
+crm:E39_Actor a owl:Class ;
+    rdfs:label "Actor"@en .
 
 crm:E52_Time-Span a owl:Class ;
     rdfs:label "Time-Span"@en .
@@ -272,6 +313,18 @@ crm:P90_has_value a owl:ObjectProperty ;
 crm:P91_has_unit a owl:ObjectProperty ;
     rdfs:label "has unit"@en .
 
+crmdig:L31_has_starting_date-time a owl:DatatypeProperty ;
+    rdfs:label "has starting date-time"@en .
+
+crmdig:L32_has_ending_date-time a owl:DatatypeProperty ;
+    rdfs:label "has ending date-time"@en .
+
+chs:Hardware a owl:Class ;
+    rdfs:label "Hardware"@en .
+
+chs:Software a owl:Class ;
+    rdfs:label "Software"@en .
+
 chs:TemporalScope a owl:Class ;
     rdfs:label "Temporal Scope"@en .
 
@@ -279,7 +332,19 @@ chs:hasMember a owl:ObjectProperty ;
     rdfs:label "has member"@en ;
     rdfs:domain chs:ObservationCollection ;
     rdfs:range chs:Observation ;
-    owl:inverseOf chs:isMember .
+    owl:inverseOf chs:isMemberOf .
+
+chs:isMemberOf a owl:ObjectProperty ;
+    rdfs:label "is member of"@en ;
+    rdfs:domain chs:Observation ;
+    rdfs:range chs:ObservationCollection ;
+    owl:inverseOf chs:hasMember .
+
+dul:Collection a owl:Class ;
+    rdfs:label "Collection"@en .
+
+arco:ArchaeologicalPark a owl:Class ;
+    rdfs:label "Archaeological Park"@en .
 
 arco:ArchaeologicalProperty a owl:Class ;
     rdfs:label "Archaeological Property"@en .
@@ -299,19 +364,27 @@ muapit:MeasurementUnit a owl:Class ;
     rdfs:comment "6 units: rpm-rti:unit-iso-sensitivity, rpm-rti:unit-f-stop, rpm-rti:unit-second, rpm-rti:unit-millimetre, rpm-rti:unit-megabyte, rpm-rti:unit-pixel."@en ;
     rdfs:subClassOf crm:E58_Measurement_Unit .
 
+rpm-rti:RTIFitting a owl:Class ;
+    rdfs:label "RTI Fitting"@en .
+
+rpm-rti:RTIMethod a owl:Class ;
+    rdfs:label "Reflectance Transformation Imaging Method"@en .
+
 rpm-rti:RawCaptureSet a owl:Class ;
     rdfs:label "Raw Capture Set"@en ;
     rdfs:comment "The 48-image RAW multi-light set. It IS the chs:ObservationCollection of the session, co-typed as a single composite crmdig:D9_Data_Object, and is the crmdig:L11_had_output of the D2 acquisition. Reachable from the acquisition by either chs:hasObservationCollection or crmdig:L11_had_output. Individual RAF frames are the chs:hasMember Observations' results (acd:PhotographicDocumentation). Corresponds to the -raw dcat:Distribution."@en ;
     rdfs:subClassOf crmdig:D9_Data_Object,
         chs:ObservationCollection .
 
-<https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/publication/1.5> rdfs:comment "Graffoo-viewing merge of core.ttl + publication.ttl, generated by build_graffoo_modules.py. Not a new source of truth — see modules/README.md."@en .
+rpm-rti:RockArtSite a owl:Class ;
+    rdfs:label "Rock Art Site"@en .
+
+dct:LicenseDocument a owl:Class ;
+    rdfs:label "License Document"@en ;
+    rdfs:comment "An external license resource, e.g. a Creative Commons deed URI. Not further modelled locally — range target for dct:license/dct:rights only."@en .
 
 crm:E55_Type a owl:Class ;
     rdfs:label "Type"@en .
-
-chs:Result a owl:Class ;
-    rdfs:label "Result"@en .
 
 tiapit:TimeInterval a owl:Class ;
     rdfs:label "Time Interval"@en ;
@@ -324,25 +397,17 @@ rpm-rti:RTIModel a owl:Class ;
     rdfs:comment "The relightable reflectance model (PTM / HSH). Corresponds to the -ptm/-hsh dcat:Distribution. Distinct from rpm-rti:RTIRendering, which is a snapshot rendered from the model."@en ;
     rdfs:subClassOf crmdig:D9_Data_Object .
 
+rpm-rti:RockArtFigure a owl:Class ;
+    rdfs:label "Rock Art Figure"@en .
+
 crm:E7_Activity a owl:Class ;
     rdfs:label "Activity"@en .
 
+chs:CulturalHeritageProject a owl:Class ;
+    rdfs:label "Cultural Heritage Project"@en .
+
 chs:Observation a owl:Class ;
     rdfs:label "Observation (single LED exposure)"@en .
-
-dcat:DatasetSeries a owl:Class ;
-    rdfs:label "Dataset Series"@en ;
-    rdfs:comment "Groups all RTI datasets for one rock art figure. URI pattern rpm-rti:series-{figureID}. 11 series (F01–F11)."@en .
-
-acd:PhotographicDocumentation a owl:Class ;
-    rdfs:label "Photographic Documentation"@en ;
-    rdfs:comment "A single photograph file. URI patterns rpm-rti:photo-{basename}-jpg (JPEG) and rpm-rti:photo-{basename}-raw (RAF). Carries dct:created, dct:format, add:digitalFileName, add:hasCaption, its distribution (dct:isPartOf) and its per-image measurement collection. Fixed-value/cardinality constraints in SHACL."@en ;
-    rdfs:subClassOf crm:E36_Visual_Item,
-        crmdig:D9_Data_Object,
-        chs:Result .
-
-crmdig:D9_Data_Object a owl:Class ;
-    rdfs:label "Data Object"@en .
 
 chs:ObservationCollection a owl:Class ;
     rdfs:label "Observation Collection"@en .
@@ -351,6 +416,23 @@ add:Measurement a owl:Class ;
     rdfs:label "Measurement"@en ;
     rdfs:comment "One quantitative measurement with type, unit and value. URI pattern rpm-rti:meas-{sessionID}-{type} (session-level) or rpm-rti:meas-{basename}-{format}-{type} (image-level). Value datatype validated in SHACL."@en ;
     rdfs:subClassOf crm:E54_Dimension .
+
+chs:Result a owl:Class ;
+    rdfs:label "Result"@en .
+
+dcat:DatasetSeries a owl:Class ;
+    rdfs:label "Dataset Series"@en ;
+    rdfs:comment "Groups all RTI datasets for one rock art figure. URI pattern rpm-rti:series-{figureID}. 11 series (F01–F11)."@en .
+
+acd:PhotographicDocumentation a owl:Class ;
+    rdfs:label "Photographic Documentation"@en ;
+    rdfs:comment "A single photograph file. URI patterns rpm-rti:photo-{basename}-jpg (JPEG) and rpm-rti:photo-{basename}-raw (RAF). Carries dct:created, dct:format, acd:digitalFileName, acd:hasCaption, its distribution (dct:isPartOf) and its per-image measurement collection. Fixed-value/cardinality constraints in SHACL."@en ;
+    rdfs:subClassOf crm:E36_Visual_Item,
+        crmdig:D9_Data_Object,
+        chs:Result .
+
+crmdig:D9_Data_Object a owl:Class ;
+    rdfs:label "Data Object"@en .
 
 dcat:Dataset a owl:Class ;
     rdfs:label "Dataset"@en ;

@@ -239,8 +239,8 @@ chs:ObservationShape a sh:NodeShape ;
             sh:or ( [ sh:class chs:Result ] [ sh:class dcat:Dataset ] ) ;
             sh:path chs:hasResult ],
         [ sh:class chs:ObservationCollection ;
-            sh:name "is member"@en ;
-            sh:path chs:inMember ] ;
+            sh:name "is member of"@en ;
+            sh:path chs:isMemberOf ] ;
     sh:targetClass chs:Observation .
 
 chs:SoftwareShape a sh:NodeShape ;
@@ -407,7 +407,7 @@ arco:ArchaeologicalPropertyShape a sh:NodeShape ;
 
 acd:PhotographicDocumentationShape a sh:NodeShape ;
     sh:closed false ;
-    sh:description "A single photograph file. URI patterns rpm-rti:photo-{basename}-jpg (JPEG) and rpm-rti:photo-{basename}-raw (RAF). Carries dct:created, dct:format, add:digitalFileName, add:hasCaption, its distribution (dct:isPartOf) and its per-image measurement collection. Fixed-value/cardinality constraints in SHACL."@en ;
+    sh:description "A single photograph file. URI patterns rpm-rti:photo-{basename}-jpg (JPEG) and rpm-rti:photo-{basename}-raw (RAF). Carries dct:created, dct:format, acd:digitalFileName, acd:hasCaption, its distribution (dct:isPartOf) and its per-image measurement collection. Fixed-value/cardinality constraints in SHACL."@en ;
     sh:name "Photographic Documentation"@en ;
     sh:property [ sh:class add:MeasurementCollection ;
             sh:description "Links a photograph — or (since v1.5) a piece of chs:Equipment — to the collection grouping its technical measurements. On a photograph: per-image measurements (file size, width, height). On Equipment: physical measurements of the device (e.g. the dome diameter, via rpm-rti:mtype-physical-diameter + rpm-rti:unit-millimetre). Domain WIDENED in v1.5 from acd:PhotographicDocumentation to (acd:PhotographicDocumentation ⊔ chs:Equipment): a widening, so all pre-v1.5 usage stays valid. (Session-level exposure measurements are still carried by chs:EquipmentConfiguration, which is itself an add:MeasurementCollection.)"@en ;
@@ -420,11 +420,11 @@ acd:PhotographicDocumentationShape a sh:NodeShape ;
         [ sh:class xsd:string ;
             sh:description "The caption of a Photographic Documenetation"@en ;
             sh:name "Caption"@en ;
-            sh:path add:hasCaption ],
+            sh:path acd:hasCaption ],
         [ sh:class xsd:string ;
             sh:description "The digital file name of a Photographic Documenetation"@en ;
             sh:name "Digital File Name"@en ;
-            sh:path add:digitalFileName ] ;
+            sh:path acd:digitalFileName ] ;
     sh:targetClass acd:PhotographicDocumentation .
 
 acore:AgentRoleShape a sh:NodeShape ;

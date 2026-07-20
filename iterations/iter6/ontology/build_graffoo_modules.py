@@ -30,12 +30,12 @@ MODULES_DIR = HERE / "modules"
 OUTPUT_DIR = HERE / "graffoo"
 
 DOMAIN_MODULES = [
-    "survey.ttl",
-    "agent-role.ttl",
-    "materials-raw-collection.ttl",
-    "observation-results-measures.ttl",
-    "process.ttl",
-    "publication.ttl",
+    "01-survey.ttl",
+    "02-agent-role.ttl",
+    "03-equipment-and-raw-capture.ttl",
+    "04-observation-and-photo-documentation.ttl",
+    "05-digitization-process.ttl",
+    "06-dcat-publication.ttl",
 ]
 
 MOD_NS = rdflib.Namespace("https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/")
@@ -43,7 +43,7 @@ MOD_NS = rdflib.Namespace("https://w3id.org/rupemagna-rti/ontology/rti/1.5/modul
 
 def build_one(module_name: str) -> pathlib.Path:
     g = rdflib.Graph()
-    g.parse(str(MODULES_DIR / "core.ttl"), format="turtle")
+    g.parse(str(MODULES_DIR / "00-core.ttl"), format="turtle")
     g.parse(str(MODULES_DIR / module_name), format="turtle")
 
     # Drop core.ttl's own module-bookkeeping ontology node (rpm-mod:core) so

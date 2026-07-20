@@ -34,21 +34,22 @@
 
 
 ###############################################################################
-# MODULE: PROCESS  (Group F — "Digitalization process": CHAD-AP process
-#                    module & provenance; CQ-F1..F5)
+# MODULE 05: DIGITIZATION-PROCESS (was PROCESS)
+#            (Group F — "Digitalization process": CHAD-AP process module &
+#             provenance; CQ-F1..F5)
 #
 # Instantiates: the CRMdig/CHAD-AP digital-provenance pattern — a
 # D2_Digitization_Process acquisition chained to D10_Software_Execution
 # stages via L10_had_input/L11_had_output over D9_Data_Object outputs.
 #
-# Declares owl:imports core.ttl, resolved via ../catalog-v001.xml (Protégé/
+# Declares owl:imports 00-core.ttl, resolved via ../catalog-v001.xml (Protégé/
 # OWL2Graffoo) so the shared CIDOC-CRM stubs this module references
 # (crm:E7_Activity, E52_Time-Span, E55_Type, E39_Actor, crmdig:D2/D8/D9/D10/
-# D14) come from core.ttl and are no longer duplicated here. Still carries
-# full duplicates of RTISurvey (also in survey.ttl), RawCaptureSet and
+# D14) come from 00-core.ttl and are no longer duplicated here. Still carries
+# full duplicates of RTISurvey (also in 01-survey.ttl), RawCaptureSet and
 # acd:PhotographicDocumentation + its own properties (also in
-# materials-raw-collection.ttl, observation-results-measures.ttl and
-# publication.ttl), and schema:width/height (also in publication.ttl) — all
+# 03-equipment-and-raw-capture.ttl, 04-observation-and-photo-documentation.ttl and
+# 06-dcat-publication.ttl), and schema:width/height (also in 06-dcat-publication.ttl) — all
 # SIBLING-module duplicates, unaffected by the catalog fix (no import between
 # siblings by design — see ../README.md) — plus lightweight stubs.
 ###############################################################################
@@ -165,7 +166,7 @@ crm:P16_used_specific_object
 # left crm:E39_Actor with no visible source edge in Graffoo (an orphan node —
 # nothing formally states what can "be carried out by" an Actor). Added
 # rdfs:domain crm:E7_Activity, mirroring acore:hasAgentRole's own domain
-# (agent-role.ttl's comment already describes this property as "the
+# (02-agent-role.ttl's comment already describes this property as "the
 # un-reified shortcut" to that same E7_Activity->Actor link). This triple has
 # no counterpart in rupemagna-rti-1_5.2.ttl — see ../README.md.
 crm:P14_carried_out_by
@@ -222,63 +223,106 @@ rpm-rti:tech-rti
 # CIDOC-CRM ALIGNMENT SHORTCUTS  — native
 ###############################################################################
 
+# FIX (content addition, authorized by user — 2026-07-20): rpm-rti:usedDevice/
+# usedSoftware/depicts below had NO rdfs:domain or rdfs:range at all (not even
+# in the original monolithic file) — genuine native, first-class properties of
+# this ontology, not external-vocabulary typing stubs, so their domain/range
+# is real semantic content, not invented: usedSoftware's is copied verbatim
+# from its own rdfs:subPropertyOf target crmdig:L23_used_software_or_firmware
+# (already declared identically above) and confirmed against the 48 real KG
+# uses; depicts' is derived the same way from crm:P138_represents plus its 24
+# real KG uses. usedDevice has 0 KG uses (also true of the original file — see
+# ../../validation/ontology-analysis-2026-07-20.md "Unused Properties"), so its
+# domain/range mirrors the sibling crm:P16_used_specific_object property just
+# above instead, which the same crmdig:L12_happened_on_device shortcut is
+# clearly meant to parallel. crmdig:L12_happened_on_device itself was never
+# typed anywhere either (same untyped-everywhere pattern as the other CRM
+# stubs in this file) — minimal stub added, no domain/range invented for it.
+crmdig:L12_happened_on_device  a owl:ObjectProperty ; rdfs:label "happened on device"@en .
+
 rpm-rti:usedDevice
   a owl:ObjectProperty ;
+  rdfs:domain crmdig:D2_Digitization_Process ;
+  rdfs:range  crmdig:D8_Digital_Device ;
   rdfs:subPropertyOf crmdig:L12_happened_on_device ;
-  rdfs:label "used device"@en .
+  rdfs:label "used device"@en ;
+  rdfs:comment "0 uses in the KG (also true of the original monolithic ontology) — domain/range inferred from the sibling crm:P16_used_specific_object property, which this shortcut clearly parallels."@en .
 
 rpm-rti:usedSoftware
   a owl:ObjectProperty ;
+  rdfs:domain crmdig:D10_Software_Execution ;
+  rdfs:range  crmdig:D14_Software ;
   rdfs:subPropertyOf crmdig:L23_used_software_or_firmware ;
   rdfs:label "used software"@en .
 
 rpm-rti:depicts
   a owl:ObjectProperty ;
+  rdfs:domain crmdig:D9_Data_Object ;
+  rdfs:range  arco:ArchaeologicalProperty ;
   rdfs:subPropertyOf crm:P138_represents ;
   rdfs:label "depicts"@en .
+
+# FIX (typing stub, authorized — see ../../validation/ontology-analysis-2026-07-20.md
+# and ../README.md "Two distinct typing gaps"): crm:P138_represents is
+# rpm-rti:depicts' own rdfs:subPropertyOf target just above; crm:E36_Visual_Item
+# is acd:PhotographicDocumentation's rdfs:subClassOf target below (duplicated,
+# full, in 04-observation-and-photo-documentation.ttl and 06-dcat-publication.ttl too — domain
+# owned in 04-observation-and-photo-documentation.ttl). Neither was ever typed anywhere
+# in the whole ontology, not even the original monolithic file — same
+# untyped-everywhere pattern as crm:PC14_carried_out_by in 02-agent-role.ttl.
+# Minimal stubs only, no domain/range invented — see ../README.md.
+crm:P138_represents  a owl:ObjectProperty ; rdfs:label "represents"@en .
+crm:E36_Visual_Item   a owl:Class ; rdfs:label "Visual Item"@en .
 
 
 ###############################################################################
 # DUPLICATED (full) — bridge classes/properties Group F participates in.
 ###############################################################################
 
-# Also declared, verbatim, in survey.ttl (domain owned there).
+# Also declared, verbatim, in 01-survey.ttl (domain owned there).
 rpm-rti:RTISurvey
   a owl:Class ;
   rdfs:subClassOf chs:CulturalHeritageSurvey, crmdig:D2_Digitization_Process ;
   rdfs:label "RTI Survey"@en ;
   rdfs:comment "An RTI acquisition session over a rock art figure. As a crmdig:D2_Digitization_Process it is the Stage-1 acquisition activity: crmdig:L1_digitized → the figure, crmdig:L11_had_output → the rpm-rti:RawCaptureSet, which is also its chs:hasObservationCollection."@en .
 
-# Also declared, verbatim, in materials-raw-collection.ttl (domain owned
-# there) and publication.ttl.
+# Also declared, verbatim, in 03-equipment-and-raw-capture.ttl (domain owned
+# there) and 06-dcat-publication.ttl.
 rpm-rti:RawCaptureSet
   a owl:Class ;
   rdfs:subClassOf chs:ObservationCollection, crmdig:D9_Data_Object ;
   rdfs:label "Raw Capture Set"@en ;
   rdfs:comment "The 48-image RAW multi-light set. It IS the chs:ObservationCollection of the session, co-typed as a single composite crmdig:D9_Data_Object, and is the crmdig:L11_had_output of the D2 acquisition. Reachable from the acquisition by either chs:hasObservationCollection or crmdig:L11_had_output. Individual RAF frames are the chs:hasMember Observations' results (acd:PhotographicDocumentation). Corresponds to the -raw dcat:Distribution."@en .
 
-# Also declared, verbatim, in observation-results-measures.ttl (domain owned
-# there), materials-raw-collection.ttl (stub only), publication.ttl.
+# Also declared, verbatim, in 04-observation-and-photo-documentation.ttl (domain owned
+# there), 03-equipment-and-raw-capture.ttl (stub only), 06-dcat-publication.ttl.
 acd:PhotographicDocumentation
   a owl:Class ;
   rdfs:subClassOf chs:Result, crmdig:D9_Data_Object, crm:E36_Visual_Item ;
   rdfs:label "Photographic Documentation"@en ;
-  rdfs:comment "A single photograph file. URI patterns rpm-rti:photo-{basename}-jpg (JPEG) and rpm-rti:photo-{basename}-raw (RAF). Carries dct:created, dct:format, add:digitalFileName, add:hasCaption, its distribution (dct:isPartOf) and its per-image measurement collection. Fixed-value/cardinality constraints in SHACL."@en .
+  rdfs:comment "A single photograph file. URI patterns rpm-rti:photo-{basename}-jpg (JPEG) and rpm-rti:photo-{basename}-raw (RAF). Carries dct:created, dct:format, acd:digitalFileName, acd:hasCaption, its distribution (dct:isPartOf) and its per-image measurement collection. Fixed-value/cardinality constraints in SHACL."@en .
 
-add:digitalFileName  a owl:ObjectProperty ;
+# FIX (rename, authorized — see ../../rupemagna-rti-1_5.2.ttl and
+# 04-observation-and-photo-documentation.ttl, domain owned there): was
+# add:digitalFileName/add:hasCaption, matching neither the real KG data nor
+# the acd:PhotographicDocumentation domain's own namespace. This sibling copy
+# was missed in the original pass — brought in sync as part of the
+# 2026-07-20 KG/ontology consistency audit follow-up (see
+# ../../validation/ontology-analysis-2026-07-20.md).
+acd:digitalFileName  a owl:ObjectProperty ;
     rdfs:domain acd:PhotographicDocumentation;
     rdfs:range xsd:string ;
     rdfs:label "Digital File Name"@en ;
     rdfs:comment "The digital file name of a Photographic Documenetation"@en .
 
-add:hasCaption  a owl:ObjectProperty ;
+acd:hasCaption  a owl:ObjectProperty ;
     rdfs:domain acd:PhotographicDocumentation;
     rdfs:range xsd:string ;
     rdfs:label "Caption"@en ;
     rdfs:comment "The caption of a Photographic Documenetation"@en .
 
-# Also declared, verbatim, in materials-raw-collection.ttl (domain owned
-# there) and publication.ttl.
+# Also declared, verbatim, in 03-equipment-and-raw-capture.ttl (domain owned
+# there) and 06-dcat-publication.ttl.
 dct:hasPart
   a owl:ObjectProperty ;
   rdfs:domain dcat:Dataset ;
@@ -286,8 +330,8 @@ dct:hasPart
   rdfs:label "has part"@en ;
   rdfs:comment "Dataset → its raw capture set (= the ObservationCollection). Replaces the former acd:PhotographicRecording, which duplicated this node."@en .
 
-# Also declared, verbatim, in observation-results-measures.ttl (range owned
-# there) and publication.ttl.
+# Also declared, verbatim, in 04-observation-and-photo-documentation.ttl (range owned
+# there) and 06-dcat-publication.ttl.
 dct:isPartOf
   a owl:ObjectProperty ;
   rdfs:domain acd:PhotographicDocumentation ;
@@ -295,7 +339,7 @@ dct:isPartOf
   rdfs:label "is part of"@en ;
   rdfs:comment "Links each photograph to its distribution (JPEG → -jpg, RAF → -raw)."@en .
 
-# Also declared, verbatim, in publication.ttl (Distribution half of domain,
+# Also declared, verbatim, in 06-dcat-publication.ttl (Distribution half of domain,
 # structural home there).
 schema:width
   a owl:DatatypeProperty ;
@@ -317,11 +361,11 @@ schema:height
 # LIGHTWEIGHT STUBS — foreign classes referenced above.
 ###############################################################################
 
-chs:CulturalHeritageSurvey a owl:Class ; rdfs:label "Cultural Heritage Survey"@en .  # full definition: survey.ttl
-chs:ObservationCollection a owl:Class ; rdfs:label "Observation Collection"@en .     # full definition: materials-raw-collection.ttl
-chs:Result a owl:Class ; rdfs:label "Result"@en .                                    # full definition: observation-results-measures.ttl
-dcat:Dataset a owl:Class ; rdfs:label "Dataset"@en .                                 # full definition: publication.ttl
-dcat:Distribution a owl:Class ; rdfs:label "Distribution"@en .                       # full definition: publication.ttl
+chs:CulturalHeritageSurvey a owl:Class ; rdfs:label "Cultural Heritage Survey"@en .  # full definition: 01-survey.ttl
+chs:ObservationCollection a owl:Class ; rdfs:label "Observation Collection"@en .     # full definition: 03-equipment-and-raw-capture.ttl
+chs:Result a owl:Class ; rdfs:label "Result"@en .                                    # full definition: 04-observation-and-photo-documentation.ttl
+dcat:Dataset a owl:Class ; rdfs:label "Dataset"@en .                                 # full definition: 06-dcat-publication.ttl
+dcat:Distribution a owl:Class ; rdfs:label "Distribution"@en .                       # full definition: 06-dcat-publication.ttl
 
 
 ###############################################################################
@@ -333,4 +377,4 @@ dcat:Distribution a owl:Class ; rdfs:label "Distribution"@en .                  
 # rpm-rti:overlies       a owl:ObjectProperty ; rdfs:subPropertyOf crmarch:AP11_has_physical_relation_to .
 # rpm-rti:isLaterThan    a owl:ObjectProperty ; rdfs:subPropertyOf crmarch:AP13_has_stratigraphic_relation_to .
 
-# --- end process.ttl -----------------------------------------------------------
+# --- end 05-digitization-process.ttl -----------------------------------------------------------

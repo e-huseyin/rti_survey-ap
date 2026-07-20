@@ -29,13 +29,13 @@ MODULES_DIR = HERE / "modules"
 OUTPUT = HERE / "rupemagna-rti-1_5.2-global.ttl"
 
 MODULE_FILES = [
-    "core.ttl",
-    "survey.ttl",
-    "agent-role.ttl",
-    "materials-raw-collection.ttl",
-    "observation-results-measures.ttl",
-    "process.ttl",
-    "publication.ttl",
+    "00-core.ttl",
+    "01-survey.ttl",
+    "02-agent-role.ttl",
+    "03-equipment-and-raw-capture.ttl",
+    "04-observation-and-photo-documentation.ttl",
+    "05-digitization-process.ttl",
+    "06-dcat-publication.ttl",
 ]
 
 MOD_NS = rdflib.Namespace("https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/")

@@ -11,13 +11,26 @@
 # loading ONE file (this one) pulls in the entire ontology via owl:imports:
 #
 #   rupemagna-rti-1_5.2-modular.ttl
-#     -> modules/core.ttl                            (shared foundation)
-#     -> modules/survey.ttl                           (CHS-ODP survey/target — Group A)
-#     -> modules/agent-role.ttl                       (reified agent/role — Group C)
-#     -> modules/materials-raw-collection.ttl         (equipment + raw capture batch — Group D + raw half of B)
-#     -> modules/observation-results-measures.ttl     (observation/result + output measures — Group B + E)
-#     -> modules/process.ttl                          (digitalization process — Group F)
-#     -> modules/publication.ttl                      (DCAT publication — Group G)
+#     -> modules/00-core.ttl                                   (shared foundation)
+#     -> modules/01-survey.ttl                                 (CHS-ODP survey/target — Group A)
+#     -> modules/02-agent-role.ttl                             (reified agent/role — Group C)
+#     -> modules/03-equipment-and-raw-capture.ttl              (equipment + raw capture batch — Group D + raw half of B)
+#     -> modules/04-observation-and-photo-documentation.ttl    (observation/result + output measures — Group B + E)
+#     -> modules/05-digitization-process.ttl                   (digitalization process — Group F)
+#     -> modules/06-dcat-publication.ttl                       (DCAT publication — Group G)
+#
+# The 00-06 numeric prefixes reflect pipeline/read order (core foundation,
+# then survey/agents, then the equipment→observation→process→publication
+# chain) — not a strict dependency order (each of the 6 domain modules
+# imports ONLY core.ttl, never each other; see below). Renamed 2026-07-20
+# from the un-prefixed survey/agent-role/materials-raw-collection/
+# observation-results-measures/process/publication.ttl, specifically to make
+# each module's DOMINANT duplicated-bridge cluster nameable at a glance
+# (03 = the raw-capture side of RawCaptureSet; 04 = the
+# PhotographicDocumentation side; 05 = the RTIModel/execution-chain side;
+# 06 = the Dataset/Distribution side) — see modules/README.md's
+# "Module boundaries vs. shared bridge classes" section for the full
+# native-vs-duplicated breakdown that motivated the rename.
 #
 # There are only 7 base modules, no separate "integration" module: every class
 # or property whose axioms span two or more modules (e.g. rpm-rti:RTISurvey,
@@ -26,7 +39,7 @@
 # Each of the 7 modules also carries lightweight stubs for any purely-foreign
 # class its own duplicated axioms reference, so every module is independently
 # complete and renders a full diagram when opened alone in Protégé /
-# OWL2Graffoo. Each module still declares owl:imports core.ttl for the small
+# OWL2Graffoo. Each module still declares owl:imports 00-core.ttl for the small
 # set of shared CIDOC-CRM/CRMdig top-level class stubs (E7_Activity, D9, etc.)
 # and the generic Measurement pattern, both reused identically by 2+ modules.
 #
@@ -58,7 +71,7 @@ rpm-rti:rti-modular
     <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/process/1.5> ,
     <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/publication/1.5> ;
   dct:title "Rupe Magna RTI — Application Profile Ontology (modular entry point)"@en ;
-  dct:description "Modular decomposition of rupemagna-rti-1_5.2.ttl into 7 base modules under modules/ (core, survey, agent-role, materials-raw-collection, observation-results-measures, process, publication), each importing only core.ttl and each carrying full duplicates of every cross-module class/property it touches, so every module is independently Graffoo-renderable. Loading this single file pulls in the whole ontology. See modules/README.md."@en ;
+  dct:description "Modular decomposition of rupemagna-rti-1_5.2.ttl into 7 base modules under modules/ (00-core, 01-survey, 02-agent-role, 03-equipment-and-raw-capture, 04-observation-and-photo-documentation, 05-digitization-process, 06-dcat-publication), each importing only 00-core.ttl and each carrying full duplicates of every cross-module class/property it touches, so every module is independently Graffoo-renderable. Loading this single file pulls in the whole ontology. See modules/README.md."@en ;
   rdfs:label "Rupe Magna RTI Application Profile Ontology — modular"@en ;
   owl:versionInfo "1.5" .
 

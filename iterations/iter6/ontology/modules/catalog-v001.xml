@@ -12,5 +12,5 @@
   needed (see modules/README.md).
 -->
 <catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
-  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5" uri="core.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5" uri="00-core.ttl"/>
 </catalog>

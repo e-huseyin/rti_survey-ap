@@ -34,19 +34,19 @@
 
 
 ###############################################################################
-# MODULE: AGENT-ROLE  (Group C — Reified agents & role classes; CQ-C1/C2)
+# MODULE 02: AGENT-ROLE  (Group C — Reified agents & role classes; CQ-C1/C2)
 #
 # Instantiates: the CIDOC-CRM PC14 (Carried Out By) reified n-ary relation
 # pattern, profiled via ArCo's acore:AgentRole and ROAPIT's Role vocabulary.
 #
-# Declares owl:imports core.ttl, resolved via ../catalog-v001.xml (Protégé/
+# Declares owl:imports 00-core.ttl, resolved via ../catalog-v001.xml (Protégé/
 # OWL2Graffoo) so the shared CIDOC-CRM stubs this module's own axioms
 # terminate in (crm:E7_Activity, E55_Type, E39_Actor,
-# crmdig:D2_Digitization_Process, D10_Software_Execution) come from core.ttl
+# crmdig:D2_Digitization_Process, D10_Software_Execution) come from 00-core.ttl
 # and are no longer duplicated here.
 #
 # Still carries full duplicates of chs:CulturalHeritageSurvey /
-# rpm-rti:RTISurvey (also in survey.ttl / process.ttl) — the concrete
+# rpm-rti:RTISurvey (also in 01-survey.ttl / 05-digitization-process.ttl) — the concrete
 # Survey/Digitization-Process classes that acore:hasAgentRole's
 # crm:E7_Activity domain actually resolves to for this profile — all
 # SIBLING-module duplicates, unaffected by the catalog fix (no import between
@@ -54,7 +54,7 @@
 # remaining foreign classes referenced, and 4 minimal typing stubs for
 # external CIDOC-CRM terms this module's own axioms point to but that were
 # left completely untyped in the original ontology (see the EXTERNAL
-# VOCABULARY STUBS section below — those are genuinely NOT core.ttl content,
+# VOCABULARY STUBS section below — those are genuinely NOT 00-core.ttl content,
 # so the catalog fix doesn't touch them either).
 ###############################################################################
 
@@ -79,12 +79,20 @@ rpm-mod:agent-role
 # These 4 triples are the only content in this file with no counterpart
 # anywhere in the original monolithic rupemagna-rti-1_5.2.ttl (confirmed: none
 # of these 4 terms are typed there either) — see ../README.md.
+#
+# dul:Description and arco:Survey (added in the 2026-07-20 KG/ontology
+# consistency audit, see ../../validation/ontology-analysis-2026-07-20.md) are
+# the same untyped-everywhere gap for chs:CulturalHeritageSurvey's own
+# rdfs:subClassOf targets below — duplicated from 01-survey.ttl (domain owned
+# there), since this module also declares that class in full.
 ###############################################################################
 
 crm:PC14_carried_out_by     a owl:Class ; rdfs:label "carried out by (property class)"@en .
 crm:P01i_is_domain_of       a owl:ObjectProperty ; rdfs:label "is domain of"@en .
 crm:P02_has_range           a owl:ObjectProperty ; rdfs:label "has range"@en .
 crm:P14.1_in_the_role_of    a owl:ObjectProperty ; rdfs:label "in the role of"@en .
+dul:Description              a owl:Class ; rdfs:label "Description"@en .
+arco:Survey                  a owl:Class ; rdfs:label "Survey"@en .
 
 
 ###############################################################################
@@ -162,7 +170,7 @@ acore:Agent
 # acore:hasAgentRole's domain is the generic crm:E7_Activity (now duplicated
 # locally above, along with D2_Digitization_Process / D10_Software_Execution
 # and their subClassOf edge to it). chs:CulturalHeritageSurvey ("Survey") is
-# NOT a core.ttl stub — it previously appeared in this file only as a bare,
+# NOT a 00-core.ttl stub — it previously appeared in this file only as a bare,
 # edge-less stub, which meant the diagram couldn't show *why* a Survey is
 # eligible to carry a role at all. Promoted to a full duplicate here, together
 # with rpm-rti:RTISurvey — the concrete class (⊑ CulturalHeritageSurvey + D2)
@@ -173,14 +181,14 @@ acore:Agent
 # with no dependency on owl:imports resolving.
 ###############################################################################
 
-# Also declared, verbatim, in survey.ttl.
+# Also declared, verbatim, in 01-survey.ttl.
 chs:CulturalHeritageSurvey
   a owl:Class ;
   rdfs:subClassOf dul:Description, arco:Survey, crm:E7_Activity ;
   rdfs:label "Cultural Heritage Survey"@en ;
   rdfs:comment "A structured investigation carried out on one or more cultural properties by a defined method within a temporal scope."@en .
 
-# Also declared, verbatim, in survey.ttl and process.ttl.
+# Also declared, verbatim, in 01-survey.ttl and 05-digitization-process.ttl.
 rpm-rti:RTISurvey
   a owl:Class ;
   rdfs:subClassOf chs:CulturalHeritageSurvey, crmdig:D2_Digitization_Process ;
@@ -189,4 +197,4 @@ rpm-rti:RTISurvey
 
 
 
-# --- end agent-role.ttl -------------------------------------------------------
+# --- end 02-agent-role.ttl -------------------------------------------------------
