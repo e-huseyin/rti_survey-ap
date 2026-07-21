@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rupe Magna RTI — Ontology Documentation</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1:      #fcfcfb;
+    --page-plane:     #f9f9f7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --grid-line:      #e1e0d9;
+    --axis-line:      #c3c2b7;
+    --border:         rgba(11,11,11,0.10);
+    --series-1: #2a78d6;
+    --good:     #0ca30c;
+    --warning:  #fab219;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1:      #1a1a19;
+      --page-plane:     #0d0d0d;
+      --text-primary:   #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #898781;
+      --grid-line:      #2c2c2a;
+      --axis-line:      #383835;
+      --border:         rgba(255,255,255,0.10);
+      --series-1: #3987e5;
+      --good: #0ca30c; --warning: #fab219;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-1:      #1a1a19;
+    --page-plane:     #0d0d0d;
+    --text-primary:   #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #898781;
+    --grid-line:      #2c2c2a;
+    --axis-line:      #383835;
+    --border:         rgba(255,255,255,0.10);
+    --series-1: #3987e5;
+    --good: #0ca30c; --warning: #fab219;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page-plane);
+    color: var(--text-primary);
+    padding: 28px clamp(16px, 4vw, 40px) 60px;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .subtitle { color: var(--text-secondary); margin: 0 0 24px; font-size: 0.95rem; }
+  .subtitle a { color: var(--series-1); }
+  .backlink { display: inline-block; margin-bottom: 14px; font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; }
+  .backlink:hover { color: var(--series-1); }
+
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .badge {
+    font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--text-secondary); background: var(--surface-1);
+  }
+  .badge b { color: var(--text-primary); }
+
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px 20px;
+    margin-bottom: 22px;
+  }
+  .card h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  .card p { line-height: 1.55; color: var(--text-secondary); font-size: 0.92rem; }
+  .card p.description { color: var(--text-primary); }
+
+  dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 0.86rem; margin: 0; }
+  dl.meta dt { color: var(--text-muted); }
+  dl.meta dd { margin: 0; color: var(--text-primary); }
+  dl.meta a { color: var(--series-1); }
+
+  .switcher-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .switcher-row label { font-size: 0.85rem; color: var(--text-secondary); }
+  select#viewSelect {
+    font: inherit; font-size: 0.88rem; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--page-plane); color: var(--text-primary);
+  }
+  .view-stats { display: flex; gap: 14px; font-size: 0.82rem; color: var(--text-secondary); flex-wrap: wrap; }
+  .view-stats b { color: var(--text-primary); }
+
+  iframe.vowl-frame {
+    width: 100%; height: 640px; border: 1px solid var(--border); border-radius: 10px;
+    background: #fff;
+  }
+
+  .scope-note {
+    font-size: 0.82rem; color: var(--text-muted); border-left: 3px solid var(--warning);
+    padding: 8px 12px; background: var(--surface-1); border-radius: 0 8px 8px 0;
+  }
+  footer { margin-top: 26px; font-size: 0.78rem; color: var(--text-muted); }
+  footer a { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <a class="backlink" href="../index.html">&larr; Rupe Magna RTI docs</a>
+  <h1 id="ontoTitle">Ontology documentation</h1>
+  <p class="subtitle" id="ontoSubtitle"></p>
+
+  <div class="badge-row" id="badgeRow"></div>
+
+  <div class="card">
+    <p class="description" id="ontoDescription"></p>
+    <dl class="meta" id="metaList"></dl>
+  </div>
+
+  <div class="card">
+    <h2>WebVOWL diagram</h2>
+    <div class="switcher-row">
+      <label for="viewSelect">Module</label>
+      <select id="viewSelect"></select>
+      <div class="view-stats" id="viewStats"></div>
+    </div>
+    <p id="viewDescription" style="margin-top:0"></p>
+    <iframe class="vowl-frame" id="vowlFrame" title="WebVOWL diagram"></iframe>
+  </div>
+
+  <p class="scope-note">
+    Diagram scope (v1): named-class hierarchy and object/datatype property
+    domain &amp; range/sub-property/inverse relations only. OWL restrictions
+    (someValuesFrom, cardinality) and owl:disjointWith/equivalentClass are not
+    rendered. Grey nodes are external terms (CIDOC-CRM, ArCo, DCAT, etc.)
+    profiled by this ontology, not defined by it.
+  </p>
+
+  <footer id="footerNote"></footer>
+</div>
+
+<script>
+const DATA = {"iteration": "iter10", "source_path": "iterations/iter10/ontology/rupemagna-rti-1_7-global.ttl", "generated_at": "21/07/2026 22:08:40", "default_view": "global", "ontology": {"title": "Rupe Magna RTI Application Profile Ontology", "description": "OWL application profile for the Rupe Magna RTI Knowledge Graph, built on the Cultural Heritage Survey Ontology Design Pattern (CulturalHeritageSurvey.ttl). Profiles classes and properties from the CHS-ODP, ArCo, DCAT, DCT, FOAF, GeoWGS84, MUAPIT, ROAPIT and TIAPIT, and aligns the acquisition→processing→review pipeline to the CHAD-AP Process Module (CRMdig).", "iri": "https://w3id.org/rupemagna-rti/ontology#rti", "version": "1.7", "authors": ["https://orcid.org/0000-0002-2965-0918", "https://orcid.org/0000-0002-7302-9037"], "license": "https://creativecommons.org/licenses/by/4.0/", "created": "2026-05-08", "modified": "2026-07-21", "other": {}}, "views": [{"slug": "global", "label": "Global (merged) — rupemagna-rti-1_7-global.ttl", "title": "Rupe Magna RTI Application Profile Ontology", "description": "OWL application profile for the Rupe Magna RTI Knowledge Graph, built on the Cultural Heritage Survey Ontology Design Pattern (CulturalHeritageSurvey.ttl). Profiles classes and properties from the CHS-ODP, ArCo, DCAT, DCT, FOAF, GeoWGS84, MUAPIT, ROAPIT and TIAPIT, and aligns the acquisition→processing→review pipeline to the CHAD-AP Process Module (CRMdig).", "version": "1.7", "classes": 77, "object_properties": 60, "datatype_properties": 19}, {"slug": "core", "label": "Core — 00-core.ttl", "title": "Rupe Magna RTI — Core module", "description": "Shared foundation module: ontology header metadata, Dublin-Core-as-annotation-property declarations, the small set of CIDOC-CRM / CRMdig top-level class stubs, and the generic Measurement pattern — all reused across 3+ of the other rupemagna-rti-1_6 modules. Imported by every other base module; imports nothing.", "version": "1.5", "classes": 34, "object_properties": 10, "datatype_properties": 7}, {"slug": "survey", "label": "Survey — 01-survey.ttl", "title": "Rupe Magna RTI — Survey module", "description": "The CHS-ODP survey/project/method pattern itself, plus the RTI target side: arco:ArchaeologicalProperty, RockArtSite/Figure, acd:isSurveyOn, crmdig:L1_digitized. Also carries (duplicated, full) every bridge class/property Group A participates in: RTISurvey, hasFeatureOfInterest, usesEquipmentConfiguration/isEquipmentConfigurationOf, hasObservationCollection, hasLocation, hasSite, dct:spatial. Corresponds to CQ group A.", "version": "1.5", "classes": 36, "object_properties": 17, "datatype_properties": 4}, {"slug": "agent-role", "label": "Agent Role — 02-agent-role.ttl", "title": "Rupe Magna RTI — Agent/Role module", "description": "PC14-reified agent-role pattern (acore:AgentRole, hasAgentRole/hasAgent, roapit:withRole/Role), PhotographerRole/AnalystRole, foaf:Person / acore:Agent, plus (duplicated, full) chs:CulturalHeritageSurvey and rpm-rti:RTISurvey — showing concretely what an agent role attaches to (Survey, Digitization Process, Software Execution) — plus minimal owl:Class/owl:ObjectProperty typing stubs for external CRM terms (crm:PC14_carried_out_by, P01i_is_domain_of, P02_has_range, P14.1_in_the_role_of) needed for Graffoo rendering. Corresponds to CQ group C.", "version": "1.5", "classes": 15, "object_properties": 7, "datatype_properties": 0}, {"slug": "equipment-and-raw-capture", "label": "Equipment And Raw Capture — 03-equipment-and-raw-capture.ttl", "title": "Rupe Magna RTI — Materials & Raw Collection module", "description": "chs:Equipment/Hardware/Software, chs:EquipmentConfiguration, the session-level exposure measurement vocabulary, and chs:ObservationCollection / rpm-rti:RawCaptureSet (the raw multi-light capture batch). Plus (duplicated, full) usesEquipmentConfiguration/isEquipmentConfigurationOf, hasObservationCollection, hasMeasurementCollection, dct:hasPart.", "version": "1.5", "classes": 15, "object_properties": 6, "datatype_properties": 1}, {"slug": "observation-and-photo-documentation", "label": "Observation And Photo Documentation — 04-observation-and-photo-documentation.ttl", "title": "Rupe Magna RTI — Observation, Results & Measures module", "description": "chs:Observation / chs:Result, acd:PhotographicDocumentation, and the per-image + PTM/RTI-processing measurement vocabulary. Plus (duplicated, full) hasFeatureOfInterest, hasResult, hasMeasurementCollection, dct:isPartOf. Corresponds to CQ groups B and the output half of E.", "version": "1.5", "classes": 16, "object_properties": 9, "datatype_properties": 0}, {"slug": "digitization-process", "label": "Digitization Process — 05-digitization-process.ttl", "title": "Rupe Magna RTI — Digitalization Process module", "description": "CHAD-AP-aligned process module: D10 execution subclasses, D9 outputs, the L10/L11 provenance chain, rpm-rti:derivedFrom, the E55 RTI Technique, plus (duplicated, full) RTISurvey, RawCaptureSet, acd:PhotographicDocumentation, dct:hasPart/isPartOf, and schema:width/height. Corresponds to CQ group F.", "version": "1.5", "classes": 25, "object_properties": 16, "datatype_properties": 2}, {"slug": "dcat-publication", "label": "Dcat Publication — 06-dcat-publication.ttl", "title": "Rupe Magna RTI — Publication module", "description": "dcat:Dataset / DatasetSeries / Distribution, prov:wasGeneratedBy, the temporal-interval carrier, rpm-rti:isDistributedAs, plus (duplicated, full) hasResult, dct:spatial, schema:width/height, dct:hasPart, dct:isPartOf, RawCaptureSet, acd:PhotographicDocumentation, RTIModel. Corresponds to CQ group G.", "version": "1.5", "classes": 17, "object_properties": 14, "datatype_properties": 7}]};
+
+function el(tag, attrs, text) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function render() {
+  const onto = DATA.ontology;
+  document.getElementById("ontoTitle").textContent = onto.title;
+  document.getElementById("ontoSubtitle").textContent = onto.iri;
+
+  const badgeRow = document.getElementById("badgeRow");
+  const badges = [
+    ["Version", onto.version],
+    ["Iteration", DATA.iteration],
+    ["Generated", DATA.generated_at],
+  ];
+  for (const [label, value] of badges) {
+    if (!value) continue;
+    const b = el("span", {class: "badge"});
+    b.innerHTML = label + ": <b>" + value + "</b>";
+    badgeRow.appendChild(b);
+  }
+
+  document.getElementById("ontoDescription").textContent = onto.description;
+
+  const metaList = document.getElementById("metaList");
+  const metaRows = [
+    ["Creators", (onto.creators || []).join(", ")],
+    ["License", onto.license],
+    ["Created", onto.created],
+    ["Modified", onto.modified],
+  ];
+  for (const [k, v] of metaRows) {
+    if (!v) continue;
+    metaList.appendChild(el("dt", null, k));
+    const dd = el("dd");
+    if (/^https?:\/\//.test(v)) {
+      const a = el("a", {href: v, target: "_blank", rel: "noopener"}, v);
+      dd.appendChild(a);
+    } else {
+      dd.textContent = v;
+    }
+    metaList.appendChild(dd);
+  }
+
+  const select = document.getElementById("viewSelect");
+  DATA.views.forEach((v, i) => {
+    const opt = el("option", {value: v.slug}, v.label);
+    select.appendChild(opt);
+  });
+
+  const frame = document.getElementById("vowlFrame");
+  const viewDescription = document.getElementById("viewDescription");
+  const viewStats = document.getElementById("viewStats");
+
+  function showView(slug) {
+    const v = DATA.views.find(x => x.slug === slug) || DATA.views[0];
+    frame.src = "views/" + v.slug + "/index.html";
+    viewDescription.textContent = v.description || "";
+    viewStats.innerHTML =
+      "<span><b>" + v.classes + "</b> classes</span>" +
+      "<span><b>" + v.object_properties + "</b> object properties</span>" +
+      "<span><b>" + v.datatype_properties + "</b> datatype properties</span>";
+  }
+
+  select.addEventListener("change", () => showView(select.value));
+  const defaultSlug = DATA.default_view || DATA.views[0].slug;
+  select.value = defaultSlug;
+  showView(defaultSlug);
+
+  document.getElementById("footerNote").innerHTML =
+    "Generated by <code>scripts/generate_ontology_docs.py</code> from <code>" +
+    DATA.source_path + "</code>. WebVOWL viewer vendored from " +
+    '<a href="https://github.com/aschimmenti/opino" target="_blank" rel="noopener">aschimmenti/opino</a> ' +
+    "(MIT-licensed WebVOWL 1.1.7).";
+}
+
+render();
+</script>
+</body>
+</html>
