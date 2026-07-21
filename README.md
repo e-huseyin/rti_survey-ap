@@ -14,7 +14,7 @@ rock-art site (Grosio, Valtellina, Italy).
 |---|---|
 | Champion | Célian Ringwald (University of Bologna) |
 | Work package | WP5 |
-| Pilot | {{PILOT}} |
+| Pilot | D3ARCHEO |
 | Component type | Ontology |
 | Latest release | Not yet released (pre-release development) |
 | Licence | CC-BY-4.0 |
