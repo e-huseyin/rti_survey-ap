@@ -1,0 +1,271 @@
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix geo:       <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix exif:   <http://www.w3.org/2003/12/exif/ns#> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix dul:    <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+
+@prefix arco:   <https://w3id.org/arco/ontology/arco/> .
+@prefix acd:    <https://w3id.org/arco/ontology/context-description/> .
+@prefix add:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix acore:  <https://w3id.org/arco/ontology/core/> .
+@prefix muapit: <https://w3id.org/italia/onto/MU/> .
+@prefix roapit: <https://w3id.org/italia/onto/RO/> .
+@prefix tiapit: <https://w3id.org/italia/onto/TI/> .
+@prefix cis:    <http://dati.beniculturali.it/cis/#> .
+
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmsci:  <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix crmarch: <http://www.cidoc-crm.org/extensions/CRMarchaeo/> .
+@prefix crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/> .
+@prefix aat:     <http://vocab.getty.edu/aat/> .
+
+@prefix rpm-rti: <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-mod: <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/> .
+
+
+###############################################################################
+# MODULE: PUBLICATION  (Group G — DCAT publication bridge; CQ-G1/G2)
+#
+# Instantiates: the DCAT dataset-publication pattern (dcat:Dataset /
+# Distribution / DatasetSeries), bridged to the process activity chain via
+# prov:wasGeneratedBy.
+#
+# Declares owl:imports 00-core.ttl, resolved via ../catalog-v001.xml (Protégé/
+# OWL2Graffoo) so the shared CIDOC-CRM stubs this module references
+# (crm:E7_Activity, E52_Time-Span, crmdig:D9_Data_Object, chs:TemporalScope)
+# come from 00-core.ttl and are no longer duplicated here. Still carries full
+# duplicates of hasResult, dct:spatial, schema:width/height, dct:hasPart,
+# dct:isPartOf, RawCaptureSet, acd:PhotographicDocumentation + its own
+# properties, and RTIModel (also declared in 04-observation-and-photo-documentation.ttl,
+# 03-equipment-and-raw-capture.ttl, and/or 05-digitization-process.ttl as noted per item) — all
+# SIBLING-module duplicates, unaffected by the catalog fix — plus lightweight
+# stubs. See ../README.md.
+###############################################################################
+
+rpm-mod:publication
+  a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/publication/1.5> ;
+  owl:imports <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
+  dct:title "Rupe Magna RTI — Publication module (Group G)"@en ;
+  dct:description "dcat:Dataset / DatasetSeries / Distribution, prov:wasGeneratedBy, the temporal-interval carrier, rpm-rti:isDistributedAs, plus (duplicated, full) hasResult, dct:spatial, schema:width/height, dct:hasPart, dct:isPartOf, RawCaptureSet, acd:PhotographicDocumentation, RTIModel. Corresponds to CQ group G."@en ;
+  rdfs:label "Rupe Magna RTI — Publication module"@en ;
+  owl:versionInfo "1.5" .
+
+
+###############################################################################
+# NATIVE
+###############################################################################
+
+dcat:Dataset
+  a owl:Class ;
+  rdfs:label "Dataset"@en ;
+  rdfs:comment "One RTI acquisition session. URI pattern rpm-rti:data-{sessionID}."@en .
+
+dcat:DatasetSeries
+  a owl:Class ;
+  rdfs:label "Dataset Series"@en ;
+  rdfs:comment "Groups all RTI datasets for one rock art figure. URI pattern rpm-rti:series-{figureID}. 11 series (F01–F11)."@en .
+
+dcat:Distribution
+  a owl:Class ;
+  rdfs:label "Distribution"@en ;
+  rdfs:comment "A concrete file set: JPEG export (-jpg, 48 files), RAF raw (-raw, 48 files), or RTI output (-ptm/-hsh/-bilinear, 1 file). URI pattern rpm-rti:dist-{sessionID}-{type}."@en .
+
+dcat:distribution
+  a owl:ObjectProperty ;
+  rdfs:domain dcat:Dataset ;
+  rdfs:range  dcat:Distribution ;
+  rdfs:label "distribution"@en .
+
+dcat:mediaType
+  a owl:ObjectProperty ;
+  rdfs:domain dcat:Distribution ;
+  rdfs:range  dcat:DatasetSeries ;
+  rdfs:label "mediaType"@en .
+
+dcat:inSeries
+  a owl:ObjectProperty ;
+  rdfs:domain dcat:Dataset ;
+  rdfs:range  dcat:DatasetSeries ;
+  rdfs:label "in series"@en .
+
+dcat:seriesMember
+  a owl:ObjectProperty ;
+  rdfs:domain dcat:DatasetSeries ;
+  rdfs:range  dcat:Dataset ;
+  rdfs:label "series member"@en .
+
+prov:wasGeneratedBy
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( dcat:Dataset dcat:Distribution ) ] ;
+  rdfs:range  crm:E7_Activity ;
+  rdfs:label "was generated by"@en ;
+
+  rdfs:comment "PROV-O bridge: links a Dataset/Distribution to the crm:E7_Activity (rpm-rti:RTISurvey, an acquisition D2, or an RTIFitting/RAWDevelopment D10) that produced it. Kept as a single borrowed PROV-O term rather than adopting the whole PROV-O vocabulary, since the Process Module already covers activity provenance natively via crmdig:L10_had_input/L11_had_output."@en .
+
+schema:numberOfItems
+  a owl:DatatypeProperty ;
+  rdfs:domain dcat:Distribution ;
+  rdfs:range  xsd:integer ;
+  rdfs:label "number of items"@en ;
+  rdfs:comment "48 for JPEG and RAF distributions; 1 for PTM distributions (validated in SHACL)."@en .
+
+tiapit:TimeInterval
+  a owl:Class ;
+  rdfs:subClassOf chs:TemporalScope, crm:E52_Time-Span ;
+  rdfs:label "Time Interval"@en ;
+  rdfs:comment "Survey temporal scope. Also ⊑ crm:E52_Time-Span so it doubles as the CHAD-AP-style time-span carrier for process activities."@en .
+
+tiapit:startTime
+  a owl:DatatypeProperty ;
+  rdfs:domain tiapit:TimeInterval ;
+  rdfs:range  xsd:date ;
+  rdfs:label "start time"@en ;
+  rdfs:subPropertyOf crmdig:L31_has_starting_date-time .
+
+tiapit:endTime
+  a owl:DatatypeProperty ;
+  rdfs:domain tiapit:TimeInterval ;
+  rdfs:range  xsd:date ;
+  rdfs:label "end time"@en ;
+  rdfs:subPropertyOf crmdig:L32_has_ending_date-time .
+
+rpm-rti:isDistributedAs
+  a owl:ObjectProperty ;
+  rdfs:domain crmdig:D9_Data_Object ;
+  rdfs:range  dcat:Distribution ;
+  rdfs:label "is distributed as"@en ;
+  rdfs:comment "Links a process-level data object to the concrete dcat:Distribution that publishes it."@en .
+
+
+###############################################################################
+# DUPLICATED (full) — bridge classes/properties Group G participates in.
+###############################################################################
+
+# Also declared, verbatim, in 04-observation-and-photo-documentation.ttl (domain
+# co-owned there).
+chs:hasResult
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( chs:Observation chs:ObservationCollection ) ] ;
+  rdfs:range  [ a owl:Class ; owl:unionOf ( chs:Result dcat:Dataset ) ] ;
+  rdfs:label "has result"@en ;
+  rdfs:comment "An Observation yields ONE chs:Result / acd:PhotographicDocumentation: the RAF raw capture. (The JPEG is the output of rpm-rti:RAWDevelopment, chained via L10/L11 — see Process Module.) An ObservationCollection yields the session dcat:Dataset."@en ;
+  rdfs:subPropertyOf crmdig:L11_had_output .
+
+# Also declared, verbatim, in 01-survey.ttl (range owned there).
+dct:spatial
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( dcat:Dataset dcat:Distribution ) ] ;
+  rdfs:range  arco:ArchaeologicalProperty ;
+  rdfs:label "spatial"@en ;
+  rdfs:comment "Links a Dataset or Distribution to the site it was captured at (rpm-rti:site-rupe-magna)."@en .
+
+# Also declared, verbatim, in 05-digitization-process.ttl (RTIModel half of domain,
+# structural home there).
+schema:width
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( rpm-rti:RTIModel dcat:Distribution ) ] ;
+  rdfs:range  xsd:integer ;
+  rdfs:label "width (px)"@en ;
+  rdfs:comment "Horizontal pixel dimension of the relightable RTI output raster. Unit implicitly rpm-rti:unit-pixel."@en .
+
+schema:height
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( rpm-rti:RTIModel dcat:Distribution ) ] ;
+  rdfs:range  xsd:integer ;
+  rdfs:label "height (px)"@en ;
+  rdfs:comment "Vertical pixel dimension of the relightable RTI output raster. Unit implicitly rpm-rti:unit-pixel."@en .
+
+# Also declared, verbatim, in 03-equipment-and-raw-capture.ttl (domain owned
+# there) and 05-digitization-process.ttl.
+dct:hasPart
+  a owl:ObjectProperty ;
+  rdfs:domain dcat:Dataset ;
+  rdfs:range  rpm-rti:RawCaptureSet ;
+  rdfs:label "has part"@en ;
+  rdfs:comment "Dataset → its raw capture set (= the ObservationCollection). Replaces the former acd:PhotographicRecording, which duplicated this node."@en .
+
+# Also declared, verbatim, in 04-observation-and-photo-documentation.ttl (range owned
+# there) and 05-digitization-process.ttl.
+dct:isPartOf
+  a owl:ObjectProperty ;
+  rdfs:domain acd:PhotographicDocumentation ;
+  rdfs:range  dcat:Distribution ;
+  rdfs:label "is part of"@en ;
+  rdfs:comment "Links each photograph to its distribution (JPEG → -jpg, RAF → -raw)."@en .
+
+# Also declared, verbatim, in 03-equipment-and-raw-capture.ttl (domain owned
+# there) and 05-digitization-process.ttl.
+rpm-rti:RawCaptureSet
+  a owl:Class ;
+  rdfs:subClassOf chs:ObservationCollection, crmdig:D9_Data_Object ;
+  rdfs:label "Raw Capture Set"@en ;
+  rdfs:comment "The 48-image RAW multi-light set. It IS the chs:ObservationCollection of the session, co-typed as a single composite crmdig:D9_Data_Object, and is the crmdig:L11_had_output of the D2 acquisition. Reachable from the acquisition by either chs:hasObservationCollection or crmdig:L11_had_output. Individual RAF frames are the chs:hasMember Observations' results (acd:PhotographicDocumentation). Corresponds to the -raw dcat:Distribution."@en .
+
+# Also declared, verbatim, in 04-observation-and-photo-documentation.ttl (structural
+# home — both domain and range are that module's own classes). Added here so
+# the published chain is complete on its own: Dataset -[hasPart]-> RawCaptureSet
+# (= ObservationCollection) -[hasMember]-> Observation, rather than leaving
+# RawCaptureSet's ObservationCollection side dangling with no visible members.
+chs:hasMember
+  a owl:ObjectProperty ;
+  owl:inverseOf chs:isMember;
+  rdfs:domain chs:ObservationCollection ;
+  rdfs:range  chs:Observation ;
+  rdfs:label "has member"@en .
+
+chs:inMember
+  a owl:ObjectProperty ;
+  owl:inverseOf chs:hasMember;
+  rdfs:domain chs:Observation ;
+  rdfs:range  chs:ObservationCollection ;
+  rdfs:label "is member"@en .
+
+# Also declared, verbatim, in 04-observation-and-photo-documentation.ttl (domain owned
+# there), 03-equipment-and-raw-capture.ttl (stub only), 05-digitization-process.ttl.
+acd:PhotographicDocumentation
+  a owl:Class ;
+  rdfs:subClassOf chs:Result, crmdig:D9_Data_Object, crm:E36_Visual_Item ;
+  rdfs:label "Photographic Documentation"@en ;
+  rdfs:comment "A single photograph file. URI patterns rpm-rti:photo-{basename}-jpg (JPEG) and rpm-rti:photo-{basename}-raw (RAF). Carries dct:created, dct:format, add:digitalFileName, add:hasCaption, its distribution (dct:isPartOf) and its per-image measurement collection. Fixed-value/cardinality constraints in SHACL."@en .
+
+add:digitalFileName  a owl:ObjectProperty ;
+    rdfs:domain acd:PhotographicDocumentation;
+    rdfs:range xsd:string ;
+    rdfs:label "Digital File Name"@en ;
+    rdfs:comment "The digital file name of a Photographic Documenetation"@en .
+
+add:hasCaption  a owl:ObjectProperty ;
+    rdfs:domain acd:PhotographicDocumentation;
+    rdfs:range xsd:string ;
+    rdfs:label "Caption"@en ;
+    rdfs:comment "The caption of a Photographic Documenetation"@en .
+
+# Also declared, verbatim, in 05-digitization-process.ttl (structural home).
+rpm-rti:RTIModel
+  a owl:Class ;
+  rdfs:subClassOf crmdig:D9_Data_Object ;
+  rdfs:label "RTI Model"@en ;
+  rdfs:comment "The relightable reflectance model (PTM / HSH). Corresponds to the -ptm/-hsh dcat:Distribution. Distinct from rpm-rti:RTIRendering, which is a snapshot rendered from the model."@en .
+
+
+###############################################################################
+# LIGHTWEIGHT STUBS — foreign classes referenced above.
+###############################################################################
+
+chs:Observation a owl:Class ; rdfs:label "Observation (single LED exposure)"@en .  # full definition: 04-observation-and-photo-documentation.ttl
+chs:ObservationCollection a owl:Class ; rdfs:label "Observation Collection"@en .   # full definition: 03-equipment-and-raw-capture.ttl
+chs:Result a owl:Class ; rdfs:label "Result"@en .                                  # full definition: 04-observation-and-photo-documentation.ttl
+arco:ArchaeologicalProperty a owl:Class ; rdfs:label "Archaeological Property"@en . # full definition: 01-survey.ttl
+
+# --- end 06-dcat-publication.ttl -------------------------------------------------------

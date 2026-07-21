@@ -1,0 +1,38 @@
+# CQ8 — Which acquisition parameters (exposure time, ISO, aperture, focal length)
+#        characterised a specific photographic acquisition cycle within a survey?
+#
+# Primarily relevant to UC1 (RTI photographic survey, Rupe Magna).
+# Session-level parameters are add:Measurement instances grouped by the
+# chs:EquipmentConfiguration (which IS an add:MeasurementCollection).
+#
+# Expected result: config label + parameter type + value + unit
+# Test dataset:    data/examples/
+# Ontology:        rupemagna-rti 1.4 (CHS-ODP profile) + ArCo a-dd / MU modules
+#
+# v1.4 notes:
+#  - the numeric value property is muapit:value (MU namespace), NOT add:value.
+#  - add:hasMeasurement / add:measurementType are the a-dd properties (same URIs, add: prefix).
+#  - EquipmentConfiguration groups the 4 exposure measurements directly via add:hasMeasurement.
+#    (Per-image file-size/width/height measurements hang off the photograph's own
+#    add:hasMeasurementCollection instead.)
+
+PREFIX chs:   <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX add:    <https://w3id.org/arco/ontology/denotative-description/>
+PREFIX muapit: <https://w3id.org/italia/onto/MU/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?configLabel ?paramTypeLabel ?paramValue ?unitLabel
+WHERE {
+    ?config a chs:EquipmentConfiguration ;
+            rdfs:label          ?configLabel ;
+            add:hasMeasurement  ?measurement .
+    ?measurement add:measurementType ?paramType ;
+                 muapit:value        ?paramValue .
+    ?paramType rdfs:label ?paramTypeLabel .
+
+    OPTIONAL {
+        ?measurement muapit:hasMeasurementUnit ?unit .
+        ?unit        rdfs:label                ?unitLabel .
+    }
+}
+ORDER BY ?configLabel ?paramTypeLabel

@@ -1,0 +1,34 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix acore:     <https://w3id.org/arco/ontology/core/> .
+@prefix roapit:    <https://w3id.org/italia/onto/RO/> .
+@prefix rpm-rti:   <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  Aligned to rupemagna-rti-1.4.ttl. Changes vs the generated version:
+#   - roapit: rebound to the OntoPiA IRI https://w3id.org/italia/onto/RO/ (was ont/ro/roapit.owl#).
+#   - path roapit:isRoleOf -> acore:hasAgent (v1.4 models the agent link this way; isRoleOf
+#     is not in the ontology). Value uses the flat rpm-rti: IRI.
+#   - roapit:withRole value is a roapit:Role INDIVIDUAL, not the string "Photographer"
+#     (v1.4: withRole range = roapit:Role). Generalised to any roapit:Role so the shape
+#     also covers analyst roles on processing activities.
+
+rpm-shape:AgentRoleShape
+    a sh:NodeShape ;
+    sh:targetClass acore:AgentRole ;
+    rdfs:comment "Reified agent-role link. hasAgent -> the (single) operator; withRole -> a roapit:Role individual." ;
+
+    sh:property [
+        sh:path acore:hasAgent ;
+        sh:hasValue rpm-rti:agent-huseyin-erdogan ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An AgentRole must have acore:hasAgent rpm-rti:agent-huseyin-erdogan." ] ;
+
+    sh:property [
+        sh:path roapit:withRole ;
+        sh:class roapit:Role ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An AgentRole must carry exactly one roapit:withRole pointing to a roapit:Role individual (e.g. rpm-rti:role-photographer)." ] .

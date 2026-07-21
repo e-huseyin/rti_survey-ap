@@ -1,0 +1,40 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcat:      <http://www.w3.org/ns/dcat#> .
+@prefix dct:       <http://purl.org/dc/terms/> .
+@prefix schema:    <https://schema.org/> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  New in iter5. Documented since the first pass in
+#  tests/shapes/constraints_definition.md ("schema:numberOfItems ... conditional
+#  sh:hasValue per distribution type") but never previously encoded as a shape —
+#  no dcat__Distribution shape existed in iter2, iter3's shacl_from_onto, or the
+#  iter3 claude_proposal set. dct:format is the discriminator actually present
+#  on every dcat:Distribution individual in the KG.
+
+rpm-shape:DistributionShape
+    a sh:NodeShape ;
+    sh:targetClass dcat:Distribution ;
+    rdfs:comment "A concrete file set: JPEG export / RAF raw (48 files each) or PTM/HSH RTI output (1 file)." ;
+
+    sh:property [
+        sh:path dct:format ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A distribution must have exactly one dct:format string." ] ;
+
+    sh:property [
+        sh:path schema:numberOfItems ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A distribution must have exactly one schema:numberOfItems." ] ;
+
+    sh:or (
+        [ sh:property [ sh:path dct:format ; sh:in ( "image/jpeg" "image/x-fujifilm-raf" ) ] ;
+          sh:property [ sh:path schema:numberOfItems ; sh:hasValue 48 ] ]
+        [ sh:property [ sh:path dct:format ; sh:hasValue "image/x-ptm" ] ;
+          sh:property [ sh:path schema:numberOfItems ; sh:hasValue 1 ] ]
+    ) .

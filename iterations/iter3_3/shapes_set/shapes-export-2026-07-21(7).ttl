@@ -1,0 +1,654 @@
+@prefix acd: <https://w3id.org/arco/ontology/context-description/> .
+@prefix acore: <https://w3id.org/arco/ontology/core/> .
+@prefix add: <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix arco: <https://w3id.org/arco/ontology/arco/> .
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl/#> .
+@prefix cis: <http://dati.beniculturali.it/cis/#> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/CRMdig/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix muapit: <https://w3id.org/italia/onto/MU/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix roapit: <https://w3id.org/italia/onto/RO/> .
+@prefix rpm-rti: <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix tiapit: <https://w3id.org/italia/onto/TI/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cis:CulturalInstituteOrSiteShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:name "Cultural Institute or Site"@en ;
+    sh:property [ sh:class acore:Location ;
+            sh:name "has location"@en ;
+            sh:path acore:hasLocation ] ;
+    sh:targetClass cis:CulturalInstituteOrSite .
+
+dct:createdShape a sh:PropertyShape ;
+    sh:path dct:created .
+
+dct:creatorShape a sh:PropertyShape ;
+    sh:path dct:creator .
+
+dct:descriptionShape a sh:PropertyShape ;
+    sh:path dct:description .
+
+dct:formatShape a sh:PropertyShape ;
+    sh:description "MIME type string: \"image/jpeg\", \"image/x-fujifilm-raf\", \"image/x-ptm\"."@en ;
+    sh:path dct:format .
+
+dct:identifierShape a sh:PropertyShape ;
+    sh:description "Human-readable local ID. On dcat:Dataset: session code (e.g. \"RTI-09\"); on arco:ArchaeologicalProperty: figure code (e.g. \"F01\")."@en ;
+    sh:path dct:identifier .
+
+dct:issuedShape a sh:PropertyShape ;
+    sh:path dct:issued .
+
+dct:licenseShape a sh:PropertyShape ;
+    sh:path dct:license .
+
+dct:rightsShape a sh:PropertyShape ;
+    sh:path dct:rights .
+
+dct:titleShape a sh:PropertyShape ;
+    sh:path dct:title .
+
+crm:E52_Time-SpanShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:name "Time-Span"@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:name "end of the end"@en ;
+            sh:path crm:P82b_end_of_the_end ],
+        [ sh:datatype xsd:dateTime ;
+            sh:name "begin of the begin"@en ;
+            sh:path crm:P82a_begin_of_the_begin ] ;
+    sh:targetClass crm:E52_Time-Span .
+
+crm:E7_ActivityShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:name "Activity"@en ;
+    sh:property [ sh:class acore:AgentRole ;
+            sh:description "Links any activity to a reified AgentRole. Domain broadened from the survey to crm:E7_Activity so the acquisition (D2) and the RAW-development / RTI-fitting executions (D10) can each carry their role: rpm-rti:role-{id}-photographer / -analyst. crm:P14_carried_out_by remains available as the un-reified shortcut."@en ;
+            sh:name "has agent role"@en ;
+            sh:path acore:hasAgentRole ] ;
+    sh:targetClass crm:E7_Activity .
+
+crm:P14_carried_out_byShape a sh:PropertyShape ;
+    sh:class crm:E39_Actor ;
+    sh:name "carried out by"@en ;
+    sh:path crm:P14_carried_out_by .
+
+crm:P2_has_typeShape a sh:PropertyShape ;
+    sh:class crm:E55_Type ;
+    sh:name "has type"@en ;
+    sh:path crm:P2_has_type .
+
+crm:P32_used_general_techniqueShape a sh:PropertyShape ;
+    sh:class crm:E55_Type ;
+    sh:description "Activity → E55 technique type. Complements chs:useMethod (⊑ P33 → E29 procedure); P32 gives the CHAD-AP-style E55 typing."@en ;
+    sh:name "used general technique"@en ;
+    sh:path crm:P32_used_general_technique .
+
+crm:P4_has_time-spanShape a sh:PropertyShape ;
+    sh:class crm:E52_Time-Span ;
+    sh:name "has time-span"@en ;
+    sh:path crm:P4_has_time-span .
+
+crmdig:D10_Software_ExecutionShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:name "Software Execution"@en ;
+    sh:property [ sh:class crmdig:D9_Data_Object ;
+            sh:name "had output"@en ;
+            sh:path crmdig:L11_had_output ],
+        [ sh:class crmdig:D14_Software ;
+            sh:name "used software or firmware"@en ;
+            sh:path crmdig:L23_used_software_or_firmware ],
+        [ sh:class crmdig:D9_Data_Object ;
+            sh:name "had input"@en ;
+            sh:path crmdig:L10_had_input ] ;
+    sh:targetClass crmdig:D10_Software_Execution .
+
+crmdig:D2_Digitization_ProcessShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:name "Digitization Process"@en ;
+    sh:property [ sh:class crmdig:D8_Digital_Device ;
+            sh:description "Acquisition → hardware used (dome, camera)."@en ;
+            sh:name "used specific object"@en ;
+            sh:path crm:P16_used_specific_object ],
+        [ sh:class arco:ArchaeologicalProperty ;
+            sh:description "Acquisition → the engraved surface it digitises. ArchaeologicalProperty serves as the F5_Item here (both ⊑ crm:E24)."@en ;
+            sh:name "digitized"@en ;
+            sh:path crmdig:L1_digitized ],
+        [ sh:class crmdig:D9_Data_Object ;
+            sh:name "had output"@en ;
+            sh:path crmdig:L11_had_output ] ;
+    sh:targetClass crmdig:D2_Digitization_Process .
+
+crmdig:D9_Data_ObjectShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:name "Data Object"@en ;
+    sh:property [ sh:class dcat:Distribution ;
+            sh:description "Links a process-level data object to the concrete dcat:Distribution that publishes it."@en ;
+            sh:name "is distributed as"@en ;
+            sh:path rpm-rti:isDistributedAs ],
+        [ sh:class crmdig:D9_Data_Object ;
+            sh:description "Shortcut over L11i∘L10. Yields RTIModel derivedFrom DevelopedImageSet derivedFrom RawCaptureSet by inference."@en ;
+            sh:name "derived from"@en ;
+            sh:path rpm-rti:derivedFrom ],
+        [ sh:name "was output of"@en ;
+            sh:path crmdig:L11i_was_output_of ] ;
+    sh:targetClass crmdig:D9_Data_Object .
+
+chs:CulturalHeritageProjectShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A research initiative documenting cultural properties through structured survey activities."@en ;
+    sh:name "Cultural Heritage Project"@en ;
+    sh:property [ sh:class chs:TemporalScope ;
+            sh:name "temporal scope"@en ;
+            sh:path chs:hasTemporalScope ],
+        [ sh:class chs:SpaceProjectScope ;
+            sh:name "spatial scope"@en ;
+            sh:path chs:hasSpaceScope ],
+        [ sh:class chs:CulturalHeritageSurvey ;
+            sh:name "has survey"@en ;
+            sh:path chs:hasSurvey ] ;
+    sh:targetClass chs:CulturalHeritageProject .
+
+chs:CulturalHeritageSurveyShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A structured investigation carried out on one or more cultural properties by a defined method within a temporal scope."@en ;
+    sh:name "Cultural Heritage Survey"@en ;
+    sh:property [ sh:class chs:CulturalHeritageProject ;
+            sh:name "is survey of"@en ;
+            sh:path chs:isSurveyOf ],
+        [ sh:class arco:ArchaeologicalProperty ;
+            sh:name "is survey on"@en ;
+            sh:path acd:isSurveyOn ],
+        [ sh:class chs:ObservationCollection ;
+            sh:name "has observation collection"@en ;
+            sh:path chs:hasObservationCollection ],
+        [ sh:class chs:TemporalScope ;
+            sh:name "temporal scope"@en ;
+            sh:path chs:hasTemporalScope ],
+        [ sh:class chs:EquipmentConfiguration ;
+            sh:description "Associates a survey with the equipment configuration used during acquisition."@en ;
+            sh:name "uses equipment configuration"@en ;
+            sh:path chs:usesEquipmentConfiguration ],
+        [ sh:class chs:SpaceProjectScope ;
+            sh:name "spatial scope"@en ;
+            sh:path chs:hasSpaceScope ],
+        [ sh:class chs:Method ;
+            sh:name "uses method"@en ;
+            sh:path chs:useMethod ],
+        [ sh:class acore:Location ;
+            sh:name "has location"@en ;
+            sh:path acore:hasLocation ] ;
+    sh:targetClass chs:CulturalHeritageSurvey .
+
+chs:EquipmentConfigurationShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Hardware + camera exposure settings for one RTI session. URI pattern rpm-rti:econf-{sessionID}. Being an add:MeasurementCollection it directly groups the 4 exposure measurements (ISO, aperture, shutter, focal length) via add:hasMeasurement; it links its Hardware via chs:usesEquipment. Cardinalities validated in SHACL."@en ;
+    sh:name "Equipment Configuration"@en ;
+    sh:property [ sh:class chs:Equipment ;
+            sh:name "uses equipment"@en ;
+            sh:path chs:usesEquipment ] ;
+    sh:targetClass chs:EquipmentConfiguration .
+
+chs:EquipmentShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Any technological resource used during a survey (camera, dome, processing software)."@en ;
+    sh:name "Equipment"@en ;
+    sh:property [ sh:description "A web page documenting a piece of equipment or software (homepage, product/tool page). Documentation link — kept as an annotation property, outside the DL logical signature."@en ;
+            sh:name "page"@en ;
+            sh:path foaf:page ],
+        [ sh:class add:MeasurementCollection ;
+            sh:description "Links a photograph — or (since v1.5) a piece of chs:Equipment — to the collection grouping its technical measurements. On a photograph: per-image measurements (file size, width, height). On Equipment: physical measurements of the device (e.g. the dome diameter, via rpm-rti:mtype-physical-diameter + rpm-rti:unit-millimetre). Domain WIDENED in v1.5 from acd:PhotographicDocumentation to (acd:PhotographicDocumentation ⊔ chs:Equipment): a widening, so all pre-v1.5 usage stays valid. (Session-level exposure measurements are still carried by chs:EquipmentConfiguration, which is itself an add:MeasurementCollection.)"@en ;
+            sh:name "has measurement collection"@en ;
+            sh:path add:hasMeasurementCollection ] ;
+    sh:targetClass chs:Equipment .
+
+chs:ObservationCollectionShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "The 48 Observations of one RTI session. URI pattern rpm-rti:ocoll-{sessionID}. Cardinality validated in SHACL. In the Process Module this sits UNDER the rpm-rti:RawCaptureSet as acquisition paradata (per-LED light geometry), not on the process spine."@en ;
+    sh:name "Observation Collection"@en ;
+    sh:property [ sh:class chs:Observation ;
+            sh:name "has member"@en ;
+            sh:path chs:hasMember ],
+        [ sh:description "An Observation yields ONE chs:Result / acd:PhotographicDocumentation: the RAF raw capture. (The JPEG is the output of rpm-rti:RAWDevelopment, chained via L10/L11 — see Process Module.) An ObservationCollection yields the session dcat:Dataset."@en ;
+            sh:name "has result"@en ;
+            sh:or ( [ sh:class chs:Result ] [ sh:class dcat:Dataset ] ) ;
+            sh:path chs:hasResult ] ;
+    sh:targetClass chs:ObservationCollection .
+
+chs:ObservationShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "One camera exposure under a single LED. URI pattern rpm-rti:obs-{basename}. Yields ONE Result: the RAF raw capture (the JPEG is a downstream derivative produced by rpm-rti:RAWDevelopment, not a sibling result of the observation)."@en ;
+    sh:name "Observation (single LED exposure)"@en ;
+    sh:property [ sh:description "An Observation yields ONE chs:Result / acd:PhotographicDocumentation: the RAF raw capture. (The JPEG is the output of rpm-rti:RAWDevelopment, chained via L10/L11 — see Process Module.) An ObservationCollection yields the session dcat:Dataset."@en ;
+            sh:name "has result"@en ;
+            sh:or ( [ sh:class chs:Result ] [ sh:class dcat:Dataset ] ) ;
+            sh:path chs:hasResult ],
+        [ sh:class arco:ArchaeologicalProperty ;
+            sh:description "Links each Observation to the rock art figure it documents. Valid because arco:ArchaeologicalProperty is a subclass of chs:FeatureOfInterest."@en ;
+            sh:name "has feature of interest"@en ;
+            sh:path chs:hasFeatureOfInterest ] ;
+    sh:targetClass chs:Observation .
+
+chs:SoftwareShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A computational tool used for acquisition or processing (e.g. Darktable, RelightLab, RTIBuilder)."@en ;
+    sh:name "Software"@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "Release/version string of a software tool (e.g. \"2026.03\"). Reproducibility-critical: pins which build produced a derivative. Value kept as a string (calendar/semver forms vary)."@en ;
+            sh:name "version"@en ;
+            sh:path schema:version ] ;
+    sh:targetClass chs:Software .
+
+geosparql:GeometryShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A GeoSPARQL geometry (point, line or polygon) serialised as a WKT literal. Complements the scalar geo:lat / geo:long / geo:alt for cases needing an extent rather than a single coordinate."@en ;
+    sh:name "Geometry"@en ;
+    sh:property [ sh:datatype geosparql:wktLiteral ;
+            sh:name "as WKT"@en ;
+            sh:path geosparql:asWKT ] ;
+    sh:targetClass geosparql:Geometry .
+
+skos:closeMatchShape a sh:PropertyShape ;
+    sh:path skos:closeMatch .
+
+skos:exactMatchShape a sh:PropertyShape ;
+    sh:path skos:exactMatch .
+
+skos:notationShape a sh:PropertyShape ;
+    sh:path skos:notation .
+
+dcat:DatasetSeriesShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Groups all RTI datasets for one rock art figure. URI pattern rpm-rti:series-{figureID}. 11 series (F01–F11)."@en ;
+    sh:name "Dataset Series"@en ;
+    sh:property [ sh:class dcat:Dataset ;
+            sh:name "series member"@en ;
+            sh:path dcat:seriesMember ] ;
+    sh:targetClass dcat:DatasetSeries .
+
+dcat:DatasetShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "One RTI acquisition session. URI pattern rpm-rti:data-{sessionID}."@en ;
+    sh:name "Dataset"@en ;
+    sh:property [ sh:class dcat:DatasetSeries ;
+            sh:name "in series"@en ;
+            sh:path dcat:inSeries ],
+        [ sh:class rpm-rti:RawCaptureSet ;
+            sh:description "Dataset → its raw capture set (= the ObservationCollection). Replaces the former acd:PhotographicRecording, which duplicated this node."@en ;
+            sh:name "has part"@en ;
+            sh:path dct:hasPart ],
+        [ sh:class dcat:Distribution ;
+            sh:name "distribution"@en ;
+            sh:path dcat:distribution ] ;
+    sh:targetClass dcat:Dataset .
+
+dcat:DistributionShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A concrete file set: JPEG export (-jpg, 48 files), RAF raw (-raw, 48 files), or RTI output (-ptm/-hsh/-bilinear, 1 file). URI pattern rpm-rti:dist-{sessionID}-{type}."@en ;
+    sh:name "Distribution"@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:description "48 for JPEG and RAF distributions; 1 for PTM distributions (validated in SHACL)."@en ;
+            sh:name "number of items"@en ;
+            sh:path schema:numberOfItems ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Vertical pixel dimension of the relightable RTI output raster. Unit implicitly rpm-rti:unit-pixel."@en ;
+            sh:name "height (px)"@en ;
+            sh:path schema:height ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Horizontal pixel dimension of the relightable RTI output raster. Unit implicitly rpm-rti:unit-pixel."@en ;
+            sh:name "width (px)"@en ;
+            sh:path schema:width ] ;
+    sh:targetClass dcat:Distribution .
+
+foaf:PersonShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "One shared individual: rpm-rti:agent-huseyin-erdogan (foaf:Person + acore:Agent)."@en ;
+    sh:name "Person"@en ;
+    sh:property [ sh:description "Links a person to their ORCID URI."@en ;
+            sh:name "identifier"@en ;
+            sh:path schema:identifier ] ;
+    sh:targetClass foaf:Person .
+
+foaf:mboxShape a sh:PropertyShape ;
+    sh:path foaf:mbox .
+
+foaf:nameShape a sh:PropertyShape ;
+    sh:path foaf:name .
+
+schema:addressCountryShape a sh:PropertyShape ;
+    sh:path schema:addressCountry .
+
+schema:addressLocalityShape a sh:PropertyShape ;
+    sh:path schema:addressLocality .
+
+schema:addressRegionShape a sh:PropertyShape ;
+    sh:path schema:addressRegion .
+
+schema:affiliationShape a sh:PropertyShape ;
+    sh:path schema:affiliation .
+
+schema:brandShape a sh:PropertyShape ;
+    sh:path schema:brand .
+
+schema:jobTitleShape a sh:PropertyShape ;
+    sh:path schema:jobTitle .
+
+schema:modelShape a sh:PropertyShape ;
+    sh:path schema:model .
+
+arco:ArchaeologicalParkShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:name "Archaeological Park"@en ;
+    sh:property [ sh:class cis:CulturalInstituteOrSite ;
+            sh:name "has site"@en ;
+            sh:path cis:hasSite ] ;
+    sh:targetClass arco:ArchaeologicalPark .
+
+arco:ArchaeologicalPropertyShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Used at two levels: (1) the overall site (rpm-rti:site-rupe-magna, also typed arco:ArchaeologicalPark / rpm-rti:RockArtSite); (2) individual rock art figures (rpm-rti:fig-F01–F11, also typed rpm-rti:RockArtFigure). Figures link to the site via arco:isPartOf. In the Process Module a figure serves as the F5_Item digitised by an acquisition (crmdig:L1_digitized). Declared subclass of BOTH chs:CulturalProperty and chs:FeatureOfInterest — the central bridge of this profile."@en ;
+    sh:name "Archaeological Property"@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:name "longitude"@en ;
+            sh:path geo1:long ],
+        [ sh:class acore:Location ;
+            sh:name "has location"@en ;
+            sh:path acore:hasLocation ],
+        [ sh:class chs:SpaceProjectScope ;
+            sh:name "spatial scope"@en ;
+            sh:path chs:hasSpaceScope ],
+        [ sh:datatype xsd:decimal ;
+            sh:name "altitude"@en ;
+            sh:path geo1:alt ],
+        [ sh:class geosparql:Geometry ;
+            sh:name "has geometry"@en ;
+            sh:path geosparql:hasGeometry ],
+        [ sh:datatype xsd:decimal ;
+            sh:name "latitude"@en ;
+            sh:path geo1:lat ],
+        [ sh:class arco:ArchaeologicalPark ;
+            sh:description "Links each rock art figure (rpm-rti:fig-F01–F11) to the site (rpm-rti:site-rupe-magna)."@en ;
+            sh:name "is part of"@en ;
+            sh:path arco:isPartOf ] ;
+    sh:targetClass arco:ArchaeologicalProperty .
+
+acd:PhotographicDocumentationShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A single photograph file. URI patterns rpm-rti:photo-{basename}-jpg (JPEG) and rpm-rti:photo-{basename}-raw (RAF). Carries dct:created, dct:format, add:digitalFileName, add:hasCaption, its distribution (dct:isPartOf) and its per-image measurement collection. Fixed-value/cardinality constraints in SHACL."@en ;
+    sh:name "Photographic Documentation"@en ;
+    sh:property [ sh:class add:MeasurementCollection ;
+            sh:description "Links a photograph — or (since v1.5) a piece of chs:Equipment — to the collection grouping its technical measurements. On a photograph: per-image measurements (file size, width, height). On Equipment: physical measurements of the device (e.g. the dome diameter, via rpm-rti:mtype-physical-diameter + rpm-rti:unit-millimetre). Domain WIDENED in v1.5 from acd:PhotographicDocumentation to (acd:PhotographicDocumentation ⊔ chs:Equipment): a widening, so all pre-v1.5 usage stays valid. (Session-level exposure measurements are still carried by chs:EquipmentConfiguration, which is itself an add:MeasurementCollection.)"@en ;
+            sh:name "has measurement collection"@en ;
+            sh:path add:hasMeasurementCollection ],
+        [ sh:class dcat:Distribution ;
+            sh:description "Links each photograph to its distribution (JPEG → -jpg, RAF → -raw)."@en ;
+            sh:name "is part of"@en ;
+            sh:path dct:isPartOf ] ;
+    sh:targetClass acd:PhotographicDocumentation .
+
+acore:AgentRoleShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Reified agent–role link for a survey. URI pattern rpm-rti:role-{sessionID}-photographer. acore:hasAgent → the person; roapit:withRole → a roapit:Role individual (e.g. rpm-rti:role-photographer, a rpm-rti:PhotographerRole)."@en ;
+    sh:name "Agent Role"@en ;
+    sh:property [ sh:class roapit:Role ;
+            sh:description "Links the AgentRole to the role individual it confers (e.g. rpm-rti:role-photographer)."@en ;
+            sh:name "with role"@en ;
+            sh:path roapit:withRole ],
+        [ sh:class foaf:Person ;
+            sh:description "Links the AgentRole to the person who plays it (rpm-rti:agent-huseyin-erdogan)."@en ;
+            sh:name "has agent"@en ;
+            sh:path acore:hasAgent ] ;
+    sh:targetClass acore:AgentRole .
+
+add:MeasurementCollectionShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Session-level: groups the 4 camera-exposure measurements (ISO, aperture, shutter, focal length) — this is the role played by chs:EquipmentConfiguration. Image-level: groups 3 measurements for JPEG (file size, width, height) or 2 for RAF (width, height)."@en ;
+    sh:name "Measurement Collection"@en ;
+    sh:property [ sh:class add:Measurement ;
+            sh:name "has measurement"@en ;
+            sh:path add:hasMeasurement ] ;
+    sh:targetClass add:MeasurementCollection .
+
+add:MeasurementShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "One quantitative measurement with type, unit and value. URI pattern rpm-rti:meas-{sessionID}-{type} (session-level) or rpm-rti:meas-{basename}-{format}-{type} (image-level). Value datatype validated in SHACL."@en ;
+    sh:name "Measurement"@en ;
+    sh:property [ sh:class add:MeasurementType ;
+            sh:name "measurement type"@en ;
+            sh:path add:measurementType ],
+        [ sh:class muapit:MeasurementUnit ;
+            sh:name "has measurement unit"@en ;
+            sh:path muapit:hasMeasurementUnit ],
+        [ sh:description "Numeric value. xsd:integer for ISO, file-size, image-width, image-height; xsd:decimal for aperture, exposure-time, focal-length. Datatype enforced in SHACL."@en ;
+            sh:name "value"@en ;
+            sh:path muapit:value ] ;
+    sh:targetClass add:Measurement .
+
+add:digitalFileNameShape a sh:PropertyShape ;
+    sh:path add:digitalFileName .
+
+add:hasCaptionShape a sh:PropertyShape ;
+    sh:path add:hasCaption .
+
+tiapit:TimeIntervalShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Survey temporal scope. Also ⊑ crm:E52_Time-Span so it doubles as the CHAD-AP-style time-span carrier for process activities."@en ;
+    sh:name "Time Interval"@en ;
+    sh:property [ sh:datatype xsd:date ;
+            sh:name "end time"@en ;
+            sh:path tiapit:endTime ],
+        [ sh:datatype xsd:date ;
+            sh:name "start time"@en ;
+            sh:path tiapit:startTime ] ;
+    sh:targetClass tiapit:TimeInterval .
+
+rpm-rti:RTIModelShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "The relightable reflectance model (PTM / HSH). Corresponds to the -ptm/-hsh dcat:Distribution. Distinct from rpm-rti:RTIRendering, which is a snapshot rendered from the model."@en ;
+    sh:name "RTI Model"@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:description "Horizontal pixel dimension of the relightable RTI output raster. Unit implicitly rpm-rti:unit-pixel."@en ;
+            sh:name "width (px)"@en ;
+            sh:path schema:width ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Vertical pixel dimension of the relightable RTI output raster. Unit implicitly rpm-rti:unit-pixel."@en ;
+            sh:name "height (px)"@en ;
+            sh:path schema:height ] ;
+    sh:targetClass rpm-rti:RTIModel .
+
+rpm-rti:depictsShape a sh:PropertyShape ;
+    sh:name "depicts"@en ;
+    sh:path rpm-rti:depicts .
+
+rpm-rti:usedDeviceShape a sh:PropertyShape ;
+    sh:name "used device"@en ;
+    sh:path rpm-rti:usedDevice .
+
+rpm-rti:usedSoftwareShape a sh:PropertyShape ;
+    sh:name "used software"@en ;
+    sh:path rpm-rti:usedSoftware .
+
+rpm-shape:AgentRoleShape a sh:NodeShape ;
+    rdfs:comment "Reified agent-role link. hasAgent -> the (single) operator; withRole -> a roapit:Role individual." ;
+    sh:property [ sh:hasValue rpm-rti:agent-huseyin-erdogan ;
+            sh:maxCount 1 ;
+            sh:message "An AgentRole must have acore:hasAgent rpm-rti:agent-huseyin-erdogan." ;
+            sh:minCount 1 ;
+            sh:path acore:hasAgent ],
+        [ sh:class roapit:Role ;
+            sh:maxCount 1 ;
+            sh:message "An AgentRole must carry exactly one roapit:withRole pointing to a roapit:Role individual (e.g. rpm-rti:role-photographer)." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path roapit:withRole ] ;
+    sh:targetClass acore:AgentRole .
+
+rpm-shape:CulturalHeritageSurveyShape a sh:NodeShape ;
+    rdfs:comment "One RTI photographic survey session." ;
+    sh:property [ sh:message "A survey must use exactly one chs:EquipmentConfiguration." ;
+            sh:path chs:usesEquipmentConfiguration ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class chs:EquipmentConfiguration ] ],
+        [ sh:message "A survey must have exactly one chs:ObservationCollection." ;
+            sh:path chs:hasObservationCollection ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class chs:ObservationCollection ] ],
+        [ sh:class arco:ArchaeologicalProperty ;
+            sh:message "A survey must be a survey of at least two arco:ArchaeologicalProperty instances (the figure and the site)." ;
+            sh:minCount 2 ;
+            sh:path acd:isSurveyOn ],
+        [ sh:hasValue rpm-rti:site-rupe-magna ;
+            sh:message "A survey must be a survey of the site rpm-rti:site-rupe-magna." ;
+            sh:path acd:isSurveyOn ],
+        [ sh:message "A survey must have exactly one acore:AgentRole." ;
+            sh:path acore:hasAgentRole ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class acore:AgentRole ] ] ;
+    sh:targetClass chs:CulturalHeritageSurvey .
+
+rpm-shape:DatasetShape a sh:NodeShape ;
+    rdfs:comment "One RTI acquisition-session dataset." ;
+    sh:property [ sh:class dcat:Distribution ;
+            sh:message "A dataset must have at least two dcat:Distribution (JPEG + RAF; PTM optional)." ;
+            sh:minCount 2 ;
+            sh:path dcat:distribution ],
+        [ sh:hasValue rpm-rti:agent-huseyin-erdogan ;
+            sh:message "A dataset must have dct:creator rpm-rti:agent-huseyin-erdogan." ;
+            sh:minCount 1 ;
+            sh:path dct:creator ],
+        [ sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
+            sh:message "A dataset must have dct:license CC BY 4.0." ;
+            sh:minCount 1 ;
+            sh:path dct:license ] ;
+    sh:targetClass dcat:Dataset .
+
+rpm-shape:EquipmentConfigurationShape a sh:NodeShape ;
+    rdfs:comment "Hardware + the 4 camera-exposure settings for one RTI session." ;
+    sh:property [ sh:hasValue rpm-rti:equip-rti-dome ;
+            sh:message "An EquipmentConfiguration must use the RTI dome rpm-rti:equip-rti-dome." ;
+            sh:path chs:usesEquipment ],
+        [ sh:message "Exactly one ISO measurement required." ;
+            sh:path add:hasMeasurement ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:property [ sh:hasValue rpm-rti:mtype-iso ;
+                            sh:path add:measurementType ] ] ;
+            sh:qualifiedValueShapesDisjoint true ],
+        [ sh:message "Exactly one f-number measurement required." ;
+            sh:path add:hasMeasurement ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:property [ sh:hasValue rpm-rti:mtype-f-number ;
+                            sh:path add:measurementType ] ] ;
+            sh:qualifiedValueShapesDisjoint true ],
+        [ sh:message "Exactly one exposure-time measurement required." ;
+            sh:path add:hasMeasurement ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:property [ sh:hasValue rpm-rti:mtype-exposure-time ;
+                            sh:path add:measurementType ] ] ;
+            sh:qualifiedValueShapesDisjoint true ],
+        [ sh:hasValue rpm-rti:equip-fujifilm-xs20 ;
+            sh:message "An EquipmentConfiguration must use the camera rpm-rti:equip-fujifilm-xs20." ;
+            sh:path chs:usesEquipment ],
+        [ sh:message "Exactly one focal-length measurement required." ;
+            sh:path add:hasMeasurement ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:property [ sh:hasValue rpm-rti:mtype-focal-length ;
+                            sh:path add:measurementType ] ] ;
+            sh:qualifiedValueShapesDisjoint true ],
+        [ sh:class chs:Hardware ;
+            sh:maxCount 2 ;
+            sh:message "An EquipmentConfiguration uses exactly two chs:Hardware items (dome + camera)." ;
+            sh:minCount 2 ;
+            sh:path chs:usesEquipment ],
+        [ sh:class add:Measurement ;
+            sh:maxCount 4 ;
+            sh:minCount 4 ;
+            sh:node [ sh:property [ sh:in ( rpm-rti:mtype-iso rpm-rti:mtype-f-number rpm-rti:mtype-exposure-time rpm-rti:mtype-focal-length ) ;
+                            sh:message "Only ISO, f-number, exposure-time and focal-length may hang off an EquipmentConfiguration." ;
+                            sh:path add:measurementType ] ] ;
+            sh:path add:hasMeasurement ] ;
+    sh:targetClass chs:EquipmentConfiguration .
+
+rpm-shape:MeasurementShape a sh:NodeShape ;
+    rdfs:comment "One quantitative measurement (type + unit + value)." ;
+    sh:or ( [ sh:property [ sh:datatype xsd:integer ;
+                        sh:path muapit:value ],
+                    [ sh:in ( rpm-rti:mtype-iso rpm-rti:mtype-file-size rpm-rti:mtype-image-width rpm-rti:mtype-image-height ) ;
+                        sh:path add:measurementType ] ] [ sh:property [ sh:in ( rpm-rti:mtype-f-number rpm-rti:mtype-exposure-time rpm-rti:mtype-focal-length ) ;
+                        sh:path add:measurementType ],
+                    [ sh:datatype xsd:decimal ;
+                        sh:path muapit:value ] ] ) ;
+    sh:property [ sh:message "A measurement must have exactly one add:MeasurementType." ;
+            sh:path add:measurementType ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class add:MeasurementType ] ],
+        [ sh:message "A measurement must have exactly one muapit:MeasurementUnit." ;
+            sh:path muapit:hasMeasurementUnit ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class muapit:MeasurementUnit ] ],
+        [ sh:maxCount 1 ;
+            sh:message "A measurement must have exactly one muapit:value." ;
+            sh:minCount 1 ;
+            sh:path muapit:value ] ;
+    sh:targetClass add:Measurement .
+
+rpm-shape:ObservationCollectionShape a sh:NodeShape ;
+    rdfs:comment "Holds the 48 observations of one RTI session." ;
+    sh:property [ sh:message "An ObservationCollection must have exactly 48 chs:Observation members." ;
+            sh:path chs:hasMember ;
+            sh:qualifiedMaxCount 48 ;
+            sh:qualifiedMinCount 48 ;
+            sh:qualifiedValueShape [ sh:class chs:Observation ] ] ;
+    sh:targetClass chs:ObservationCollection .
+
+rpm-shape:ObservationShape a sh:NodeShape ;
+    rdfs:comment "One LED-position camera exposure." ;
+    sh:property [ sh:message "An Observation must have exactly one arco:ArchaeologicalProperty feature of interest." ;
+            sh:path chs:hasFeatureOfInterest ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class arco:ArchaeologicalProperty ] ],
+        [ sh:message "An Observation must have exactly one acd:PhotographicDocumentation result (the RAF raw capture)." ;
+            sh:path chs:hasResult ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class acd:PhotographicDocumentation ] ] ;
+    sh:targetClass chs:Observation .
+
+rpm-shape:PhotographicDocumentationShape a sh:NodeShape ;
+    rdfs:comment "A single photograph file (JPEG export or RAF raw)." ;
+    sh:property [ sh:message "A photograph must be part of exactly one dcat:Distribution." ;
+            sh:path dct:isPartOf ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dcat:Distribution ] ],
+        [ sh:hasValue rpm-rti:agent-huseyin-erdogan ;
+            sh:message "A photograph must have dct:creator rpm-rti:agent-huseyin-erdogan." ;
+            sh:minCount 1 ;
+            sh:path dct:creator ],
+        [ sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
+            sh:message "A photograph must have dct:rights CC BY 4.0." ;
+            sh:minCount 1 ;
+            sh:path dct:rights ] ;
+    sh:targetClass acd:PhotographicDocumentation .
+

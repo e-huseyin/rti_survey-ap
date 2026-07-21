@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Merge the 7 modules/*.ttl files into a standalone rupemagna-rti-1_5.2-global.ttl.
+"""Merge the 7 modules/*.ttl files into a standalone rupemagna-rti-1_6-global.ttl.
 
-Recombination path for the "modular" version of rupemagna-rti-1_5.2.ttl:
+Recombination path for the "modular" version of rupemagna-rti-1_6.ttl:
 loads every module, drops the per-module owl:Ontology bookkeeping triples
 (module IRIs, their owl:imports, versionIRI, title, description — metadata
 about the split itself, not part of the original ontology's content), and
@@ -15,7 +15,7 @@ those modules deliberately don't import each other) are real, deliberate
 duplication — since RDF graphs are triple SETS, parsing the same triple from
 two files is a no-op, so this merge naturally deduplicates all of that back
 down. The result should be triple-set-equivalent to the original monolithic
-rupemagna-rti-1_5.2.ttl.
+rupemagna-rti-1_6.ttl.
 
 Usage:
     python build_global.py
@@ -26,7 +26,7 @@ import rdflib
 
 HERE = pathlib.Path(__file__).parent
 MODULES_DIR = HERE / "modules"
-OUTPUT = HERE / "rupemagna-rti-1_5.2-global.ttl"
+OUTPUT = HERE / "rupemagna-rti-1_6-global.ttl"
 
 MODULE_FILES = [
     "00-core.ttl",

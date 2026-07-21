@@ -51,7 +51,7 @@
 # 04-observation-and-photo-documentation.ttl. This is the ONLY module every other base
 # module imports. It imports nothing itself.
 #
-# Part of the modular decomposition of rupemagna-rti-1_5.2.ttl — see
+# Part of the modular decomposition of rupemagna-rti-1_6.ttl — see
 # ../README.md for the full module map, the import graph, and how this
 # recombines (via owl:imports transitivity, and via the build_global.py merge
 # script) into the single global ontology file.
@@ -61,7 +61,7 @@ rpm-mod:core
   a owl:Ontology ;
   owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
   dct:title "Rupe Magna RTI — Core module"@en ;
-  dct:description "Shared foundation module: ontology header metadata, Dublin-Core-as-annotation-property declarations, the small set of CIDOC-CRM / CRMdig top-level class stubs, and the generic Measurement pattern — all reused across 3+ of the other rupemagna-rti-1_5.2 modules. Imported by every other base module; imports nothing."@en ;
+  dct:description "Shared foundation module: ontology header metadata, Dublin-Core-as-annotation-property declarations, the small set of CIDOC-CRM / CRMdig top-level class stubs, and the generic Measurement pattern — all reused across 3+ of the other rupemagna-rti-1_6 modules. Imported by every other base module; imports nothing."@en ;
   rdfs:label "Rupe Magna RTI — Core module"@en ;
   owl:versionInfo "1.5" .
 

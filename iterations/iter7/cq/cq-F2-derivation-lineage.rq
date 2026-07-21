@@ -1,0 +1,25 @@
+# CQ-F2 — From which raw capture set is a given RTI model derived
+#         (transitively)? ⚙
+#
+# Exercises §3's property-chain inference directly: rpm-rti:derivedFrom should
+# chain RTIModel -> DevelopedImageSet -> RawCaptureSet. If the reasoner (or
+# materialisation) is off, this returns nothing — which is itself the test that
+# the chain axiom is doing work.
+#
+# Reasoner-free variant: replace rpm-rti:derivedFrom+ with the explicit walk
+# (crmdig:L11i_was_output_of/crmdig:L10_had_input)+
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?modelLabel ?ancestorLabel ?ancestorType
+WHERE {
+  ?model a rpm-rti:RTIModel ; rdfs:label ?modelLabel ;
+         rpm-rti:derivedFrom+ ?ancestor .
+  ?ancestor rdfs:label ?ancestorLabel ; a ?ancestorType .
+  FILTER (?ancestorType IN (rpm-rti:DevelopedImageSet, rpm-rti:RawCaptureSet))
+}
+ORDER BY ?modelLabel ?ancestorLabel

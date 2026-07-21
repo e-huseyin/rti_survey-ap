@@ -1,0 +1,33 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix acd:       <https://w3id.org/arco/ontology/context-description/> .
+@prefix dcat:      <http://www.w3.org/ns/dcat#> .
+@prefix dct:       <http://purl.org/dc/terms/> .
+@prefix rpm-rti:   <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  Aligned to rupemagna-rti-1.4.ttl. Changes: a-cd:->acd:, rm-agent:/rm-shape: -> rpm-rti:/rpm-shape:.
+
+rpm-shape:PhotographicDocumentationShape
+    a sh:NodeShape ;
+    sh:targetClass acd:PhotographicDocumentation ;
+    rdfs:comment "A single photograph file (JPEG export or RAF raw)." ;
+
+    sh:property [
+        sh:path dct:isPartOf ;
+        sh:qualifiedValueShape [ sh:class dcat:Distribution ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A photograph must be part of exactly one dcat:Distribution." ] ;
+
+    sh:property [
+        sh:path dct:creator ;
+        sh:hasValue rpm-rti:agent-huseyin-erdogan ;
+        sh:minCount 1 ;
+        sh:message "A photograph must have dct:creator rpm-rti:agent-huseyin-erdogan." ] ;
+
+    sh:property [
+        sh:path dct:rights ;
+        sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
+        sh:minCount 1 ;
+        sh:message "A photograph must have dct:rights CC BY 4.0." ] .

@@ -1,0 +1,192 @@
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix geo:       <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix exif:   <http://www.w3.org/2003/12/exif/ns#> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix dul:    <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+
+@prefix arco:   <https://w3id.org/arco/ontology/arco/> .
+@prefix acd:    <https://w3id.org/arco/ontology/context-description/> .
+@prefix add:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix acore:  <https://w3id.org/arco/ontology/core/> .
+@prefix muapit: <https://w3id.org/italia/onto/MU/> .
+@prefix roapit: <https://w3id.org/italia/onto/RO/> .
+@prefix tiapit: <https://w3id.org/italia/onto/TI/> .
+@prefix cis:    <http://dati.beniculturali.it/cis/#> .
+
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmsci:  <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix crmarch: <http://www.cidoc-crm.org/extensions/CRMarchaeo/> .
+@prefix crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/> .
+@prefix aat:     <http://vocab.getty.edu/aat/> .
+
+@prefix rpm-rti: <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-mod: <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/> .
+
+
+###############################################################################
+# MODULE: AGENT-ROLE  (Group C — Reified agents & role classes; CQ-C1/C2)
+#
+# Instantiates: the CIDOC-CRM PC14 (Carried Out By) reified n-ary relation
+# pattern, profiled via ArCo's acore:AgentRole and ROAPIT's Role vocabulary.
+#
+# Declares owl:imports 00-core.ttl, resolved via ../catalog-v001.xml (Protégé/
+# OWL2Graffoo) so the shared CIDOC-CRM stubs this module's own axioms
+# terminate in (crm:E7_Activity, E55_Type, E39_Actor,
+# crmdig:D2_Digitization_Process, D10_Software_Execution) come from 00-core.ttl
+# and are no longer duplicated here.
+#
+# Still carries full duplicates of chs:CulturalHeritageSurvey /
+# rpm-rti:RTISurvey (also in 01-survey.ttl / 05-digitization-process.ttl) — the concrete
+# Survey/Digitization-Process classes that acore:hasAgentRole's
+# crm:E7_Activity domain actually resolves to for this profile — all
+# SIBLING-module duplicates, unaffected by the catalog fix (no import between
+# siblings by design — see ../README.md) — plus lightweight stubs for the
+# remaining foreign classes referenced, and 4 minimal typing stubs for
+# external CIDOC-CRM terms this module's own axioms point to but that were
+# left completely untyped in the original ontology (see the EXTERNAL
+# VOCABULARY STUBS section below — those are genuinely NOT 00-core.ttl content,
+# so the catalog fix doesn't touch them either).
+###############################################################################
+
+rpm-mod:agent-role
+  a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/agent-role/1.5> ;
+  owl:imports <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
+  dct:title "Rupe Magna RTI — Agent/Role module (Group C)"@en ;
+  dct:description "PC14-reified agent-role pattern (acore:AgentRole, hasAgentRole/hasAgent, roapit:withRole/Role), PhotographerRole/AnalystRole, foaf:Person / acore:Agent, plus (duplicated, full) chs:CulturalHeritageSurvey and rpm-rti:RTISurvey — showing concretely what an agent role attaches to (Survey, Digitization Process, Software Execution) — plus minimal owl:Class/owl:ObjectProperty typing stubs for external CRM terms (crm:PC14_carried_out_by, P01i_is_domain_of, P02_has_range, P14.1_in_the_role_of) needed for Graffoo rendering. Corresponds to CQ group C."@en ;
+  rdfs:label "Rupe Magna RTI — Agent/Role module"@en ;
+  owl:versionInfo "1.5" .
+
+
+###############################################################################
+# EXTERNAL VOCABULARY STUBS — CIDOC-CRM terms this module's own axioms
+# subclass/subproperty but that are referenced-not-redeclared everywhere in
+# this ontology (per its header: "profiles... rather than imports"). Without
+# even a bare typing triple, a tool that needs every node explicitly typed to
+# draw it (e.g. OWL2Graffoo) cannot render the edge at all — in particular
+# acore:AgentRole's OWN superclass, crm:PC14_carried_out_by, was completely
+# untyped, which silently dropped the module's most central subsumption arrow.
+# These 4 triples are the only content in this file with no counterpart
+# anywhere in the original monolithic rupemagna-rti-1_5.2.ttl (confirmed: none
+# of these 4 terms are typed there either) — see ../README.md.
+###############################################################################
+
+crm:PC14_carried_out_by     a owl:Class ; rdfs:label "carried out by (property class)"@en .
+crm:P01i_is_domain_of       a owl:ObjectProperty ; rdfs:label "is domain of"@en .
+crm:P02_has_range           a owl:ObjectProperty ; rdfs:label "has range"@en .
+crm:P14.1_in_the_role_of    a owl:ObjectProperty ; rdfs:label "in the role of"@en .
+
+
+###############################################################################
+# NATIVE
+###############################################################################
+
+acore:AgentRole
+  a owl:Class ;
+  rdfs:subClassOf crm:PC14_carried_out_by ;
+  rdfs:label "Agent Role"@en ;
+  rdfs:comment "Reified agent–role link for a survey. URI pattern rpm-rti:role-{sessionID}-photographer. acore:hasAgent → the person; roapit:withRole → a roapit:Role individual (e.g. rpm-rti:role-photographer, a rpm-rti:PhotographerRole)."@en .
+
+
+roapit:Role a owl:Class ;
+  rdfs:subClassOf crm:E55_Type ;
+  rdfs:label "Role"@en .
+
+acore:hasAgentRole
+  a owl:ObjectProperty ;
+  rdfs:domain crm:E7_Activity ;
+  rdfs:range  acore:AgentRole ;
+  rdfs:label "has agent role"@en ;
+  rdfs:comment "Links any activity to a reified AgentRole. Domain broadened from the survey to crm:E7_Activity so the acquisition (D2) and the RAW-development / RTI-fitting executions (D10) can each carry their role: rpm-rti:role-{id}-photographer / -analyst. crm:P14_carried_out_by remains available as the un-reified shortcut."@en ;
+  rdfs:subPropertyOf crm:P01i_is_domain_of .
+
+acore:hasAgent
+  a owl:ObjectProperty ;
+  rdfs:domain acore:AgentRole ;
+  rdfs:range  foaf:Person ;
+  rdfs:label "has agent"@en ;
+  rdfs:comment "Links the AgentRole to the person who plays it (rpm-rti:agent-huseyin-erdogan)."@en ;
+  rdfs:subPropertyOf crm:P02_has_range .
+
+roapit:withRole
+  a owl:ObjectProperty ;
+  rdfs:domain acore:AgentRole ;
+  rdfs:range  roapit:Role ;
+  rdfs:label "with role"@en ;
+  rdfs:comment "Links the AgentRole to the role individual it confers (e.g. rpm-rti:role-photographer)."@en ;
+  rdfs:subPropertyOf crm:P14.1_in_the_role_of .
+
+schema:identifier
+  a owl:ObjectProperty ;
+  rdfs:domain foaf:Person ;
+  rdfs:label "identifier"@en ;
+  rdfs:comment "Links a person to their ORCID URI."@en .
+
+rpm-rti:PhotographerRole
+  a owl:Class ;
+  rdfs:subClassOf roapit:Role ;
+  rdfs:label "Photographer role"@en .
+
+rpm-rti:AnalystRole
+  a owl:Class ;
+  rdfs:subClassOf roapit:Role ;
+  rdfs:label "Analyst role"@en .
+
+foaf:Person
+  a owl:Class ;
+  rdfs:subClassOf acore:Agent ;
+  rdfs:label "Person"@en ;
+  rdfs:comment "One shared individual: rpm-rti:agent-huseyin-erdogan (foaf:Person + acore:Agent)."@en .
+
+acore:Agent
+  a owl:Class ;
+  rdfs:subClassOf crm:E39_Actor ;
+  rdfs:label "Agent"@en ;
+  rdfs:comment "Co-typed with foaf:Person on rpm-rti:agent-huseyin-erdogan — the ArCo-core / CRM-actor side of the same individual, alongside acore:AgentRole's own reified links (acore:hasAgent, roapit:withRole)."@en .
+
+
+
+
+###############################################################################
+# WHAT AGENT ROLE ACTUALLY ATTACHES TO
+# acore:hasAgentRole's domain is the generic crm:E7_Activity (now duplicated
+# locally above, along with D2_Digitization_Process / D10_Software_Execution
+# and their subClassOf edge to it). chs:CulturalHeritageSurvey ("Survey") is
+# NOT a 00-core.ttl stub — it previously appeared in this file only as a bare,
+# edge-less stub, which meant the diagram couldn't show *why* a Survey is
+# eligible to carry a role at all. Promoted to a full duplicate here, together
+# with rpm-rti:RTISurvey — the concrete class (⊑ CulturalHeritageSurvey + D2)
+# that actually carries the agent role in the real KG data (e.g.
+# survey-RTI-03's photographer role) — so this module now shows the complete
+# "what can have an agent role" picture (Survey / Digitization Process /
+# Software Execution, all the way down to AgentRole and Role) on its own,
+# with no dependency on owl:imports resolving.
+###############################################################################
+
+# Also declared, verbatim, in 01-survey.ttl.
+chs:CulturalHeritageSurvey
+  a owl:Class ;
+  rdfs:subClassOf dul:Description, arco:Survey, crm:E7_Activity ;
+  rdfs:label "Cultural Heritage Survey"@en ;
+  rdfs:comment "A structured investigation carried out on one or more cultural properties by a defined method within a temporal scope."@en .
+
+# Also declared, verbatim, in 01-survey.ttl and 05-digitization-process.ttl.
+rpm-rti:RTISurvey
+  a owl:Class ;
+  rdfs:subClassOf chs:CulturalHeritageSurvey, crmdig:D2_Digitization_Process ;
+  rdfs:label "RTI Survey"@en ;
+  rdfs:comment "An RTI acquisition session over a rock art figure. As a crmdig:D2_Digitization_Process it is the Stage-1 acquisition activity: crmdig:L1_digitized → the figure, crmdig:L11_had_output → the rpm-rti:RawCaptureSet, which is also its chs:hasObservationCollection."@en .
+
+
+
+# --- end 02-agent-role.ttl -------------------------------------------------------

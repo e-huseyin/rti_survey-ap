@@ -1,0 +1,22 @@
+# CQ7 — How are post-processed outputs (e.g., interactive images, spectra,
+#        datasets) related to the underlying acquisition or observation activities?
+#
+# Expected result: observation label + result/dataset label + dataset type
+# Test dataset:    data/examples/
+# Ontology:        patterns/chs-odp.owl
+
+PREFIX chs:   <http://ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX dcat:  <http://www.w3.org/ns/dcat#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?observationLabel ?outputLabel ?outputType
+WHERE {
+    ?observation a chs:Observation ;
+                 rdfs:label     ?observationLabel ;
+                 chs:produces   ?output .
+    ?output      rdfs:label     ?outputLabel .
+
+    OPTIONAL { ?output rdf:type ?outputType . }
+}
+ORDER BY ?observationLabel

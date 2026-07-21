@@ -246,7 +246,7 @@ chs:isEquipmentConfigurationOf
   rdfs:range  chs:CulturalHeritageSurvey ;
   rdfs:label "uses equipment"@en .
 
-# FIX (content addition, authorized — see ../../rupemagna-rti-1_5.2.ttl):
+# FIX (content addition, authorized — see ../../rupemagna-rti-1_6.ttl):
 # referenced by chs:EquipmentConfiguration's own rdfs:comment above and used
 # directly in the KG, but never actually declared anywhere until now.
 chs:usesEquipment

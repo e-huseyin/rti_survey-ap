@@ -1,0 +1,36 @@
+# CQ6 — What interpretations or claims are supported by the observations
+#        produced during a survey?
+#
+# !!! NOT COVERED BY rupemagna-rti 1.4 !!!
+# The profile declares chs:Interpretation (⊑ crmsci:S6_Data_Evaluation) but does NOT
+# profile any interpretation→observation link (no chs:basedOn) nor an interpretation→claim
+# link (no chs:supports). RTI acquisition is modelled directly as a survey/digitisation
+# pipeline, not as interpretation (see the comment on acd:PhotoInterpretationRendering).
+#
+# To restore this CQ you must first add to the ontology, e.g.:
+#     rpm-rti:basedOn  a owl:ObjectProperty ;
+#         rdfs:subPropertyOf crmsci:O8_observed ;   # or a suitable S6→S4 link
+#         rdfs:domain chs:Interpretation ; rdfs:range chs:Observation .
+#     rpm-rti:supports a owl:ObjectProperty ;
+#         rdfs:domain chs:Interpretation ; rdfs:range crm:E13_Attribute_Assignment .
+#
+# Best-effort placeholder: enumerate any Interpretation individuals currently present.
+# (Returns empty against the standard v1.4 example data.)
+
+PREFIX chs:  <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?interpretationLabel ?observationLabel
+WHERE {
+    ?interpretation a chs:Interpretation ;
+                    rdfs:label ?interpretationLabel .
+
+    # No profiled link yet — left OPTIONAL so the query does not silently break
+    # once a basedOn-style property is introduced.
+    OPTIONAL {
+        ?interpretation ?basedOn ?observation .
+        ?observation a chs:Observation ;
+                     rdfs:label ?observationLabel .
+    }
+}
+ORDER BY ?interpretationLabel

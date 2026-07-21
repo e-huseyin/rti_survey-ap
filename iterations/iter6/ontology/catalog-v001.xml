@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   OASIS XML catalog, read automatically by Protege/OWL API-based tools
-  when rupemagna-rti-1_5.2-modular.ttl is opened from this directory.
+  when rupemagna-rti-1_6-modular.ttl is opened from this directory.
   Maps the 7 module owl:imports IRIs (abstract versionIRIs, not fetchable
   URLs) to the local files under modules/. See modules/catalog-v001.xml for
   the sibling catalog used when a module is opened standalone.

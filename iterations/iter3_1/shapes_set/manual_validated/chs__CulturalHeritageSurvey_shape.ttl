@@ -1,0 +1,55 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix chs:       <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl/#> .
+@prefix acd:       <https://w3id.org/arco/ontology/context-description/> .
+@prefix acore:     <https://w3id.org/arco/ontology/core/> .
+@prefix arco:      <https://w3id.org/arco/ontology/arco/> .
+@prefix rpm-rti:   <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  Aligned to rupemagna-rti-1.4.ttl. Changes vs the generated version:
+#   - chs: rebound to the ontology namespace (.../culturalheritagesurvey.owl/#, trailing slash;
+#     must match the ontology byte-for-byte).
+#   - survey->figure/site path corrected from chs:isSurveyOf (which is survey->Project in the
+#     ontology) to acd:isSurveyOn (survey->ArchaeologicalProperty).
+#   - core:->acore:, rm-site:/rm-shape: -> rpm-rti:/rpm-shape:.
+#   NOTE: the min-2 + hasValue-site constraints assume the ABox links the survey to BOTH the
+#   figure and the site (rpm-rti:site-rupe-magna is an arco:ArchaeologicalProperty in v1.4).
+#   Relax to minCount 1 if a survey is linked only to its figure.
+
+rpm-shape:CulturalHeritageSurveyShape
+    a sh:NodeShape ;
+    sh:targetClass chs:CulturalHeritageSurvey ;
+    rdfs:comment "One RTI photographic survey session." ;
+
+    sh:property [
+        sh:path chs:usesEquipmentConfiguration ;
+        sh:qualifiedValueShape [ sh:class chs:EquipmentConfiguration ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A survey must use exactly one chs:EquipmentConfiguration." ] ;
+
+    sh:property [
+        sh:path chs:hasObservationCollection ;
+        sh:qualifiedValueShape [ sh:class chs:ObservationCollection ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A survey must have exactly one chs:ObservationCollection." ] ;
+
+    sh:property [
+        sh:path acd:isSurveyOn ;
+        sh:class arco:ArchaeologicalProperty ;
+        sh:minCount 2 ;
+        sh:message "A survey must be a survey of at least two arco:ArchaeologicalProperty instances (the figure and the site)." ] ;
+
+    sh:property [
+        sh:path acd:isSurveyOn ;
+        sh:hasValue rpm-rti:site-rupe-magna ;
+        sh:message "A survey must be a survey of the site rpm-rti:site-rupe-magna." ] ;
+
+    sh:property [
+        sh:path acore:hasAgentRole ;
+        sh:qualifiedValueShape [ sh:class acore:AgentRole ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A survey must have exactly one acore:AgentRole." ] .

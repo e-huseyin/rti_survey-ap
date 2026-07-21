@@ -1,0 +1,22 @@
+# CQ1 — Which survey or investigation activities were performed on a given
+#        cultural property or on a specific feature of interest?
+#
+# Expected result: survey label + target entity label, for each survey
+# Test dataset:    data/examples/
+# Ontology:        ontology/core.owl + patterns/chs-odp.owl
+
+PREFIX chs:  <http://ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?surveyLabel ?targetLabel
+WHERE {
+    ?survey a chs:CulturalHeritageSurvey ;
+            rdfs:label ?surveyLabel .
+
+    { ?survey chs:isSurveyOn ?target . }
+    UNION
+    { ?survey chs:isSurveyOn ?target . ?target a chs:FeatureOfInterest . }
+
+    ?target rdfs:label ?targetLabel .
+}
+ORDER BY ?surveyLabel

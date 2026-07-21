@@ -7,11 +7,11 @@
   the sibling catalog used when a module is opened standalone.
 -->
 <catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
-  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5" uri="modules/core.ttl"/>
-  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/survey/1.5" uri="modules/survey.ttl"/>
-  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/agent-role/1.5" uri="modules/agent-role.ttl"/>
-  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/materials-raw-collection/1.5" uri="modules/materials-raw-collection.ttl"/>
-  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/observation-results-measures/1.5" uri="modules/observation-results-measures.ttl"/>
-  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/process/1.5" uri="modules/process.ttl"/>
-  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/publication/1.5" uri="modules/publication.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5" uri="modules/00-core.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/survey/1.5" uri="modules/01-survey.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/agent-role/1.5" uri="modules/02-agent-role.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/materials-raw-collection/1.5" uri="modules/03-equipment-and-raw-capture.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/observation-results-measures/1.5" uri="modules/04-observation-and-photo-documentation.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/process/1.5" uri="modules/05-digitization-process.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/publication/1.5" uri="modules/06-dcat-publication.ttl"/>
 </catalog>

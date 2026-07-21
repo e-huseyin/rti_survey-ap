@@ -91,7 +91,7 @@ chs:hasMember
   rdfs:range  chs:Observation ;
   rdfs:label "has member"@en .
 
-# FIX (rename, authorized — see ../../rupemagna-rti-1_5.2.ttl): was
+# FIX (rename, authorized — see ../../rupemagna-rti-1_6.ttl): was
 # chs:inMember, whose own owl:inverseOf target above didn't even match this
 # URI. Renamed to chs:isMemberOf to match the real KG data.
 chs:isMemberOf
@@ -206,7 +206,7 @@ acd:PhotographicDocumentation
   rdfs:label "Photographic Documentation"@en ;
   rdfs:comment "A single photograph file. URI patterns rpm-rti:photo-{basename}-jpg (JPEG) and rpm-rti:photo-{basename}-raw (RAF). Carries dct:created, dct:format, acd:digitalFileName, acd:hasCaption, its distribution (dct:isPartOf) and its per-image measurement collection. Fixed-value/cardinality constraints in SHACL."@en .
 
-# FIX (rename, authorized — see ../../../rupemagna-rti-1_5.2.ttl): was
+# FIX (rename, authorized — see ../../../rupemagna-rti-1_6.ttl): was
 # add:digitalFileName/add:hasCaption, matching neither the real KG data nor
 # the acd:PhotographicDocumentation domain's own namespace.
 acd:digitalFileName  a owl:ObjectProperty ;

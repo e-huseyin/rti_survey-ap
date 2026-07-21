@@ -1,12 +1,12 @@
-# rupemagna-rti-1_5.2 — Modular decomposition
+# rupemagna-rti-1_6 — Modular decomposition
 
 Two equivalent forms of the same ontology now exist side by side:
 
 | Form | File(s) |
 |---|---|
-| **Global** (unchanged, single file) | [`../../rupemagna-rti-1_5.2.ttl`](../../rupemagna-rti-1_5.2.ttl) — the original monolithic ontology, untouched |
-| **Global, rebuilt from modules** | [`../rupemagna-rti-1_5.2-global.ttl`](../rupemagna-rti-1_5.2-global.ttl) — produced by `build_global.py`; **proven graph-isomorphic** to the original (see Verification below) |
-| **Modular** | [`../rupemagna-rti-1_5.2-modular.ttl`](../rupemagna-rti-1_5.2-modular.ttl) (entry point) + the 7 files in this directory |
+| **Global** (unchanged, single file) | [`../../rupemagna-rti-1_6.ttl`](../../rupemagna-rti-1_6.ttl) — the original monolithic ontology, untouched |
+| **Global, rebuilt from modules** | [`../rupemagna-rti-1_6-global.ttl`](../rupemagna-rti-1_6-global.ttl) — produced by `build_global.py`; **proven graph-isomorphic** to the original (see Verification below) |
+| **Modular** | [`../rupemagna-rti-1_6-modular.ttl`](../rupemagna-rti-1_6-modular.ttl) (entry point) + the 7 files in this directory |
 
 Two OASIS XML catalogs ([`catalog-v001.xml`](catalog-v001.xml) here, [`../catalog-v001.xml`](../catalog-v001.xml) at the ontology root) map every module's abstract `owl:imports` versionIRI to the local sibling file, so Protégé/OWL2Graffoo (or any OWL-API tool) resolves `owl:imports 00-core.ttl` automatically instead of needing it duplicated by hand — see "Why 7 base modules" below.
 
@@ -270,7 +270,7 @@ external terms, plus the one authorized domain addition), verified to change
 neither CQ nor SHACL results (see Verification below). **If you want
 `crm:P14_carried_out_by`'s domain fix to be permanent rather than specific to
 this modular split, it should also be added to the canonical
-`../../rupemagna-rti-1_5.2.ttl` — not yet done, since that's a decision about
+`../../rupemagna-rti-1_6.ttl` — not yet done, since that's a decision about
 the source of truth, not the reorganization.**
 
 ### Full category-2 audit (2026-07-20)
@@ -279,7 +279,7 @@ The prediction above — that untyped-everywhere external CRM/DUL/CRMsci terms
 would recur in the remaining modules — was confirmed by a systematic
 KG-vs-ontology consistency check
 ([`../../validation/ontology-analysis-2026-07-20.md`](../../validation/ontology-analysis-2026-07-20.md),
-run against the rebuilt `rupemagna-rti-1_5.2-global.ttl` + the Rupe Magna KG).
+run against the rebuilt `rupemagna-rti-1_6-global.ttl` + the Rupe Magna KG).
 Category 1 was already fixed everywhere; category 2 is now fixed everywhere
 too, with the same minimal-stub treatment (type + label only, no invented
 domain/range), each duplicated into every sibling module whose own axioms
@@ -309,7 +309,7 @@ reference it:
 
 Same rule as before applies to the canonical file: these are typing-only
 stubs with no semantic content, kept modular-split-local (not added to
-`../../rupemagna-rti-1_5.2.ttl`) per the same project decision as
+`../../rupemagna-rti-1_6.ttl`) per the same project decision as
 `crm:P14_carried_out_by`'s domain fix above.
 
 The same 2026-07-20 audit also caught a real drift bug, not a category-2 gap:
@@ -324,7 +324,7 @@ again (0 mismatches).
 ### Two further authorized content additions (user-requested, 2026-07-20)
 
 Unlike the typing-only stubs above, these two are genuine new axioms, added
-**to both `01-survey.ttl` and the canonical `../../rupemagna-rti-1_5.2.ttl`**
+**to both `01-survey.ttl` and the canonical `../../rupemagna-rti-1_6.ttl`**
 (same treatment as `crm:P14_carried_out_by`'s domain fix, not the
 modular-split-local treatment used for pure typing stubs):
 
@@ -377,7 +377,7 @@ range-only in `01-survey.ttl`). **Superseded below** — domain was added on
 follow-up user request. `dct:creator`'s range reuses `crm:E39_Actor`, already
 stubbed in `00-core.ttl` for `02-agent-role.ttl`'s `acore:Agent ⊑ crm:E39_Actor`,
 rather than adding a redundant new stub. Applied identically to `00-core.ttl`
-and the canonical `../../rupemagna-rti-1_5.2.ttl` (a real semantic upgrade,
+and the canonical `../../rupemagna-rti-1_6.ttl` (a real semantic upgrade,
 not a modular-split-local typing stub). SHACL shape `sh:path`s referencing
 these terms (`shapes_set/shapes-export-2026-07-19(1).ttl`,
 `shapes_set/manual_validated/*.ttl`) are unaffected — SHACL paths are plain
@@ -484,9 +484,9 @@ CQs traverse `crm:E7_Activity`/CRMdig top-level classes that live there.
 
 ## Verification
 
-**1. Graph isomorphism vs. the original.** `rupemagna-rti-1_5.2-global.ttl`
+**1. Graph isomorphism vs. the original.** `rupemagna-rti-1_6-global.ttl`
 (built from the 7 modules) was compared against the original
-`rupemagna-rti-1_5.2.ttl` with `rdflib.compare.to_isomorphic()` — the standard
+`rupemagna-rti-1_6.ttl` with `rdflib.compare.to_isomorphic()` — the standard
 way to compare RDF graphs correctly under blank-node relabeling. Result as of
 the 2026-07-20 full category-2 audit, the two RockArtFigure/RockArtSite
 axioms, the Dublin Core re-typing, and the domain-declaring follow-up (all
@@ -536,7 +536,7 @@ comment, not a regression from this change).
 ## Build
 
 ```bash
-python build_global.py                  # regenerates rupemagna-rti-1_5.2-global.ttl from modules/*.ttl
+python build_global.py                  # regenerates rupemagna-rti-1_6-global.ttl from modules/*.ttl
 python build_graffoo_modules.py         # regenerates graffoo/<module>_core.ttl (00-core.ttl merged into each domain module, for standalone Graffoo diagramming — no catalog needed)
 python check_duplication_consistency.py --check   # verifies sibling-to-sibling duplicates haven't drifted
 python cq_module_traceability.py --check           # verifies every CQ still matches at least one module
@@ -548,18 +548,22 @@ python cq_module_traceability.py --check           # verifies every CQ still mat
 opened file's own axioms — it won't traverse `owl:imports` even with
 `catalog-v001.xml` present. Open `graffoo/<module>_core.ttl` (not the plain
 `modules/<module>.ttl`) to get a complete diagram including `00-core.ttl`'s
-shared classes. Existing exports: [`graffoo/AgentModule.png`](graffoo/AgentModule.png)
-(→ `02-agent-role.ttl`), [`graffoo/SurveyModule.png`](graffoo/SurveyModule.png)
-(→ `01-survey.ttl`), [`graffoo/RawDataModule.png`](graffoo/RawDataModule.png)
-(→ `03-equipment-and-raw-capture.ttl`, presumed — not scripted, filename
-predates the 2026-07-20 rename and wasn't renamed to match, see note below).
-The other 3 (`04-observation-and-photo-documentation`, `05-digitization-process`,
-`06-dcat-publication`) plus a composed whole-ontology diagram are not yet
-exported — manual Protégé/OWL2Graffoo work, not scriptable.
+shared classes. All 6 domain modules now have an exported diagram, named
+`graffoo/<NN-module>_module.png` to match the `.ttl`/`_core.ttl` naming:
+[`01-survey_module.png`](graffoo/01-survey_module.png),
+[`02-agent-role_module.png`](graffoo/02-agent-role_module.png),
+[`03-equipment-and-raw-capture_module.png`](graffoo/03-equipment-and-raw-capture_module.png),
+[`04-observation-and-photo-documentation_module.png`](graffoo/04-observation-and-photo-documentation_module.png),
+[`05-digitization-process_module.png`](graffoo/05-digitization-process_module.png),
+[`06-dcat-publication_module.png`](graffoo/06-dcat-publication_module.png).
+A composed whole-ontology diagram is not yet exported — manual
+Protégé/OWL2Graffoo work, not scriptable.
 
 **Note on PNG/module-name drift**: the `graffoo/*.png` files are manually
 exported (by Protégé/OWL2Graffoo, apparently live-watching this directory —
 they were observed auto-regenerating during the 2026-07-20 session that
 renamed the modules) and are NOT kept in sync with module renames by any
-script. If the modules get renamed again, these PNGs' names/content may lag
-until someone re-exports them by hand.
+script. The 2026-07-21 normalization pass brought all 6 filenames in line
+with the `NN-<name>_module.png` pattern by hand; if the modules get renamed
+again, these PNGs' names/content may again lag until someone re-exports or
+renames them.

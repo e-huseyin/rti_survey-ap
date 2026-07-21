@@ -1,0 +1,38 @@
+# CQ-C1 — Which agent carried out each activity, in which typed role?
+#
+# Exercises §7: acore:hasAgentRole now sits on crm:E7_Activity (not just the
+# survey), acore:hasAgent replaces roapit:isRoleOf, and roapit:withRole points
+# at a roapit:Role class (PhotographerRole/AnalystRole) rather than a string
+# literal. Supersedes old CQ4.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# FIX (2026-07-19): AgentRole->Agent joined via acore:hasAgent, a property with
+# 0 uses in the KG. The KG reuses acore:hasAgentRole for both survey->AgentRole
+# and AgentRole->Agent (acore:hasAgent is declared but never asserted). Verified
+# with rdflib: was 0 rows, now returns 1 (survey-RTI-03, Hüseyin Erdoğan,
+# Photographer).
+#
+# KG-completeness note (verified 2026-07-19): only rpm-rti:survey-RTI-03 has a
+# populated Survey layer with an agent-role assignment in the current iter4 KG
+# — the other 23 sessions have no survey-level acore:hasAgentRole triples at
+# all. So 1 row is the correct, complete answer for this KG, not a partial one.
+
+PREFIX crm:     <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX acore:   <https://w3id.org/arco/ontology/core/>
+PREFIX roapit:  <https://w3id.org/italia/onto/RO/>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?activityLabel ?agentName ?roleLabel ?roleClass
+WHERE {
+  ?activity a crm:E7_Activity ; rdfs:label ?activityLabel ;
+            acore:hasAgentRole ?ar .
+  ?ar acore:hasAgentRole ?agent ; roapit:withRole ?role .
+  ?agent foaf:name ?agentName .
+  ?role  rdfs:label ?roleLabel ; a ?roleClass .
+  FILTER (?roleClass IN (rpm-rti:PhotographerRole, rpm-rti:AnalystRole))
+}
+ORDER BY ?activityLabel ?agentName

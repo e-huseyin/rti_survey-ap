@@ -1,0 +1,324 @@
+@prefix a-cd: <https://w3id.org/arco/ontology/context-description/> .
+@prefix a-dd: <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix arco: <https://w3id.org/arco/ontology/arco/> .
+@prefix chs: <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix core: <https://w3id.org/arco/ontology/core/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix muapit: <http://www.ontologydesignpatterns.org/ont/dul/muapit.owl#> .
+@prefix roapit: <http://www.ontologydesignpatterns.org/ont/ro/roapit.owl#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix tiapit: <http://www.ontologydesignpatterns.org/ont/ti/tiapit.owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:creatorShape a sh:PropertyShape ;
+    sh:class foaf:Person ;
+    sh:description "Always rm-agent:huseyin-erdogan. Applied to dcat:Dataset, dcat:DatasetSeries, chs:CulturalHeritageProject, and a-cd:PhotographicDocumentation."@en ;
+    sh:name "creator"@en ;
+    sh:path dcterms:creator .
+
+dcterms:descriptionShape a sh:PropertyShape ;
+    sh:path dcterms:description .
+
+dcterms:formatShape a sh:PropertyShape ;
+    sh:description "MIME type string: \"image/jpeg\", \"image/x-fujifilm-raf\", \"image/x-ptm\"."@en ;
+    sh:name "format"@en ;
+    sh:path dcterms:format .
+
+dcterms:identifierShape a sh:PropertyShape ;
+    sh:description "Human-readable local ID. On dcat:Dataset: session code (e.g. \"RTI-09\"). On arco:ArchaeologicalProperty: figure code (e.g. \"F01\")."@en ;
+    sh:name "identifier"@en ;
+    sh:path dcterms:identifier .
+
+dcterms:licenseShape a sh:PropertyShape ;
+    sh:description "Always https://creativecommons.org/licenses/by/4.0/ (CC BY 4.0)."@en ;
+    sh:name "license"@en ;
+    sh:path dcterms:license .
+
+dcterms:rightsShape a sh:PropertyShape ;
+    sh:description "Applied to PhotographicDocumentation. Always CC BY 4.0."@en ;
+    sh:name "rights"@en ;
+    sh:path dcterms:rights .
+
+dcterms:titleShape a sh:PropertyShape ;
+    sh:path dcterms:title .
+
+chs:CulturalHeritageProjectShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "The top-level research project. One instance: rm-project:rupe-magna-rti, grouping all 40 RTI acquisition sessions at Rupe Magna via chs:hasSurvey."@en ;
+    sh:name "Cultural Heritage Project"@en ;
+    sh:property [ sh:class chs:CulturalHeritageSurvey ;
+            sh:description "Links the Rupe Magna RTI project (rm-project:rupe-magna-rti) to each of the 40 RTI acquisition sessions."@en ;
+            sh:name "has survey"@en ;
+            sh:path chs:hasSurvey ] ;
+    sh:targetClass chs:CulturalHeritageProject .
+
+chs:CulturalHeritageSurveyShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "One RTI photographic survey session. URI pattern: rm-survey:{sessionID}. Carries tiapit:startTime / tiapit:endTime (xsd:date), links to EquipmentConfiguration, ObservationCollection, AgentRole, and both the target figure and the site via chs:isSurveyOn."@en ;
+    sh:name "Cultural Heritage Survey (RTI)"@en ;
+    sh:property [ sh:class chs:EquipmentConfiguration ;
+            sh:description "Links the RTI survey to the EquipmentConfiguration recording the RTI dome, camera body, and exposure settings for that session."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "uses equipment configuration"@en ;
+            sh:path chs:usesEquipmentConfiguration ],
+        [ sh:class chs:ObservationCollection ;
+            sh:description "Each RTI session produces exactly one ObservationCollection of 48 Observations — one per LED position (6 elevation tiers × 8 azimuth positions)."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "has observation collection"@en ;
+            sh:path chs:hasObservationCollection ],
+        [ sh:datatype xsd:date ;
+            sh:description "Start date of the RTI acquisition session (xsd:date)."@en ;
+            sh:name "start time"@en ;
+            sh:path tiapit:startTime ],
+        [ sh:datatype xsd:date ;
+            sh:description "End date of the RTI acquisition session (xsd:date)."@en ;
+            sh:name "end time"@en ;
+            sh:path tiapit:endTime ],
+        [ sh:class arco:ArchaeologicalProperty ;
+            sh:description "Links the RTI survey to its archaeological subject. Each survey targets exactly two ArchaeologicalProperty instances: the specific rock art figure (rm-fig:FXX) and the overall site (rm-site:rupe-magna)."@en ;
+            sh:minCount 2 ;
+            sh:name "is survey on"@en ;
+            sh:path chs:isSurveyOn ],
+        [ sh:class core:AgentRole ;
+            sh:description "Links each survey to the AgentRole describing the photographer. Each session has exactly one AgentRole with roapit:withRole \"Photographer\"."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "has agent role"@en ;
+            sh:path core:hasAgentRole ] ;
+    sh:targetClass chs:CulturalHeritageSurvey .
+
+chs:EquipmentConfigurationShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Records hardware and camera exposure settings for one RTI session. URI pattern: rm-econf:{sessionID}. Two Hardware items (dome + camera) and one MeasurementCollection grouping ISO, aperture, shutter speed, focal length."@en ;
+    sh:name "Equipment Configuration"@en ;
+    sh:property [ sh:class a-dd:MeasurementCollection ;
+            sh:description "Used on EquipmentConfiguration (groups 4 camera exposure measurements) and on PhotographicDocumentation (groups per-image technical measurements)."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "has measurement collection"@en ;
+            sh:path a-dd:hasMeasurementCollection ],
+        [ sh:class chs:Hardware ;
+            sh:description "Each EquipmentConfiguration references exactly two Hardware items: the custom RTI dome (rm-equip:rti-dome) and the Fujifilm X-S20 camera body (rm-equip:fujifilm-xs20)."@en ;
+            sh:maxCount 2 ;
+            sh:minCount 2 ;
+            sh:name "uses equipment"@en ;
+            sh:path chs:usesEquipment ] ;
+    sh:targetClass chs:EquipmentConfiguration .
+
+chs:ObservationCollectionShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Contains exactly 48 Observations for one RTI session. URI pattern: rm-ocoll:{sessionID}."@en ;
+    sh:name "Observation Collection"@en ;
+    sh:property [ sh:class chs:Observation ;
+            sh:description "Links an ObservationCollection to its 48 constituent Observations."@en ;
+            sh:maxCount 48 ;
+            sh:minCount 48 ;
+            sh:name "has member"@en ;
+            sh:path chs:hasMember ] ;
+    sh:targetClass chs:ObservationCollection .
+
+chs:ObservationShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "One camera exposure under a single LED. URI pattern: rm-obs:{basename}. Two Results: processed JPEG export and RAF raw file."@en ;
+    sh:name "Observation (single LED exposure)"@en ;
+    sh:property [ sh:class a-cd:PhotographicDocumentation ;
+            sh:description "Each Observation yields exactly two Results: a processed JPEG export (rm-photo:{basename}-jpg) and a Fujifilm RAF raw file (rm-photo:{basename}-raw). Both are typed as chs:Result and a-cd:PhotographicDocumentation."@en ;
+            sh:maxCount 2 ;
+            sh:minCount 2 ;
+            sh:name "has result"@en ;
+            sh:path chs:hasResult ],
+        [ sh:class arco:ArchaeologicalProperty ;
+            sh:description "Links each Observation to the rock art figure it documents (rm-fig:FXX). All 48 observations in a session share the same feature of interest. Valid because arco:ArchaeologicalProperty is declared a subclass of chs:FeatureOfInterest."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "has feature of interest"@en ;
+            sh:path chs:hasFeatureOfInterest ] ;
+    sh:targetClass chs:Observation .
+
+dcat:DatasetSeriesShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Groups all RTI datasets for one rock art figure. URI pattern: rm-series:{figureID}. 11 series total (F01–F11)."@en ;
+    sh:name "Dataset Series"@en ;
+    sh:property [ sh:class dcat:Dataset ;
+            sh:name "series member"@en ;
+            sh:path dcat:seriesMember ] ;
+    sh:targetClass dcat:DatasetSeries .
+
+dcat:DatasetShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "One RTI acquisition session. URI pattern: rm-data:{sessionID}."@en ;
+    sh:name "Dataset"@en ;
+    sh:property [ sh:class dcat:DatasetSeries ;
+            sh:name "in series"@en ;
+            sh:path dcat:inSeries ],
+        [ sh:datatype xsd:date ;
+            sh:name "issued"@en ;
+            sh:path dcterms:issued ],
+        [ sh:class dcat:Distribution ;
+            sh:description "Each RTI dataset has at least 2 distributions: JPEG export (-jpg) and RAF raw (-raw). Sessions with RTI output have a third (-ptm/-hsh/-bilinear)."@en ;
+            sh:minCount 2 ;
+            sh:name "distribution"@en ;
+            sh:path dcat:distribution ],
+        [ sh:class arco:ArchaeologicalProperty ;
+            sh:description "Links each RTI dataset to rm-site:rupe-magna."@en ;
+            sh:name "spatial"@en ;
+            sh:path dcterms:spatial ],
+        [ sh:description "Always rm-agent:huseyin-erdogan. Applied to dcat:Dataset, dcat:DatasetSeries, chs:CulturalHeritageProject, and a-cd:PhotographicDocumentation."@en ;
+            sh:hasValue <https://w3id.org/rupemagna/resource/agent/huseyin-erdogan> ;
+            sh:name "creator"@en ;
+            sh:path dcterms:creator ],
+        [ sh:description "Always https://creativecommons.org/licenses/by/4.0/ (CC BY 4.0)."@en ;
+            sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
+            sh:name "license"@en ;
+            sh:path dcterms:license ] ;
+    sh:targetClass dcat:Dataset .
+
+dcat:DistributionShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A concrete file set. Three types: JPEG export (-jpg, 48 files), RAF raw (-raw, 48 files), RTI output (-ptm/-hsh/-bilinear, 1 file). URI pattern: rm-dist:{sessionID}-{type}."@en ;
+    sh:name "Distribution"@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:description "Always 48 for JPEG and RAF distributions. PTM distributions contain 1 file."@en ;
+            sh:name "number of items"@en ;
+            sh:path schema:numberOfItems ] ;
+    sh:targetClass dcat:Distribution .
+
+foaf:PersonShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "One shared individual: rm-agent:huseyin-erdogan (foaf:Person + core:Agent)."@en ;
+    sh:name "Person"@en ;
+    sh:property [ sh:description "Links rm-agent:huseyin-erdogan to his ORCID URI."@en ;
+            sh:name "identifier"@en ;
+            sh:path schema:identifier ] ;
+    sh:targetClass foaf:Person .
+
+foaf:mboxShape a sh:PropertyShape ;
+    sh:path foaf:mbox .
+
+foaf:nameShape a sh:PropertyShape ;
+    sh:path foaf:name .
+
+schema:addressCountryShape a sh:PropertyShape ;
+    sh:path schema:addressCountry .
+
+schema:addressLocalityShape a sh:PropertyShape ;
+    sh:path schema:addressLocality .
+
+schema:addressRegionShape a sh:PropertyShape ;
+    sh:path schema:addressRegion .
+
+schema:affiliationShape a sh:PropertyShape ;
+    sh:path schema:affiliation .
+
+schema:brandShape a sh:PropertyShape ;
+    sh:path schema:brand .
+
+schema:jobTitleShape a sh:PropertyShape ;
+    sh:path schema:jobTitle .
+
+schema:modelShape a sh:PropertyShape ;
+    sh:path schema:model .
+
+arco:ArchaeologicalPropertyShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Used at two levels: (1) the overall site (rm-site:rupe-magna); (2) individual rock art figures (rm-fig:F01–F11). Figures are linked to the site via arco:isPartOf. Declared subclass of both chs:CulturalProperty and chs:FeatureOfInterest to satisfy ODP range constraints."@en ;
+    sh:name "Archaeological Property"@en ;
+    sh:property [ sh:class arco:ArchaeologicalProperty ;
+            sh:description "Links each rock art figure (rm-fig:F01–F11) to rm-site:rupe-magna."@en ;
+            sh:name "is part of"@en ;
+            sh:path arco:isPartOf ],
+        [ sh:datatype xsd:decimal ;
+            sh:name "longitude"@en ;
+            sh:path geo1:long ],
+        [ sh:datatype xsd:decimal ;
+            sh:name "latitude"@en ;
+            sh:path geo1:lat ],
+        [ sh:datatype xsd:decimal ;
+            sh:name "altitude"@en ;
+            sh:path geo1:alt ] ;
+    sh:targetClass arco:ArchaeologicalProperty .
+
+a-cd:PhotographicDocumentationShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A single photograph file. URI patterns: rm-photo:{basename}-jpg (JPEG export) and rm-photo:{basename}-raw (RAF raw). Carries dct:created, dct:format, a-cd:digitalFileName, a-cd:hasCaption, and links to its distribution and measurement collection."@en ;
+    sh:name "Photographic Documentation"@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:description "EXIF CreateDate converted to xsd:dateTime."@en ;
+            sh:name "created"@en ;
+            sh:path dcterms:created ],
+        [ sh:class dcat:Distribution ;
+            sh:description "Links each PhotographicDocumentation to its dcat:Distribution. JPEG → -jpg distribution; RAF → -raw distribution."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "is part of"@en ;
+            sh:path dcterms:isPartOf ],
+        [ sh:description "Always rm-agent:huseyin-erdogan. Applied to dcat:Dataset, dcat:DatasetSeries, chs:CulturalHeritageProject, and a-cd:PhotographicDocumentation."@en ;
+            sh:hasValue <https://w3id.org/rupemagna/resource/agent/huseyin-erdogan> ;
+            sh:name "creator"@en ;
+            sh:path dcterms:creator ],
+        [ sh:description "Applied to PhotographicDocumentation. Always CC BY 4.0."@en ;
+            sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
+            sh:name "rights"@en ;
+            sh:path dcterms:rights ] ;
+    sh:targetClass a-cd:PhotographicDocumentation .
+
+a-cd:digitalFileNameShape a sh:PropertyShape ;
+    sh:path a-cd:digitalFileName .
+
+a-cd:hasCaptionShape a sh:PropertyShape ;
+    sh:path a-cd:hasCaption .
+
+core:AgentRoleShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "URI pattern: rm-role:{sessionID}-photographer. Always: isRoleOf → rm-agent:huseyin-erdogan; withRole → \"Photographer\"."@en ;
+    sh:name "Agent Role"@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "Always the literal \"Photographer\"."@en ;
+            sh:name "with role"@en ;
+            sh:path roapit:withRole ],
+        [ sh:class foaf:Person ;
+            sh:description "Links the AgentRole to rm-agent:huseyin-erdogan."@en ;
+            sh:hasValue <https://w3id.org/rupemagna/resource/agent/huseyin-erdogan> ;
+            sh:name "is role of"@en ;
+            sh:path roapit:isRoleOf ] ;
+    sh:targetClass core:AgentRole .
+
+a-dd:MeasurementCollectionShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "Session-level: groups 4 camera exposure measurements (ISO, aperture, shutter, focal length). Image-level: groups 3 measurements for JPEG (file size, width, height) or 2 for RAF (width, height)."@en ;
+    sh:name "Measurement Collection"@en ;
+    sh:property [ sh:class a-dd:Measurement ;
+            sh:name "has measurement"@en ;
+            sh:path a-dd:hasMeasurement ] ;
+    sh:targetClass a-dd:MeasurementCollection .
+
+a-dd:MeasurementShape a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "One quantitative measurement with type, unit, and value. URI pattern: rm-meas:{sessionID}-{type} for session-level; rm-meas:{basename}-{format}-{type} for image-level."@en ;
+    sh:name "Measurement"@en ;
+    sh:property [ sh:description "Numeric measurement value. xsd:integer for ISO, file-size, image-width, image-height; xsd:decimal for aperture, exposure-time, focal-length."@en ;
+            sh:name "value"@en ;
+            sh:path muapit:value ],
+        [ sh:class muapit:MeasurementUnit ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "has measurement unit"@en ;
+            sh:path muapit:hasMeasurementUnit ],
+        [ sh:class a-dd:MeasurementType ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "measurement type"@en ;
+            sh:path a-dd:measurementType ] ;
+    sh:targetClass a-dd:Measurement .
+
+a-dd:hasMeasurementCollectionShape a sh:PropertyShape ;
+    sh:description "Used on EquipmentConfiguration (groups 4 camera exposure measurements) and on PhotographicDocumentation (groups per-image technical measurements)."@en ;
+    sh:name "has measurement collection"@en ;
+    sh:path a-dd:hasMeasurementCollection .
+

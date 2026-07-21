@@ -117,7 +117,7 @@ rpm-rti:RTIRendering
 # stub, exactly as done for PC14_carried_out_by — preserves the ontology's own
 # stated intent (RTIProcessing IS a formal-derivation activity) rather than
 # redefining what it subclasses. This triple has no counterpart in
-# rupemagna-rti-1_5.2.ttl — see ../README.md.
+# rupemagna-rti-1_6.ttl — see ../README.md.
 crmdig:D3_Formal_Derivation a owl:Class ; rdfs:label "Formal Derivation"@en .
 
 rpm-rti:RTIProcessing
@@ -168,7 +168,7 @@ crm:P16_used_specific_object
 # rdfs:domain crm:E7_Activity, mirroring acore:hasAgentRole's own domain
 # (02-agent-role.ttl's comment already describes this property as "the
 # un-reified shortcut" to that same E7_Activity->Actor link). This triple has
-# no counterpart in rupemagna-rti-1_5.2.ttl — see ../README.md.
+# no counterpart in rupemagna-rti-1_6.ttl — see ../README.md.
 crm:P14_carried_out_by
   a owl:ObjectProperty ;
   rdfs:domain crm:E7_Activity ;
@@ -302,7 +302,7 @@ acd:PhotographicDocumentation
   rdfs:label "Photographic Documentation"@en ;
   rdfs:comment "A single photograph file. URI patterns rpm-rti:photo-{basename}-jpg (JPEG) and rpm-rti:photo-{basename}-raw (RAF). Carries dct:created, dct:format, acd:digitalFileName, acd:hasCaption, its distribution (dct:isPartOf) and its per-image measurement collection. Fixed-value/cardinality constraints in SHACL."@en .
 
-# FIX (rename, authorized — see ../../rupemagna-rti-1_5.2.ttl and
+# FIX (rename, authorized — see ../../rupemagna-rti-1_6.ttl and
 # 04-observation-and-photo-documentation.ttl, domain owned there): was
 # add:digitalFileName/add:hasCaption, matching neither the real KG data nor
 # the acd:PhotographicDocumentation domain's own namespace. This sibling copy

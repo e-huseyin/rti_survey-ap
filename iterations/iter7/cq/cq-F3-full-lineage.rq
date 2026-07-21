@@ -1,0 +1,47 @@
+# CQ-F3 — Full lineage of an RTI model back to the physical figure, with
+#         actors and software. ⚙
+#
+# Integrative provenance CQ spanning §2/§3/§7: figure -> digitised-by
+# acquisition -> raw set -> derivation chain -> model, annotated with who
+# carried out the acquisition and which software fitted the model. This is the
+# flagship "does the whole CHAD-AP spine connect end to end?" question.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# FIX (2026-07-19): the photographer OPTIONAL joined AgentRole->Agent via
+# acore:hasAgent, a property with 0 uses in the KG (same bug as CQ4/CQ-C1) — the
+# KG reuses acore:hasAgentRole for both survey->AgentRole and AgentRole->Agent.
+# Verified with rdflib: photographerName now binds ("Hüseyin Erdoğan") instead
+# of coming back unbound.
+#
+# KG-completeness note (verified 2026-07-19): only rpm-rti:survey-RTI-03 has a
+# populated Survey/ObservationCollection layer in the current iter4 KG — the
+# other 23 sessions' survey-RTI-XX individuals are referenced (e.g. via
+# prov:wasGeneratedBy) but never declared as subjects (no type, no properties).
+# So this query — correctly — returns exactly 1 row (RTI-03's full lineage),
+# not 24. That is a KG-generation gap, not a query defect.
+
+PREFIX crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/>
+PREFIX acore:   <https://w3id.org/arco/ontology/core/>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?figureLabel ?acquisitionLabel ?photographerName ?modelLabel ?fittingSoftwareLabel
+WHERE {
+  ?acq a crmdig:D2_Digitization_Process ; rdfs:label ?acquisitionLabel ;
+       crmdig:L1_digitized ?figure ;
+       crmdig:L11_had_output ?raw .
+  ?figure rdfs:label ?figureLabel .
+  OPTIONAL {
+    ?acq acore:hasAgentRole ?ar . ?ar acore:hasAgentRole ?ag . ?ag foaf:name ?photographerName .
+  }
+  ?model a rpm-rti:RTIModel ; rpm-rti:derivedFrom+ ?raw ; rdfs:label ?modelLabel .
+  OPTIONAL {
+    ?fitting a rpm-rti:RTIFitting ; crmdig:L11_had_output ?model ;
+             crmdig:L23_used_software_or_firmware ?sw .
+    ?sw rdfs:label ?fittingSoftwareLabel .
+  }
+}
+ORDER BY ?figureLabel

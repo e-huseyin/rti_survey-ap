@@ -1,0 +1,31 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix chs:       <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix arco:      <https://w3id.org/arco/ontology/arco/> .
+@prefix acd:       <https://w3id.org/arco/ontology/context-description/> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  Aligned to rupemagna-rti-1_5.2.ttl (iter5). Fixes the chs: trailing-slash
+#  namespace bug (see chs__CulturalHeritageSurvey_shape.ttl). No other change:
+#  hasResult stays at exactly 1 — an Observation yields ONE result, the RAF raw
+#  capture. The JPEG is the output of rpm-rti:RAWDevelopment (a derivative
+#  chained via L10/L11), not a second result of the observation.
+
+rpm-shape:ObservationShape
+    a sh:NodeShape ;
+    sh:targetClass chs:Observation ;
+    rdfs:comment "One LED-position camera exposure." ;
+
+    sh:property [
+        sh:path chs:hasFeatureOfInterest ;
+        sh:qualifiedValueShape [ sh:class arco:ArchaeologicalProperty ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "An Observation must have exactly one arco:ArchaeologicalProperty feature of interest." ] ;
+
+    sh:property [
+        sh:path chs:hasResult ;
+        sh:qualifiedValueShape [ sh:class acd:PhotographicDocumentation ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "An Observation must have exactly one acd:PhotographicDocumentation result (the RAF raw capture)." ] .

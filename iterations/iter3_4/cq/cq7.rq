@@ -1,0 +1,41 @@
+# CQ7 — How are post-processed outputs (developed image sets, RTI models,
+#        renderings, published distributions) related to the underlying
+#        acquisition activity?
+#
+# Expected result: acquisition label + output label + output type + distribution label
+# Test dataset:    data/examples/
+# Ontology:        rupemagna-rti 1.4 — CHAD-AP Process Module (CRMdig)
+#
+# v1.4 notes:
+#  - chs:Observation / chs:produces are the wrong spine here. The processing chain lives
+#    in the Process Module: a crmdig:D2 acquisition L11_had_output the RawCaptureSet, then
+#    D10 software executions (RAWDevelopment, RTIFitting, RTIExport) chain via L10/L11.
+#  - rpm-rti:derivedFrom is the shortcut over (L11i_was_output_of ∘ L10_had_input), so every
+#    downstream data object is derivedFrom the raw set (requires the property-chain entailment).
+#  - each data object is published through rpm-rti:isDistributedAs → dcat:Distribution.
+
+PREFIX chs:   <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX dcat:    <http://www.w3.org/ns/dcat#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?acquisitionLabel ?outputLabel ?outputType ?distributionLabel
+WHERE {
+    ?acquisition a crmdig:D2_Digitization_Process ;
+                 rdfs:label            ?acquisitionLabel ;
+                 crmdig:L11_had_output ?rawSet .
+
+    # the raw set itself plus everything derived from it downstream
+    ?output rpm-rti:derivedFrom* ?rawSet ;
+            rdfs:label           ?outputLabel .
+
+    OPTIONAL { ?output rdf:type ?outputType . }
+
+    OPTIONAL {
+        ?output rpm-rti:isDistributedAs ?distribution .
+        ?distribution rdfs:label        ?distributionLabel .
+    }
+}
+ORDER BY ?acquisitionLabel ?outputLabel

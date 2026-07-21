@@ -1,0 +1,30 @@
+# CQ8 — Which acquisition parameters (e.g., exposure time, ISO, aperture)
+#        characterised a specific photographic acquisition cycle within a survey?
+#
+# Primarily relevant to UC1 (RTI photographic survey, Rupe Magna).
+# Parameters are modelled as a-dd:Measurement instances within an
+# a-dd:MeasurementCollection (≡ chs:EquipmentConfiguration).
+#
+# Expected result: config label + parameter type + value + unit
+# Test dataset:    data/examples/
+# Ontology:        patterns/chs-odp.owl + ArCo a-dd module
+
+PREFIX chs:    <http://ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX a-dd:   <https://w3id.org/arco/ontology/denotative-description/>
+PREFIX muapit: <https://w3id.org/italia/onto/MU/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?configLabel ?paramType ?paramValue ?unitLabel
+WHERE {
+    ?config a chs:EquipmentConfiguration ;
+            rdfs:label            ?configLabel ;
+            a-dd:hasMeasurement   ?measurement .
+    ?measurement a-dd:measurementType  ?paramType ;
+                 a-dd:value            ?paramValue .
+
+    OPTIONAL {
+        ?measurement muapit:hasMeasurementUnit ?unit .
+        ?unit        rdfs:label                ?unitLabel .
+    }
+}
+ORDER BY ?configLabel ?paramType

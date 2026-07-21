@@ -1,0 +1,59 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix chs:       <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix add:       <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix rpm-rti:   <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  Aligned to rupemagna-rti-1_5.2.ttl (iter5). Fixes the same chs: trailing-slash
+#  namespace bug as the sibling CulturalHeritageSurvey/ObservationCollection/
+#  Observation shapes. No other change: the iter3 claude_proposal already had
+#  the measurement wiring right for this class — chs:EquipmentConfiguration IS a
+#  add:MeasurementCollection since v1.4/1.5, so it carries its 4 exposure
+#  measurements DIRECTLY via add:hasMeasurement (not via the per-image
+#  add:hasMeasurementCollection indirection, whose domain stays
+#  acd:PhotographicDocumentation ⊔ chs:Equipment).
+
+rpm-shape:EquipmentConfigurationShape
+    a sh:NodeShape ;
+    sh:targetClass chs:EquipmentConfiguration ;
+    rdfs:comment "Hardware + the 4 camera-exposure settings for one RTI session." ;
+
+    sh:property [
+        sh:path chs:usesEquipment ;
+        sh:hasValue rpm-rti:equip-rti-dome ;
+        sh:message "An EquipmentConfiguration must use the RTI dome rpm-rti:equip-rti-dome." ] ;
+    sh:property [
+        sh:path chs:usesEquipment ;
+        sh:hasValue rpm-rti:equip-fujifilm-xs20 ;
+        sh:message "An EquipmentConfiguration must use the camera rpm-rti:equip-fujifilm-xs20." ] ;
+    sh:property [
+        sh:path chs:usesEquipment ;
+        sh:class chs:Hardware ;
+        sh:minCount 2 ; sh:maxCount 2 ;
+        sh:message "An EquipmentConfiguration uses exactly two chs:Hardware items (dome + camera)." ] ;
+
+    sh:property [
+        sh:path add:hasMeasurement ;
+        sh:class add:Measurement ;
+        sh:minCount 4 ; sh:maxCount 4 ;
+        sh:node [ sh:property [ sh:path add:measurementType ;
+              sh:in ( rpm-rti:mtype-iso rpm-rti:mtype-f-number rpm-rti:mtype-exposure-time rpm-rti:mtype-focal-length ) ;
+              sh:message "Only ISO, f-number, exposure-time and focal-length may hang off an EquipmentConfiguration." ] ] ] ;
+
+    sh:property [ sh:path add:hasMeasurement ;
+        sh:qualifiedValueShape [ sh:property [ sh:path add:measurementType ; sh:hasValue rpm-rti:mtype-iso ] ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:qualifiedValueShapesDisjoint true ;
+        sh:message "Exactly one ISO measurement required." ] ;
+    sh:property [ sh:path add:hasMeasurement ;
+        sh:qualifiedValueShape [ sh:property [ sh:path add:measurementType ; sh:hasValue rpm-rti:mtype-f-number ] ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:qualifiedValueShapesDisjoint true ;
+        sh:message "Exactly one f-number measurement required." ] ;
+    sh:property [ sh:path add:hasMeasurement ;
+        sh:qualifiedValueShape [ sh:property [ sh:path add:measurementType ; sh:hasValue rpm-rti:mtype-exposure-time ] ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:qualifiedValueShapesDisjoint true ;
+        sh:message "Exactly one exposure-time measurement required." ] ;
+    sh:property [ sh:path add:hasMeasurement ;
+        sh:qualifiedValueShape [ sh:property [ sh:path add:measurementType ; sh:hasValue rpm-rti:mtype-focal-length ] ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:qualifiedValueShapesDisjoint true ;
+        sh:message "Exactly one focal-length measurement required." ] .

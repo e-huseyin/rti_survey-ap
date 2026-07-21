@@ -77,7 +77,7 @@ rpm-mod:agent-role
 # acore:AgentRole's OWN superclass, crm:PC14_carried_out_by, was completely
 # untyped, which silently dropped the module's most central subsumption arrow.
 # These 4 triples are the only content in this file with no counterpart
-# anywhere in the original monolithic rupemagna-rti-1_5.2.ttl (confirmed: none
+# anywhere in the original monolithic rupemagna-rti-1_6.ttl (confirmed: none
 # of these 4 terms are typed there either) — see ../README.md.
 #
 # dul:Description and arco:Survey (added in the 2026-07-20 KG/ontology

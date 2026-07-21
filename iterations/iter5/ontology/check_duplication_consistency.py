@@ -40,12 +40,12 @@ MODULES_DIR = HERE / "modules"
 
 # core.ttl deliberately excluded — see module docstring above.
 SIBLING_MODULES = [
-    "survey.ttl",
-    "agent-role.ttl",
-    "materials-raw-collection.ttl",
-    "observation-results-measures.ttl",
-    "process.ttl",
-    "publication.ttl",
+    "01-survey.ttl",
+    "02-agent-role.ttl",
+    "03-equipment-and-raw-capture.ttl",
+    "04-observation-and-photo-documentation.ttl",
+    "05-digitization-process.ttl",
+    "06-dcat-publication.ttl",
 ]
 
 
