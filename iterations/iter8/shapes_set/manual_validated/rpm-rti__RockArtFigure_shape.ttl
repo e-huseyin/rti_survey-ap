@@ -1,0 +1,40 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:       <http://purl.org/dc/terms/> .
+@prefix arco:      <https://w3id.org/arco/ontology/arco/> .
+@prefix rpm-rti:   <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  New in iter5. From tests/shapes/constraints_definition.md: "Figures F01-F11
+#  linked to the site via arco:isPartOf (figure-level: exactly 1). dct:identifier:
+#  figure code, e.g. 'F01' -> sh:pattern '^F\d{2}$'." Never previously a shape.
+#
+#  Deliberately targets rpm-rti:RockArtFigure, NOT the broader
+#  arco:ArchaeologicalProperty (which the site individual, rpm-rti:site-rupe-magna,
+#  also instantiates): the site carries neither a "FNN" identifier nor
+#  arco:isPartOf (it IS the top of that relation), so a constraint declared on
+#  arco:ArchaeologicalProperty itself would wrongly fail on the site. v1.4/1.5
+#  co-type the two levels precisely so shapes can target them separately:
+#  rpm-rti:RockArtFigure for the 11 figures, rpm-rti:RockArtSite for the site
+#  (no dedicated constraints for the latter beyond what the auto-generated
+#  ArchaeologicalPropertyShape already covers).
+
+rpm-shape:RockArtFigureShape
+    a sh:NodeShape ;
+    sh:targetClass rpm-rti:RockArtFigure ;
+    rdfs:comment "One of the 11 rock art figures (F01-F11) at the Rupe Magna site." ;
+
+    sh:property [
+        sh:path dct:identifier ;
+        sh:datatype xsd:string ;
+        sh:pattern "^F\\d{2}$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A rock art figure's dct:identifier must match \"FNN\" (e.g. \"F01\")." ] ;
+
+    sh:property [
+        sh:path arco:isPartOf ;
+        sh:hasValue rpm-rti:site-rupe-magna ;
+        sh:minCount 1 ;
+        sh:message "A rock art figure must be arco:isPartOf the site rpm-rti:site-rupe-magna. (No sh:maxCount here: every figure in the KG also carries a second arco:isPartOf to its external Wikidata entity, e.g. Q21234614.)" ] .

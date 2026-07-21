@@ -34,7 +34,7 @@ rpm-shape:DistributionShape
 
     sh:or (
         [ sh:property [ sh:path dct:format ; sh:in ( "image/jpeg" "image/x-fujifilm-raf" ) ] ;
-          sh:property [ sh:path schema:numberOfItems ; sh:hasValue 48 ] ]
+          sh:property [ sh:path schema:numberOfItems ; sh:maxInclusive 48 ; ] ] # TODO : not more than 48 but could be less
         [ sh:property [ sh:path dct:format ; sh:hasValue "image/x-ptm" ] ;
           sh:property [ sh:path schema:numberOfItems ; sh:hasValue 1 ] ]
     ) .

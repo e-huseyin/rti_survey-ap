@@ -1,0 +1,106 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix add:       <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix muapit:    <https://w3id.org/italia/onto/MU/> .
+@prefix rpm-rti:   <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  Aligned to rupemagna-rti-1_5.2.ttl (iter5). Supersedes the iter3 claude_proposal
+#  version, which explicitly scoped the 3 PTM header params OUT ("not modelled as
+#  add:Measurement"). That decision has since been reversed: the v1.5.2 ontology's
+#  own MeasurementType comment enumerates them alongside 5 further RTI-processing
+#  params (jpeg-quality, rti-basis-type, rti-web-layout, rti-color-profile-mode,
+#  rti-openlime) and a v1.5 gap-closure addition (physical-diameter, for hardware
+#  dimensions) — all 16 are typed add:Measurement in the regenerated KG. This
+#  shape closes the set back up and adds the two datatype groups (string,
+#  boolean) that the extra 9 types need beyond the original integer/decimal pair.
+#
+#  Also newly added here (from tests/shapes/constraints_definition.md, never
+#  previously encoded as a shape): the closed sh:in lists for measurementType
+#  (16) and hasMeasurementUnit (6), on top of the class-based qualified
+#  cardinality already carried over from iter3.
+#
+#  hasMeasurementUnit's cardinality had to become CONDITIONAL rather than an
+#  unconditional "exactly 1" (the iter3 shape's rule, correct for the original
+#  7 EXIF/file-level types): checked against the regenerated KG, the 8 newer
+#  categorical/count/boolean types (PTM header params, RTI processing params)
+#  consistently carry NO muapit:hasMeasurementUnit at all — a dimensionless
+#  quantity or flag ("PTM basis type = PTM", "OpenLime enabled = true") has
+#  nothing to unit. Only physical-diameter, among the additions, is genuinely
+#  dimensioned (millimetres) and keeps the "exactly 1" rule.
+
+rpm-shape:MeasurementShape
+    a sh:NodeShape ;
+    sh:targetClass add:Measurement ;
+    rdfs:comment "One quantitative measurement (type + unit + value)." ;
+
+    sh:property [
+        sh:path add:measurementType ;
+        sh:qualifiedValueShape [ sh:class add:MeasurementType ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A measurement must have exactly one add:MeasurementType." ] ;
+
+    sh:property [
+        sh:path add:measurementType ;
+        sh:in ( rpm-rti:mtype-iso rpm-rti:mtype-f-number rpm-rti:mtype-exposure-time
+                rpm-rti:mtype-focal-length rpm-rti:mtype-file-size rpm-rti:mtype-image-width
+                rpm-rti:mtype-image-height rpm-rti:mtype-ptm-crop-origin rpm-rti:mtype-ptm-nplanes
+                rpm-rti:mtype-ptm-open rpm-rti:mtype-jpeg-quality rpm-rti:mtype-rti-basis-type
+                rpm-rti:mtype-rti-web-layout rpm-rti:mtype-rti-color-profile-mode
+                rpm-rti:mtype-rti-openlime rpm-rti:mtype-physical-diameter ) ;
+        sh:message "A measurement's type must be one of the 16 rpm-rti:mtype-* individuals declared in the ontology." ] ;
+
+    sh:property [
+        sh:path muapit:hasMeasurementUnit ;
+        sh:in ( rpm-rti:unit-iso-sensitivity rpm-rti:unit-f-stop rpm-rti:unit-second
+                rpm-rti:unit-millimetre rpm-rti:unit-megabyte rpm-rti:unit-pixel ) ;
+        sh:message "A measurement's unit, if present, must be one of the 6 rpm-rti:unit-* individuals declared in the ontology." ] ;
+
+    # Conditional unit cardinality, keyed on the measurement type (see header note).
+    sh:or (
+        [ sh:property [ sh:path add:measurementType ;
+              sh:in ( rpm-rti:mtype-iso rpm-rti:mtype-f-number rpm-rti:mtype-exposure-time
+                      rpm-rti:mtype-focal-length rpm-rti:mtype-file-size rpm-rti:mtype-image-width
+                      rpm-rti:mtype-image-height rpm-rti:mtype-physical-diameter ) ] ;
+          sh:property [ sh:path muapit:hasMeasurementUnit ;
+              sh:qualifiedValueShape [ sh:class muapit:MeasurementUnit ] ;
+              sh:qualifiedMinCount 1 ;
+              sh:qualifiedMaxCount 1 ;
+              sh:message "A dimensioned measurement must have exactly one muapit:MeasurementUnit." ] ]
+        [ sh:property [ sh:path add:measurementType ;
+              sh:in ( rpm-rti:mtype-ptm-crop-origin rpm-rti:mtype-ptm-nplanes rpm-rti:mtype-ptm-open
+                      rpm-rti:mtype-jpeg-quality rpm-rti:mtype-rti-basis-type rpm-rti:mtype-rti-web-layout
+                      rpm-rti:mtype-rti-color-profile-mode rpm-rti:mtype-rti-openlime ) ] ;
+          sh:property [ sh:path muapit:hasMeasurementUnit ;
+              sh:maxCount 0 ;
+              sh:message "A categorical/count/boolean measurement (PTM header or RTI processing param) must NOT carry a muapit:hasMeasurementUnit." ] ]
+    ) ;
+
+    sh:property [
+        sh:path muapit:value ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A measurement must have exactly one muapit:value." ] ;
+
+    # Conditional value datatype, keyed on the measurement type. Groups per the
+    # actual KG serialisation: integers stay xsd:integer even for physical
+    # lengths recorded as whole units (e.g. the 460 mm dome diameter).
+    sh:or (
+        [ sh:property [ sh:path add:measurementType ;
+              sh:in ( rpm-rti:mtype-iso rpm-rti:mtype-file-size rpm-rti:mtype-image-width
+                      rpm-rti:mtype-image-height rpm-rti:mtype-ptm-nplanes
+                      rpm-rti:mtype-jpeg-quality rpm-rti:mtype-physical-diameter ) ] ;
+          sh:property [ sh:path muapit:value ; sh:datatype xsd:integer ] ]
+        [ sh:property [ sh:path add:measurementType ;
+              sh:in ( rpm-rti:mtype-f-number rpm-rti:mtype-exposure-time rpm-rti:mtype-focal-length ) ] ;
+          sh:property [ sh:path muapit:value ; sh:datatype xsd:decimal ] ]
+        [ sh:property [ sh:path add:measurementType ;
+              sh:in ( rpm-rti:mtype-ptm-crop-origin rpm-rti:mtype-rti-basis-type
+                      rpm-rti:mtype-rti-web-layout rpm-rti:mtype-rti-color-profile-mode ) ] ;
+          sh:property [ sh:path muapit:value ; sh:datatype xsd:string ] ]
+        [ sh:property [ sh:path add:measurementType ;
+              sh:in ( rpm-rti:mtype-rti-openlime rpm-rti:mtype-ptm-open ) ] ;
+          sh:property [ sh:path muapit:value ; sh:datatype xsd:boolean ] ]
+    ) .

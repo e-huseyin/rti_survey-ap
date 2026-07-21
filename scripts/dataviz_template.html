@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RupeMagnaOnto — Ontology Evolution Dashboard</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1:      #fcfcfb;
+    --page-plane:     #f9f9f7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --grid-line:      #e1e0d9;
+    --axis-line:      #c3c2b7;
+    --border:         rgba(11,11,11,0.10);
+    --series-1: #2a78d6; /* blue */
+    --series-2: #eb6834; /* orange */
+    --series-3: #1baf7a; /* aqua */
+    --series-4: #eda100; /* yellow */
+    --series-5: #e87ba4; /* magenta */
+    --series-6: #008300; /* green */
+    --series-7: #4a3aa7; /* violet */
+    --series-8: #e34948; /* red */
+    --good:     #0ca30c;
+    --warning:  #fab219;
+    --serious:  #ec835a;
+    --critical: #d03b3b;
+    --seq-100: #cde2fb; --seq-200: #9ec5f4; --seq-300: #6da7ec;
+    --seq-400: #3987e5; --seq-500: #256abf; --seq-600: #184f95; --seq-700: #0d366b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1:      #1a1a19;
+      --page-plane:     #0d0d0d;
+      --text-primary:   #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #898781;
+      --grid-line:      #2c2c2a;
+      --axis-line:      #383835;
+      --border:         rgba(255,255,255,0.10);
+      --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+      --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+      --good: #0ca30c; --warning: #fab219; --serious: #ec835a; --critical: #e66767;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-1:      #1a1a19;
+    --page-plane:     #0d0d0d;
+    --text-primary:   #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #898781;
+    --grid-line:      #2c2c2a;
+    --axis-line:      #383835;
+    --border:         rgba(255,255,255,0.10);
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+    --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+    --good: #0ca30c; --warning: #fab219; --serious: #ec835a; --critical: #e66767;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page-plane);
+    color: var(--text-primary);
+    padding: 28px clamp(16px, 4vw, 40px) 60px;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .subtitle { color: var(--text-secondary); margin: 0 0 24px; font-size: 0.95rem; }
+  .subtitle code { background: var(--grid-line); padding: 1px 5px; border-radius: 4px; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .stat-tile {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .stat-tile .label { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 6px; }
+  .stat-tile .value { font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
+  .stat-tile .delta { font-size: 0.8rem; margin-top: 4px; }
+  .stat-tile .delta.up { color: var(--good); }
+  .stat-tile .delta.down { color: var(--critical); }
+  .stat-tile .delta.flat { color: var(--text-muted); }
+
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px 14px;
+    margin-bottom: 24px;
+  }
+  .card h2 { font-size: 1.05rem; margin: 0 0 2px; }
+  .card .card-sub { color: var(--text-secondary); font-size: 0.85rem; margin: 0 0 14px; }
+
+  .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .toolbar button {
+    font: inherit; font-size: 0.8rem; padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer;
+  }
+  .toolbar button.active { background: var(--series-1); color: white; border-color: var(--series-1); }
+  .toolbar button:hover:not(.active) { background: var(--grid-line); }
+
+  svg { display: block; overflow: visible; font-family: inherit; }
+  .axis text { fill: var(--text-muted); font-size: 11px; }
+  .axis path, .axis line { stroke: var(--axis-line); shape-rendering: crispEdges; }
+  .gridline { stroke: var(--grid-line); stroke-width: 1px; }
+  .series-line { fill: none; stroke-width: 2px; }
+  .series-area { opacity: 0.10; }
+  .end-dot { stroke: var(--surface-1); stroke-width: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 0.82rem; color: var(--text-secondary); }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-swatch { width: 14px; height: 2px; border-radius: 1px; }
+  .legend-swatch.dot { width: 9px; height: 9px; border-radius: 50%; }
+
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 50;
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 11px; font-size: 0.8rem; box-shadow: 0 4px 16px rgba(0,0,0,0.16);
+    max-width: 320px; opacity: 0; transition: opacity 0.08s;
+  }
+  .tooltip.show { opacity: 1; }
+  .tooltip .t-title { font-weight: 600; margin-bottom: 4px; color: var(--text-primary); }
+  .tooltip .t-row { display: flex; justify-content: space-between; gap: 14px; color: var(--text-secondary); }
+  .tooltip .t-row .t-val { font-weight: 600; color: var(--text-primary); }
+  .tooltip .t-key { display: inline-flex; align-items: center; gap: 5px; }
+  .tooltip .t-swatch { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+
+  .heatmap-scroll { overflow-x: auto; }
+  .heatcell { stroke: var(--surface-1); stroke-width: 2px; cursor: pointer; }
+  .heatcell.empty { fill: var(--grid-line); opacity: 0.5; }
+  .row-label { font-size: 11px; fill: var(--text-secondary); }
+  .col-label { font-size: 10.5px; fill: var(--text-muted); }
+
+  .table-toggle { font-size: 0.78rem; color: var(--text-secondary); background: none; border: none; text-decoration: underline; cursor: pointer; padding: 0; }
+  table.data-table { border-collapse: collapse; width: 100%; font-size: 0.8rem; margin-top: 10px; }
+  table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 4px 8px; text-align: right; font-variant-numeric: tabular-nums; }
+  table.data-table th:first-child, table.data-table td:first-child { text-align: left; font-variant-numeric: normal; }
+  table.data-table th { color: var(--text-secondary); font-weight: 600; background: var(--page-plane); }
+  .hidden { display: none !important; }
+
+  footer { color: var(--text-muted); font-size: 0.78rem; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="viz-root" id="root">
+  <h1>RupeMagnaOnto — Ontology Evolution Dashboard</h1>
+  <p class="subtitle">Extracted from <code>iterations/*/validation/*.md</code> reports across <span id="iter-count"></span> iterations, from <code id="first-iter"></code> to <code id="last-iter"></code>. Generated by <code>scripts/generate_dataviz.py</code>.</p>
+
+  <div class="kpi-row" id="kpi-row"></div>
+
+  <div class="card">
+    <h2>Ontology &amp; KG size</h2>
+    <p class="card-sub">Declared vocabulary (ontology) vs. what's actually asserted (KG) — classes and properties, per iteration.</p>
+    <div class="toolbar" id="size-toolbar">
+      <button data-metric="classes" class="active">Classes</button>
+      <button data-metric="properties">Properties</button>
+    </div>
+    <div id="size-chart"></div>
+    <div class="legend" id="size-legend"></div>
+  </div>
+
+  <div class="card">
+    <h2>Validation health</h2>
+    <p class="card-sub">Share of competency questions returning results and SHACL shapes conforming, per iteration.</p>
+    <div id="health-chart"></div>
+    <div class="legend" id="health-legend"></div>
+  </div>
+
+  <div class="card">
+    <h2>Model drift</h2>
+    <p class="card-sub">Ontology terms with zero KG usage (unused) vs. KG terms missing from the ontology (undeclared) — the two ways ontology and data fall out of sync.</p>
+    <div id="drift-chart"></div>
+    <div class="legend" id="drift-legend"></div>
+  </div>
+
+  <div class="card">
+    <h2>SHACL shape conformance</h2>
+    <p class="card-sub">One row per validated shape (class × Manual/Auto-generated variant). Green = conforms, red = violations, gray = no instances in that iteration's KG, blank = shape didn't exist yet.</p>
+    <div class="heatmap-scroll"><div id="shapes-heatmap"></div></div>
+    <div class="legend" id="shapes-legend"></div>
+    <button class="table-toggle" data-target="shapes-table">Show as table</button>
+    <div id="shapes-table" class="hidden"></div>
+  </div>
+
+  <div class="card">
+    <h2>Competency question status</h2>
+    <p class="card-sub">One row per competency question. Green = returned results, red = no results, orange = query error, blank = question didn't exist yet in that iteration's suite.</p>
+    <div class="heatmap-scroll"><div id="cq-heatmap"></div></div>
+    <div class="legend" id="cq-legend"></div>
+    <button class="table-toggle" data-target="cq-table">Show as table</button>
+    <div id="cq-table" class="hidden"></div>
+  </div>
+
+  <div class="card">
+    <h2>KG population by class (top 20)</h2>
+    <p class="card-sub">Instance counts for the 20 classes with the highest peak population, matched across iterations by URI (prefix abbreviations changed mid-run, e.g. <code>a-dd:</code> → <code>add:</code>).</p>
+    <div class="heatmap-scroll"><div id="classes-heatmap"></div></div>
+    <button class="table-toggle" data-target="classes-table">Show as table</button>
+    <div id="classes-table" class="hidden"></div>
+  </div>
+
+  <footer>Sources: <code>iterations/&lt;iter&gt;/validation/{ontology-analysis,shacl-report,competency-questions-report}-*.md</code>. Re-run <code>python scripts/generate_dataviz.py</code> after adding a new iteration to refresh this page.</footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+(function () {
+  const root = document.getElementById('root');
+  const cssVar = (name) => getComputedStyle(root).getPropertyValue(name).trim();
+  const tooltip = document.getElementById('tooltip');
+
+  const iterations = DATA.iterations;
+  const iterNames = iterations.map(d => d.iteration);
+  document.getElementById('iter-count').textContent = iterNames.length;
+  document.getElementById('first-iter').textContent = iterNames[0];
+  document.getElementById('last-iter').textContent = iterNames[iterNames.length - 1];
+
+  const fmt = (v) => v === null || v === undefined ? '—' : v.toLocaleString();
+  const svgns = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs = {}, parent = null) {
+    const e = document.createElementNS(svgns, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function showTip(x, y, html) {
+    tooltip.innerHTML = '';
+    tooltip.appendChild(html);
+    tooltip.classList.add('show');
+    const pad = 14;
+    let left = x + pad, top = y + pad;
+    const rect = tooltip.getBoundingClientRect();
+    if (left + rect.width > window.innerWidth) left = x - rect.width - pad;
+    if (top + rect.height > window.innerHeight) top = y - rect.height - pad;
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+  function hideTip() { tooltip.classList.remove('show'); }
+  function tipRow(labelText, valueText, swatchColor) {
+    const row = document.createElement('div');
+    row.className = 't-row';
+    const key = document.createElement('span');
+    key.className = 't-key';
+    if (swatchColor) {
+      const sw = document.createElement('span');
+      sw.className = 't-swatch';
+      sw.style.background = swatchColor;
+      key.appendChild(sw);
+    }
+    const keyText = document.createElement('span');
+    keyText.textContent = labelText;
+    key.appendChild(keyText);
+    const val = document.createElement('span');
+    val.className = 't-val';
+    val.textContent = valueText;
+    row.appendChild(key);
+    row.appendChild(val);
+    return row;
+  }
+  function tipBlock(title, rows) {
+    const wrap = document.createElement('div');
+    const t = document.createElement('div');
+    t.className = 't-title';
+    t.textContent = title;
+    wrap.appendChild(t);
+    rows.forEach(r => wrap.appendChild(r));
+    return wrap;
+  }
+
+  // ---------- KPI row ----------
+  const first = iterations[0], last = iterations[iterations.length - 1];
+  function delta(a, b) {
+    if (a === null || a === undefined || b === null || b === undefined) return null;
+    return b - a;
+  }
+  function kpiTile(label, value, d, higherIsBetter = true) {
+    const tile = document.createElement('div');
+    tile.className = 'stat-tile';
+    const l = document.createElement('div'); l.className = 'label'; l.textContent = label;
+    const v = document.createElement('div'); v.className = 'value'; v.textContent = value;
+    tile.appendChild(l); tile.appendChild(v);
+    if (d !== null && d !== undefined) {
+      const dd = document.createElement('div');
+      const dir = d > 0 ? 'up' : d < 0 ? 'down' : 'flat';
+      const good = higherIsBetter ? dir === 'up' : dir === 'down';
+      dd.className = 'delta ' + (d === 0 ? 'flat' : (good ? 'up' : 'down'));
+      const sign = d > 0 ? '+' : '';
+      dd.textContent = `${sign}${d.toLocaleString()} since ${first.iteration}`;
+      tile.appendChild(dd);
+    }
+    return tile;
+  }
+  const kpiRow = document.getElementById('kpi-row');
+  kpiRow.appendChild(kpiTile('KG triples', fmt(last.kg_triples), delta(first.kg_triples, last.kg_triples)));
+  kpiRow.appendChild(kpiTile('Ontology classes', fmt(last.onto_classes), delta(first.onto_classes, last.onto_classes)));
+  kpiRow.appendChild(kpiTile('Ontology properties', fmt(last.onto_properties), delta(first.onto_properties, last.onto_properties)));
+  kpiRow.appendChild(kpiTile('CQ pass rate', last.cq_pass_rate_pct + '%', delta(first.cq_pass_rate_pct, last.cq_pass_rate_pct)));
+  kpiRow.appendChild(kpiTile('SHACL pass rate', last.shape_pass_rate_pct + '%', delta(first.shape_pass_rate_pct, last.shape_pass_rate_pct)));
+  kpiRow.appendChild(kpiTile('Undeclared KG terms', fmt((last.undeclared_kg_classes||0) + (last.undeclared_kg_properties||0)),
+    delta((first.undeclared_kg_classes||0)+(first.undeclared_kg_properties||0), (last.undeclared_kg_classes||0)+(last.undeclared_kg_properties||0)), false));
+
+  // ---------- shared line-chart builder ----------
+  function lineChart(container, series, opts = {}) {
+    container.innerHTML = '';
+    const width = Math.max(container.clientWidth || 640, 520);
+    const height = opts.height || 260;
+    const margin = { top: 14, right: 18, bottom: 28, left: 44 };
+    const innerW = width - margin.left - margin.right;
+    const innerH = height - margin.top - margin.bottom;
+
+    const svg = el('svg', { width, height, viewBox: `0 0 ${width} ${height}` }, container);
+    const g = el('g', { transform: `translate(${margin.left},${margin.top})` }, svg);
+
+    const n = iterNames.length;
+    const x = (i) => n <= 1 ? 0 : (i / (n - 1)) * innerW;
+    let maxY = opts.maxY;
+    if (maxY === undefined) {
+      maxY = 0;
+      series.forEach(s => s.values.forEach(v => { if (v !== null && v > maxY) maxY = v; }));
+      maxY = maxY * 1.15 || 1;
+    }
+    const y = (v) => innerH - (v / maxY) * innerH;
+
+    // gridlines + y ticks
+    const ticks = 4;
+    for (let t = 0; t <= ticks; t++) {
+      const val = (maxY / ticks) * t;
+      const yy = y(val);
+      el('line', { x1: 0, x2: innerW, y1: yy, y2: yy, class: 'gridline' }, g);
+      const txt = el('text', { x: -8, y: yy + 3, class: 'col-label', 'text-anchor': 'end' }, g);
+      txt.textContent = opts.yFmt ? opts.yFmt(val) : Math.round(val).toLocaleString();
+    }
+
+    // x axis labels (thin out if too many)
+    const stride = Math.ceil(n / 12);
+    for (let i = 0; i < n; i += stride) {
+      const txt = el('text', { x: x(i), y: innerH + 18, class: 'col-label', 'text-anchor': 'middle' }, g);
+      txt.textContent = iterNames[i];
+    }
+    el('line', { x1: 0, x2: innerW, y1: innerH, y2: innerH, class: 'gridline' }, g);
+
+    series.forEach(s => {
+      const pts = s.values.map((v, i) => v === null ? null : [x(i), y(v)]).filter(p => p !== null);
+      if (opts.area) {
+        let d = '';
+        s.values.forEach((v, i) => {
+          if (v === null) return;
+          d += (d === '' ? 'M' : 'L') + x(i) + ',' + y(v) + ' ';
+        });
+        if (pts.length) {
+          const areaD = 'M' + pts[0][0] + ',' + innerH + ' ' + pts.map(p => 'L' + p[0] + ',' + p[1]).join(' ') + ' L' + pts[pts.length-1][0] + ',' + innerH + ' Z';
+          el('path', { d: areaD, class: 'series-area', fill: s.color }, g);
+        }
+      }
+      let d = '';
+      s.values.forEach((v, i) => {
+        if (v === null) { d += ''; return; }
+        d += (d === '' ? 'M' : 'L') + x(i) + ',' + y(v) + ' ';
+      });
+      el('path', { d, class: 'series-line', stroke: s.color }, g);
+      s.values.forEach((v, i) => {
+        if (v === null) return;
+        const dot = el('circle', { cx: x(i), cy: y(v), r: 4, fill: s.color, class: 'end-dot' }, g);
+        const hit = el('circle', { cx: x(i), cy: y(v), r: 12, fill: 'transparent', style: 'cursor:pointer' }, g);
+        hit.addEventListener('pointerenter', (ev) => {
+          dot.setAttribute('r', 5.5);
+          const rows = series.filter(s2 => s2.values[i] !== null).map(s2 =>
+            tipRow(s2.label, opts.valFmt ? opts.valFmt(s2.values[i], s2) : s2.values[i].toLocaleString(), s2.color));
+          showTip(ev.clientX, ev.clientY, tipBlock(iterNames[i], rows));
+        });
+        hit.addEventListener('pointerleave', () => { dot.setAttribute('r', 4); hideTip(); });
+      });
+    });
+  }
+
+  function legendFor(container, series) {
+    container.innerHTML = '';
+    series.forEach(s => {
+      const item = document.createElement('div'); item.className = 'legend-item';
+      const sw = document.createElement('span'); sw.className = 'legend-swatch'; sw.style.background = s.color;
+      const lb = document.createElement('span'); lb.textContent = s.label;
+      item.appendChild(sw); item.appendChild(lb);
+      container.appendChild(item);
+    });
+  }
+
+  // ---------- size chart ----------
+  const sizeSeriesDefs = {
+    classes: [
+      { key: 'onto_classes', label: 'Ontology classes', color: cssVar('--series-1') },
+      { key: 'kg_classes', label: 'KG classes', color: cssVar('--series-2') },
+    ],
+    properties: [
+      { key: 'onto_properties', label: 'Ontology properties', color: cssVar('--series-1') },
+      { key: 'kg_properties', label: 'KG properties', color: cssVar('--series-2') },
+    ],
+  };
+  function renderSize(metric) {
+    const defs = sizeSeriesDefs[metric];
+    const series = defs.map(d => ({ ...d, values: iterations.map(r => r[d.key] ?? null) }));
+    lineChart(document.getElementById('size-chart'), series, { area: false });
+    legendFor(document.getElementById('size-legend'), series);
+  }
+  document.getElementById('size-toolbar').addEventListener('click', (ev) => {
+    if (ev.target.tagName !== 'BUTTON') return;
+    [...ev.currentTarget.children].forEach(b => b.classList.remove('active'));
+    ev.target.classList.add('active');
+    renderSize(ev.target.dataset.metric);
+  });
+  renderSize('classes');
+
+  // ---------- health chart ----------
+  const healthSeries = [
+    { key: 'cq_pass_rate_pct', label: 'CQ pass rate %', color: cssVar('--series-1') },
+    { key: 'shape_pass_rate_pct', label: 'SHACL pass rate %', color: cssVar('--series-2') },
+  ].map(d => ({ ...d, values: iterations.map(r => r[d.key] ?? null) }));
+  lineChart(document.getElementById('health-chart'), healthSeries, { maxY: 100, yFmt: v => Math.round(v) + '%', valFmt: v => Math.round(v) + '%' });
+  legendFor(document.getElementById('health-legend'), healthSeries);
+
+  // ---------- drift chart ----------
+  const driftSeries = [
+    { key: 'unused_classes_pct', label: 'Unused ontology classes %', color: cssVar('--series-1') },
+    { key: 'unused_properties_pct', label: 'Unused ontology properties %', color: cssVar('--series-2') },
+    { key: 'undeclared_kg_classes', label: 'Undeclared KG classes (count)', color: cssVar('--series-3') },
+    { key: 'undeclared_kg_properties', label: 'Undeclared KG properties (count)', color: cssVar('--series-4') },
+  ].map(d => ({ ...d, values: iterations.map(r => r[d.key] ?? null) }));
+  lineChart(document.getElementById('drift-chart'), driftSeries, {});
+  legendFor(document.getElementById('drift-legend'), driftSeries);
+
+  // ---------- heatmap builder ----------
+  const STATUS_COLOR = {
+    pass: cssVar('--good'), ok: cssVar('--good'),
+    fail: cssVar('--critical'), no_results: cssVar('--critical'),
+    no_data: cssVar('--text-muted'),
+    error: cssVar('--serious'), no_query: cssVar('--text-muted'),
+  };
+  const STATUS_LABEL = {
+    pass: 'Conforms', ok: 'Has results',
+    fail: 'Violations', no_results: 'No results',
+    no_data: 'No instances in KG', error: 'Query error', no_query: 'No query',
+  };
+
+  function heatmap(container, rows, opts) {
+    container.innerHTML = '';
+    const rowH = 20, rowGap = 2, labelW = opts.labelW || 210;
+    const cellW = 26;
+    const n = iterNames.length;
+    const width = labelW + n * cellW + 10;
+    const topPad = 60;
+    const height = topPad + rows.length * (rowH + rowGap);
+    const svg = el('svg', { width, height, viewBox: `0 0 ${width} ${height}` }, container);
+
+    // column labels (rotated)
+    iterNames.forEach((name, i) => {
+      const x = labelW + i * cellW + cellW / 2;
+      const t = el('text', {
+        x: 0, y: 0, class: 'col-label', 'text-anchor': 'start',
+        transform: `translate(${x},${topPad - 8}) rotate(-55)`,
+      }, svg);
+      t.textContent = name;
+    });
+
+    rows.forEach((row, ri) => {
+      const y = topPad + ri * (rowH + rowGap);
+      const label = el('text', { x: labelW - 10, y: y + rowH / 2 + 4, class: 'row-label', 'text-anchor': 'end' }, svg);
+      label.textContent = row.key.length > 30 ? row.key.slice(0, 29) + '…' : row.key;
+      const fullLabel = document.createElementNS(svgns, 'title');
+      fullLabel.textContent = row.key;
+      label.appendChild(fullLabel);
+
+      iterNames.forEach((name, ci) => {
+        const x = labelW + ci * cellW;
+        const cellData = opts.getCell(row, name);
+        const rect = el('rect', {
+          x, y, width: cellW - 2, height: rowH, rx: 3,
+          class: cellData ? 'heatcell' : 'heatcell empty',
+          fill: cellData ? opts.colorFor(cellData) : null,
+        }, svg);
+        rect.addEventListener('pointerenter', (ev) => {
+          rect.style.opacity = 0.75;
+          const rows2 = opts.tooltipRows(row, name, cellData);
+          showTip(ev.clientX, ev.clientY, tipBlock(`${row.key} — ${name}`, rows2));
+        });
+        rect.addEventListener('pointerleave', () => { rect.style.opacity = 1; hideTip(); });
+      });
+    });
+  }
+
+  heatmap(document.getElementById('shapes-heatmap'), DATA.shapes, {
+    getCell: (row, name) => row[name],
+    colorFor: (cell) => STATUS_COLOR[cell.status],
+    tooltipRows: (row, name, cell) => {
+      if (!cell) return [tipRow('Status', 'shape not yet defined')];
+      const r = [tipRow('Status', STATUS_LABEL[cell.status], STATUS_COLOR[cell.status])];
+      if (cell.violations !== null && cell.violations !== undefined) r.push(tipRow('Violations', cell.violations));
+      return r;
+    },
+  });
+  legendFor(document.getElementById('shapes-legend'), [
+    { label: 'Conforms', color: cssVar('--good') },
+    { label: 'Violations', color: cssVar('--critical') },
+    { label: 'No instances in KG', color: cssVar('--text-muted') },
+    { label: "Shape didn't exist yet", color: cssVar('--grid-line') },
+  ]);
+
+  heatmap(document.getElementById('cq-heatmap'), DATA.cqs, {
+    labelW: 60,
+    getCell: (row, name) => row[name],
+    colorFor: (cell) => STATUS_COLOR[cell.status],
+    tooltipRows: (row, name, cell) => {
+      const rows2 = [tipRow(row.question.length > 90 ? row.question.slice(0, 89) + '…' : row.question, '')];
+      if (!cell) { rows2.push(tipRow('Status', 'not yet in the CQ suite')); return rows2; }
+      rows2.push(tipRow('Status', STATUS_LABEL[cell.status], STATUS_COLOR[cell.status]));
+      if (cell.count !== null && cell.count !== undefined) rows2.push(tipRow('Results', cell.count));
+      return rows2;
+    },
+  });
+  legendFor(document.getElementById('cq-legend'), [
+    { label: 'Has results', color: cssVar('--good') },
+    { label: 'No results', color: cssVar('--critical') },
+    { label: 'Query error', color: cssVar('--serious') },
+    { label: "Not yet in suite", color: cssVar('--grid-line') },
+  ]);
+
+  // sequential heatmap for class population
+  const SEQ_STEPS = ['--seq-100','--seq-200','--seq-300','--seq-400','--seq-500','--seq-600','--seq-700'].map(cssVar);
+  function seqColor(value, maxValue) {
+    if (value === null || value === undefined) return null;
+    const t = maxValue > 0 ? Math.sqrt(value / maxValue) : 0; // sqrt for perceptual spread
+    const idx = Math.min(SEQ_STEPS.length - 1, Math.floor(t * SEQ_STEPS.length));
+    return SEQ_STEPS[idx];
+  }
+  const classMax = Math.max(...DATA.classes.flatMap(r => iterNames.map(n => r[n]).filter(v => v !== null && v !== undefined)));
+  heatmap(document.getElementById('classes-heatmap'), DATA.classes, {
+    getCell: (row, name) => row[name],
+    colorFor: (cell) => seqColor(cell, classMax),
+    tooltipRows: (row, name, cell) => {
+      if (cell === null || cell === undefined) return [tipRow('Instances', 'class not yet used')];
+      return [tipRow('Instances in KG', cell.toLocaleString())];
+    },
+  });
+
+  // ---------- table fallbacks ----------
+  function buildTable(container, rows, extraCol) {
+    const table = document.createElement('table');
+    table.className = 'data-table';
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    headRow.innerHTML = `<th>${extraCol || ''}</th>` + iterNames.map(n => `<th>${n}</th>`).join('');
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+    rows.forEach(row => {
+      const tr = document.createElement('tr');
+      const th = document.createElement('td');
+      th.textContent = row.key;
+      tr.appendChild(th);
+      iterNames.forEach(name => {
+        const td = document.createElement('td');
+        const cell = row[name];
+        if (cell === null || cell === undefined) td.textContent = '';
+        else if (typeof cell === 'object') td.textContent = cell.status ? (cell.violations !== undefined && cell.violations !== null ? `${STATUS_LABEL[cell.status]} (${cell.violations})` : STATUS_LABEL[cell.status]) : '';
+        else td.textContent = cell.toLocaleString();
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    container.appendChild(table);
+  }
+  buildTable(document.getElementById('shapes-table'), DATA.shapes, 'Shape');
+  buildTable(document.getElementById('cq-table'), DATA.cqs, 'CQ');
+  buildTable(document.getElementById('classes-table'), DATA.classes, 'Class');
+
+  document.querySelectorAll('.table-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      const showing = !target.classList.contains('hidden');
+      target.classList.toggle('hidden');
+      btn.textContent = showing ? 'Show as table' : 'Hide table';
+    });
+  });
+})();
+</script>
+</body>
+</html>

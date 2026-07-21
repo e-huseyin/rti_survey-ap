@@ -1,0 +1,21 @@
+# CQ-G3 — Where is a rock-art figure located, and which site is it part of?
+#
+# Exercises §9: the new CRM-typed rpm-rti:RockArtFigure / rpm-rti:RockArtSite,
+# geo:lat/long/alt on the figure, and arco:isPartOf to the park/site.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+
+PREFIX arco: <https://w3id.org/arco/ontology/arco/>
+PREFIX geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?figureLabel ?lat ?long ?alt ?siteLabel
+WHERE {
+  ?figure a arco:ArchaeologicalProperty ; rdfs:label ?figureLabel .
+  OPTIONAL { ?figure geo:lat ?lat }
+  OPTIONAL { ?figure geo:long ?long }
+  OPTIONAL { ?figure geo:alt ?alt }
+  OPTIONAL { ?figure arco:isPartOf ?site . ?site rdfs:label ?siteLabel }
+}
+ORDER BY ?figureLabel

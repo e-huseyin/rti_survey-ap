@@ -1,0 +1,42 @@
+# CQ-A1 — Which rock-art figure did a given RTI survey document? ⚙
+#
+# Exercises §1/§9: survey→target via acd:isSurveyOn, with the D2 fallback
+# crmdig:L1_digitized; target is the arco:ArchaeologicalProperty bridge (both
+# CulturalProperty and FeatureOfInterest). Supersedes old CQ1.
+#
+# Entailment note: subclass entailment — instances typed rpm-rti:RTISurvey must
+# be recognised as chs:CulturalHeritageSurvey / crmdig:D2_Digitization_Process.
+# Run against a materialised graph (or an OWL-RL reasoner).
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# FIX (2026-07-19): added DISTINCT — for RTI-03, both UNION branches
+# (acd:isSurveyOn and crmdig:L1_digitized) point at fig-F01, producing a
+# duplicate row without it. Verified with rdflib: 3 rows -> 2 (fig-F01, site).
+#
+# KG-completeness note (verified 2026-07-19): only rpm-rti:survey-RTI-03 has a
+# populated Survey layer in the current iter4 KG (confirmed with rdflib:
+# chs:CulturalHeritageSurvey has exactly 1 instance). The other 23 sessions'
+# survey-RTI-XX individuals are referenced (e.g. via prov:wasGeneratedBy,
+# crmdig:L10_had_input) but never declared as subjects — no type, no label, no
+# properties. Every survey-anchored CQ in this suite (A1/A2/C1/D1/D2/F3 — this
+# file, cq12, cq4/cq15, cq5/cq17, cq8/cq18, cq23) is correctly returning
+# RTI-03-only results; that reflects this KG-generation gap, not a query
+# defect. Not fixed here per project decision to leave the KG/ontology alone.
+
+PREFIX chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX acd:    <https://w3id.org/arco/ontology/context-description/>
+PREFIX crmdig: <http://www.cidoc-crm.org/extensions/CRMdig/>
+PREFIX arco:   <https://w3id.org/arco/ontology/arco/>
+PREFIX dct:    <http://purl.org/dc/terms/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?surveyLabel ?figureLabel ?figureId
+WHERE {
+  ?survey a chs:CulturalHeritageSurvey ; rdfs:label ?surveyLabel .
+  { ?survey acd:isSurveyOn ?figure } UNION { ?survey crmdig:L1_digitized ?figure }
+  ?figure a arco:ArchaeologicalProperty ; rdfs:label ?figureLabel .
+  OPTIONAL { ?figure dct:identifier ?figureId }
+}
+ORDER BY ?surveyLabel

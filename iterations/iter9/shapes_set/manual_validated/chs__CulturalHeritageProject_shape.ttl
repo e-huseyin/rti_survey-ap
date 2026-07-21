@@ -1,0 +1,24 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix chs:       <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  New in iter5. From tests/shapes/constraints_definition.md: "chs:hasSurvey
+#  groups all 40 RTI acquisition sessions ... sh:minCount 40 or just sh:minCount
+#  1 + class chs:CulturalHeritageSurvey." Following the doc's own hedge: the
+#  exact-40 count is a whole-graph total that will grow as more sessions are
+#  acquired, so minCount 1 + class is the constraint that stays valid as the
+#  project continues, rather than freezing the current session count.
+
+### TODO 24 surveys
+rpm-shape:CulturalHeritageProjectShape
+    a sh:NodeShape ;
+    sh:targetClass chs:CulturalHeritageProject ;
+    rdfs:comment "A research initiative documenting cultural properties through structured survey activities. One instance: rpm-rti:project-rupe-magna." ;
+
+    sh:property [
+        sh:path chs:hasSurvey ;
+        sh:class chs:CulturalHeritageSurvey ;
+        sh:minCount 1 ;
+        sh:maxCount 24 ;
+        sh:message "A CulturalHeritageProject must have at least one chs:CulturalHeritageSurvey." ] .

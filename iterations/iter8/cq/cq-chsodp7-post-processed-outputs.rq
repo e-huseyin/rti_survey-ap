@@ -1,0 +1,58 @@
+# CQ7 — How are post-processed outputs (developed image sets, RTI models,
+#        renderings, published distributions) related to the underlying
+#        acquisition activity?
+#
+# Expected result: acquisition label + output label + output type + distribution label
+# Test dataset:    data/examples/
+# Ontology:        rupemagna-rti 1.4 — CHAD-AP Process Module (CRMdig)
+#
+# v1.4 notes:
+#  - chs:Observation / chs:produces are the wrong spine here. The processing chain lives
+#    in the Process Module: a crmdig:D2 acquisition L11_had_output the RawCaptureSet, then
+#    D10 software executions (RAWDevelopment, RTIFitting, RTIExport) chain via L10/L11.
+#  - rpm-rti:derivedFrom is the shortcut over (L11i_was_output_of ∘ L10_had_input); the KG
+#    asserts it explicitly at every step (RTIModel -> DevelopedImageSet -> RawCaptureSet),
+#    so this works without a reasoner.
+#  - each data object is published through rpm-rti:isDistributedAs -> dcat:Distribution.
+#
+# FIX (2026-07-19): the original query returned 15 noisy rows — one per rdf:type of each
+# output (including blank-node types and owl:NamedIndividual), because ?outputType was
+# unconstrained. Also, distributions in the KG are inconsistently labelled: some carry
+# rdfs:label (e.g. the PTM distribution), others only dct:title (e.g. the JPEG export) —
+# a plain rdfs:label join silently dropped the latter.
+# Fixed by: (1) restricting ?outputType to the four v1.4 process-module classes with a
+# FILTER, (2) DISTINCT, (3) COALESCE(rdfs:label, dct:title) for the distribution label.
+# Verified with rdflib against iterations/iter4/rupe-magna-knowledge-graph.ttl: now
+# returns exactly 3 clean rows (RawCaptureSet -> DevelopedImageSet -> RTIModel) for RTI-03.
+
+PREFIX chs:     <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX dct:     <http://purl.org/dc/terms/>
+PREFIX dcat:    <http://www.w3.org/ns/dcat#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?acquisitionLabel ?outputLabel ?outputType ?distributionLabel
+WHERE {
+    ?acquisition a crmdig:D2_Digitization_Process ;
+                 rdfs:label            ?acquisitionLabel ;
+                 crmdig:L11_had_output ?rawSet .
+
+    # the raw set itself plus everything derived from it downstream
+    ?output rpm-rti:derivedFrom* ?rawSet ;
+            rdfs:label           ?outputLabel .
+
+    OPTIONAL {
+        ?output a ?outputType .
+        FILTER (?outputType IN (rpm-rti:RawCaptureSet, rpm-rti:DevelopedImageSet,
+                                 rpm-rti:RTIModel, rpm-rti:RTIRendering))
+    }
+
+    OPTIONAL {
+        ?output rpm-rti:isDistributedAs ?distribution .
+        OPTIONAL { ?distribution rdfs:label ?distLabel1 }
+        OPTIONAL { ?distribution dct:title  ?distLabel2 }
+        BIND (COALESCE(?distLabel1, ?distLabel2) AS ?distributionLabel)
+    }
+}
+ORDER BY ?acquisitionLabel ?outputLabel

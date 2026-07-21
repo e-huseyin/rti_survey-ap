@@ -1,0 +1,6239 @@
+{
+  "iterations": [
+    {
+      "iteration": "iter0",
+      "kg_triples": 78846,
+      "onto_triples": 341,
+      "nb_cq": 8,
+      "nb_valid_cq": 0,
+      "cq_pass_rate_pct": 0.0,
+      "nb_shapes": 14,
+      "nb_validated_shapes": 6,
+      "shape_pass_rate_pct": 42.9,
+      "nb_shapes_no_data": 0,
+      "onto_classes": 18,
+      "onto_properties": 49,
+      "kg_classes": 21,
+      "kg_properties": 60,
+      "unused_classes_pct": 0,
+      "unused_properties_pct": 2,
+      "undeclared_kg_classes": 3,
+      "undeclared_kg_properties": 12,
+      "run_at": "21/07/2026 09:54:31"
+    },
+    {
+      "iteration": "iter1",
+      "kg_triples": 78846,
+      "onto_triples": 289,
+      "nb_cq": 8,
+      "nb_valid_cq": 0,
+      "cq_pass_rate_pct": 0.0,
+      "nb_shapes": 11,
+      "nb_validated_shapes": 9,
+      "shape_pass_rate_pct": 81.8,
+      "nb_shapes_no_data": 0,
+      "onto_classes": 18,
+      "onto_properties": 52,
+      "kg_classes": 21,
+      "kg_properties": 60,
+      "unused_classes_pct": 0,
+      "unused_properties_pct": 6,
+      "undeclared_kg_classes": 3,
+      "undeclared_kg_properties": 11,
+      "run_at": "21/07/2026 09:57:49"
+    },
+    {
+      "iteration": "iter2",
+      "kg_triples": 78846,
+      "onto_triples": 289,
+      "nb_cq": 29,
+      "nb_valid_cq": 15,
+      "cq_pass_rate_pct": 51.7,
+      "nb_shapes": 47,
+      "nb_validated_shapes": 23,
+      "shape_pass_rate_pct": 48.9,
+      "nb_shapes_no_data": 8,
+      "onto_classes": 79,
+      "onto_properties": 98,
+      "kg_classes": 42,
+      "kg_properties": 76,
+      "unused_classes_pct": 47,
+      "unused_properties_pct": 22,
+      "undeclared_kg_classes": 0,
+      "undeclared_kg_properties": 0,
+      "run_at": "21/07/2026 08:22:27"
+    },
+    {
+      "iteration": "iter3_0",
+      "kg_triples": 78773,
+      "onto_triples": 675,
+      "nb_cq": 10,
+      "nb_valid_cq": 4,
+      "cq_pass_rate_pct": 40.0,
+      "nb_shapes": 31,
+      "nb_validated_shapes": 8,
+      "shape_pass_rate_pct": 25.8,
+      "nb_shapes_no_data": 18,
+      "onto_classes": 61,
+      "onto_properties": 81,
+      "kg_classes": 21,
+      "kg_properties": 61,
+      "unused_classes_pct": 84,
+      "unused_properties_pct": 60,
+      "undeclared_kg_classes": 11,
+      "undeclared_kg_properties": 29,
+      "run_at": "21/07/2026 10:20:02"
+    },
+    {
+      "iteration": "iter3_1",
+      "kg_triples": 78773,
+      "onto_triples": 590,
+      "nb_cq": 10,
+      "nb_valid_cq": 4,
+      "cq_pass_rate_pct": 40.0,
+      "nb_shapes": 30,
+      "nb_validated_shapes": 8,
+      "shape_pass_rate_pct": 26.7,
+      "nb_shapes_no_data": 17,
+      "onto_classes": 57,
+      "onto_properties": 75,
+      "kg_classes": 21,
+      "kg_properties": 61,
+      "unused_classes_pct": 82,
+      "unused_properties_pct": 57,
+      "undeclared_kg_classes": 11,
+      "undeclared_kg_properties": 29,
+      "run_at": "21/07/2026 10:23:24"
+    },
+    {
+      "iteration": "iter3_2",
+      "kg_triples": 78773,
+      "onto_triples": 593,
+      "nb_cq": 10,
+      "nb_valid_cq": 4,
+      "cq_pass_rate_pct": 40.0,
+      "nb_shapes": 30,
+      "nb_validated_shapes": 8,
+      "shape_pass_rate_pct": 26.7,
+      "nb_shapes_no_data": 17,
+      "onto_classes": 57,
+      "onto_properties": 75,
+      "kg_classes": 21,
+      "kg_properties": 61,
+      "unused_classes_pct": 82,
+      "unused_properties_pct": 57,
+      "undeclared_kg_classes": 11,
+      "undeclared_kg_properties": 29,
+      "run_at": "21/07/2026 10:26:55"
+    },
+    {
+      "iteration": "iter3_3",
+      "kg_triples": 78773,
+      "onto_triples": 648,
+      "nb_cq": 10,
+      "nb_valid_cq": 4,
+      "cq_pass_rate_pct": 40.0,
+      "nb_shapes": 34,
+      "nb_validated_shapes": 9,
+      "shape_pass_rate_pct": 26.5,
+      "nb_shapes_no_data": 20,
+      "onto_classes": 58,
+      "onto_properties": 81,
+      "kg_classes": 21,
+      "kg_properties": 61,
+      "unused_classes_pct": 81,
+      "unused_properties_pct": 53,
+      "undeclared_kg_classes": 10,
+      "undeclared_kg_properties": 23,
+      "run_at": "21/07/2026 11:09:11"
+    },
+    {
+      "iteration": "iter3_4",
+      "kg_triples": 78773,
+      "onto_triples": 715,
+      "nb_cq": 10,
+      "nb_valid_cq": 4,
+      "cq_pass_rate_pct": 40.0,
+      "nb_shapes": 34,
+      "nb_validated_shapes": 12,
+      "shape_pass_rate_pct": 35.3,
+      "nb_shapes_no_data": 15,
+      "onto_classes": 60,
+      "onto_properties": 85,
+      "kg_classes": 21,
+      "kg_properties": 61,
+      "unused_classes_pct": 67,
+      "unused_properties_pct": 44,
+      "undeclared_kg_classes": 1,
+      "undeclared_kg_properties": 13,
+      "run_at": "21/07/2026 11:11:15"
+    },
+    {
+      "iteration": "iter4",
+      "kg_triples": 7303,
+      "onto_triples": 715,
+      "nb_cq": 29,
+      "nb_valid_cq": 25,
+      "cq_pass_rate_pct": 86.2,
+      "nb_shapes": 34,
+      "nb_validated_shapes": 20,
+      "shape_pass_rate_pct": 58.8,
+      "nb_shapes_no_data": 5,
+      "onto_classes": 60,
+      "onto_properties": 85,
+      "kg_classes": 67,
+      "kg_properties": 87,
+      "unused_classes_pct": 15,
+      "unused_properties_pct": 14,
+      "undeclared_kg_classes": 16,
+      "undeclared_kg_properties": 14,
+      "run_at": "21/07/2026 11:14:26"
+    },
+    {
+      "iteration": "iter5",
+      "kg_triples": 7303,
+      "onto_triples": 737,
+      "nb_cq": 29,
+      "nb_valid_cq": 25,
+      "cq_pass_rate_pct": 86.2,
+      "nb_shapes": 41,
+      "nb_validated_shapes": 21,
+      "shape_pass_rate_pct": 51.2,
+      "nb_shapes_no_data": 4,
+      "onto_classes": 64,
+      "onto_properties": 91,
+      "kg_classes": 67,
+      "kg_properties": 87,
+      "unused_classes_pct": 17,
+      "unused_properties_pct": 14,
+      "undeclared_kg_classes": 14,
+      "undeclared_kg_properties": 9,
+      "run_at": "21/07/2026 11:18:34"
+    },
+    {
+      "iteration": "iter6",
+      "kg_triples": 7303,
+      "onto_triples": 920,
+      "nb_cq": 29,
+      "nb_valid_cq": 25,
+      "cq_pass_rate_pct": 86.2,
+      "nb_shapes": 47,
+      "nb_validated_shapes": 23,
+      "shape_pass_rate_pct": 48.9,
+      "nb_shapes_no_data": 4,
+      "onto_classes": 79,
+      "onto_properties": 98,
+      "kg_classes": 67,
+      "kg_properties": 87,
+      "unused_classes_pct": 15,
+      "unused_properties_pct": 11,
+      "undeclared_kg_classes": 0,
+      "undeclared_kg_properties": 0,
+      "run_at": "21/07/2026 11:21:50"
+    },
+    {
+      "iteration": "iter7",
+      "kg_triples": 4457,
+      "onto_triples": 920,
+      "nb_cq": 29,
+      "nb_valid_cq": 15,
+      "cq_pass_rate_pct": 51.7,
+      "nb_shapes": 47,
+      "nb_validated_shapes": 23,
+      "shape_pass_rate_pct": 48.9,
+      "nb_shapes_no_data": 8,
+      "onto_classes": 79,
+      "onto_properties": 98,
+      "kg_classes": 42,
+      "kg_properties": 76,
+      "unused_classes_pct": 47,
+      "unused_properties_pct": 22,
+      "undeclared_kg_classes": 0,
+      "undeclared_kg_properties": 0,
+      "run_at": "21/07/2026 11:24:44"
+    },
+    {
+      "iteration": "iter8",
+      "kg_triples": 147715,
+      "onto_triples": 920,
+      "nb_cq": 29,
+      "nb_valid_cq": 21,
+      "cq_pass_rate_pct": 72.4,
+      "nb_shapes": 44,
+      "nb_validated_shapes": 31,
+      "shape_pass_rate_pct": 70.5,
+      "nb_shapes_no_data": 0,
+      "onto_classes": 79,
+      "onto_properties": 98,
+      "kg_classes": 69,
+      "kg_properties": 89,
+      "unused_classes_pct": 13,
+      "unused_properties_pct": 9,
+      "undeclared_kg_classes": 0,
+      "undeclared_kg_properties": 0,
+      "run_at": "21/07/2026 16:26:55"
+    },
+    {
+      "iteration": "iter9",
+      "kg_triples": 147715,
+      "onto_triples": 875,
+      "nb_cq": 29,
+      "nb_valid_cq": 26,
+      "cq_pass_rate_pct": 89.7,
+      "nb_shapes": 42,
+      "nb_validated_shapes": 29,
+      "shape_pass_rate_pct": 69.0,
+      "nb_shapes_no_data": 0,
+      "onto_classes": 76,
+      "onto_properties": 92,
+      "kg_classes": 69,
+      "kg_properties": 89,
+      "unused_classes_pct": 9,
+      "unused_properties_pct": 3,
+      "undeclared_kg_classes": 0,
+      "undeclared_kg_properties": 0,
+      "run_at": "21/07/2026 17:49:37"
+    },
+    {
+      "iteration": "iter10",
+      "kg_triples": 147715,
+      "onto_triples": 875,
+      "nb_cq": 28,
+      "nb_valid_cq": 26,
+      "cq_pass_rate_pct": 92.9,
+      "nb_shapes": 42,
+      "nb_validated_shapes": 32,
+      "shape_pass_rate_pct": 76.2,
+      "nb_shapes_no_data": 0,
+      "onto_classes": 75,
+      "onto_properties": 92,
+      "kg_classes": 69,
+      "kg_properties": 89,
+      "unused_classes_pct": 8,
+      "unused_properties_pct": 3,
+      "undeclared_kg_classes": 0,
+      "undeclared_kg_properties": 0,
+      "run_at": "21/07/2026 21:02:40"
+    }
+  ],
+  "shapes": [
+    {
+      "key": "PhotographicDocumentation (Auto-generated)",
+      "iter0": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter1": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter2": null,
+      "iter3_0": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_1": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_2": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_3": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_4": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter4": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 3
+      },
+      "iter7": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 9
+      },
+      "iter8": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter9": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter10": {
+        "name": "PhotographicDocumentation",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 80
+      }
+    },
+    {
+      "key": "Measurement (Auto-generated)",
+      "iter0": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter1": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter2": null,
+      "iter3_0": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_1": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_2": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_3": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_4": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter4": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 6
+      },
+      "iter5": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 6
+      },
+      "iter6": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 6
+      },
+      "iter7": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 10
+      },
+      "iter8": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 6
+      },
+      "iter9": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 6
+      },
+      "iter10": {
+        "name": "Measurement",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "MeasurementCollection (Auto-generated)",
+      "iter0": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter1": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter2": null,
+      "iter3_0": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_1": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_2": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_3": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_4": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter4": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "MeasurementCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "ArchaeologicalProperty (Auto-generated)",
+      "iter0": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter1": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter2": null,
+      "iter3_0": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 5
+      },
+      "iter3_1": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 5
+      },
+      "iter3_2": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 5
+      },
+      "iter3_3": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 5
+      },
+      "iter3_4": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 5
+      },
+      "iter4": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter5": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter6": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter7": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 11
+      }
+    },
+    {
+      "key": "CulturalHeritageProject (Auto-generated)",
+      "iter0": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter4": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter7": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter8": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "CulturalHeritageProject",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "CulturalHeritageSurvey (Auto-generated)",
+      "iter0": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter1": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter2": null,
+      "iter3_0": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter4": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter5": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter6": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter7": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 24
+      }
+    },
+    {
+      "key": "EquipmentConfiguration (Auto-generated)",
+      "iter0": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter4": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "EquipmentConfiguration",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Observation (Auto-generated)",
+      "iter0": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter1": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter2": null,
+      "iter3_0": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter4": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "Observation",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "ObservationCollection (Auto-generated)",
+      "iter0": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter4": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "ObservationCollection",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "AgentRole (Auto-generated)",
+      "iter0": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter1": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter2": null,
+      "iter3_0": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_1": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_2": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_3": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_4": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter4": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter8": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "AgentRole",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Dataset (Auto-generated)",
+      "iter0": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter1": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter2": null,
+      "iter3_0": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_1": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_2": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_3": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_4": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter4": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter5": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter6": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 3
+      },
+      "iter7": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter8": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter9": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter10": {
+        "name": "Dataset",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 24
+      }
+    },
+    {
+      "key": "DatasetSeries (Auto-generated)",
+      "iter0": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 7
+      },
+      "iter1": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 7
+      },
+      "iter2": null,
+      "iter3_0": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_1": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_2": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_3": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_4": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter4": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter7": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 6
+      },
+      "iter8": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "DatasetSeries",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Distribution (Auto-generated)",
+      "iter0": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter1": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter2": null,
+      "iter3_0": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_1": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_2": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_3": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_4": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 6
+      },
+      "iter4": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter5": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter6": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter7": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter8": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter9": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter10": {
+        "name": "Distribution",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 30
+      }
+    },
+    {
+      "key": "Person (Auto-generated)",
+      "iter0": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter1": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter2": null,
+      "iter3_0": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_1": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_2": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_3": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_4": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter4": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "Person",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "PhotographicDocumentation",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "PhotographicDocumentation",
+        "kind": null,
+        "status": "fail",
+        "violations": 3
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "Measurement",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "Measurement",
+        "kind": null,
+        "status": "fail",
+        "violations": 10
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "CulturalHeritageProject",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "CulturalHeritageProject",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "CulturalHeritageSurvey",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "CulturalHeritageSurvey",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "EquipmentConfiguration",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "EquipmentConfiguration",
+        "kind": null,
+        "status": "fail",
+        "violations": 4
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "ObservationCollection",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "ObservationCollection",
+        "kind": null,
+        "status": "fail",
+        "violations": 1
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "Observation",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "Observation",
+        "kind": null,
+        "status": "fail",
+        "violations": 6
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "AgentRole",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "AgentRole",
+        "kind": null,
+        "status": "fail",
+        "violations": 1
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "DatasetSeries",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "DatasetSeries",
+        "kind": null,
+        "status": "fail",
+        "violations": 5
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "Dataset",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "Dataset",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "Distribution",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "Distribution",
+        "kind": null,
+        "status": "fail",
+        "violations": 4
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "MeasurementCollection",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "MeasurementCollection",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "ArchaeologicalPark",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "ArchaeologicalPark",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "ArchaeologicalProperty",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "ArchaeologicalProperty",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "Equipment",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "Equipment",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "Hardware",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "Hardware",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "Result",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "Result",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "Software",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "Software",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "CulturalInstituteOrSite",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "CulturalInstituteOrSite",
+        "kind": null,
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "E52_Time-Span",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "E52_Time-Span",
+        "kind": null,
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "E7_Activity",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "E7_Activity",
+        "kind": null,
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "D10_Software_Execution",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "D10_Software_Execution",
+        "kind": null,
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "D2_Digitization_Process",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "D2_Digitization_Process",
+        "kind": null,
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "D9_Data_Object",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "D9_Data_Object",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "Person",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "Person",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "Geometry",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "Geometry",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "RTIFitting",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "RTIFitting",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "RTIMethod",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "RTIMethod",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "RTIModel",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "RTIModel",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "RockArtFigure",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "RockArtFigure",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "RockArtSite",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "RockArtSite",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "TimeInterval",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "TimeInterval",
+        "kind": null,
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "QualityAssessment",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "QualityAssessment",
+        "kind": null,
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "Grade",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "Grade",
+        "kind": null,
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "AssessmentCriterion",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "name": "AssessmentCriterion",
+        "kind": null,
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "PhotographicDocumentation (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 3
+      },
+      "iter3_1": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 3
+      },
+      "iter3_2": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 3
+      },
+      "iter3_3": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 3
+      },
+      "iter3_4": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 3
+      },
+      "iter4": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter5": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter6": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter7": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 3
+      },
+      "iter8": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 8
+      },
+      "iter9": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 8
+      },
+      "iter10": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Measurement (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 21
+      },
+      "iter3_1": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 21
+      },
+      "iter3_2": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 21
+      },
+      "iter3_3": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 21
+      },
+      "iter3_4": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 21
+      },
+      "iter4": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 21
+      },
+      "iter5": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 8
+      },
+      "iter6": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 8
+      },
+      "iter7": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 10
+      },
+      "iter8": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 8
+      },
+      "iter9": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 8
+      },
+      "iter10": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "CulturalHeritageSurvey (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter5": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter6": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter7": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter9": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter10": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 24
+      }
+    },
+    {
+      "key": "EquipmentConfiguration (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter5": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 5
+      },
+      "iter6": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 5
+      },
+      "iter7": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter8": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter9": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter10": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "ObservationCollection (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter5": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter6": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter7": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter8": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter9": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter10": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 3
+      }
+    },
+    {
+      "key": "Observation (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter5": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 3
+      },
+      "iter6": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 3
+      },
+      "iter7": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 6
+      },
+      "iter8": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter9": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter10": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 56
+      }
+    },
+    {
+      "key": "AgentRole (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 27
+      },
+      "iter3_1": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 27
+      },
+      "iter3_2": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 27
+      },
+      "iter3_3": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 27
+      },
+      "iter3_4": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 27
+      },
+      "iter4": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 5
+      },
+      "iter5": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 5
+      },
+      "iter6": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 5
+      },
+      "iter7": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter8": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Dataset (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter3_1": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter3_2": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter3_3": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter3_4": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter4": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter6": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter7": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter9": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter10": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 24
+      }
+    },
+    {
+      "key": "ArchaeologicalPark (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "ArchaeologicalPark",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "ArchaeologicalPark",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "ArchaeologicalPark",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "ArchaeologicalPark",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "ArchaeologicalPark",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "ArchaeologicalPark",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "ArchaeologicalPark",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "ArchaeologicalPark",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "ArchaeologicalPark",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "ArchaeologicalPark",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "ArchaeologicalPark",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "ArchaeologicalPark",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "CulturalInstituteOrSite (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "CulturalInstituteOrSite",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "CulturalInstituteOrSite",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "CulturalInstituteOrSite",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "CulturalInstituteOrSite",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "CulturalInstituteOrSite",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "CulturalInstituteOrSite",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter5": {
+        "name": "CulturalInstituteOrSite",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter6": {
+        "name": "CulturalInstituteOrSite",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter7": {
+        "name": "CulturalInstituteOrSite",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter8": {
+        "name": "CulturalInstituteOrSite",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "E13_Attribute_Assignment (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "E13_Attribute_Assignment",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "E52_Time-Span (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "E52_Time-Span",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "E52_Time-Span",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "E52_Time-Span",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "E52_Time-Span",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "E52_Time-Span",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "E52_Time-Span",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "E52_Time-Span",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "E52_Time-Span",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "E52_Time-Span",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter8": {
+        "name": "E52_Time-Span",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "D10_Software_Execution (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "D10_Software_Execution",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "D10_Software_Execution",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "D10_Software_Execution",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "D10_Software_Execution",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "D10_Software_Execution",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "D10_Software_Execution",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter5": {
+        "name": "D10_Software_Execution",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter6": {
+        "name": "D10_Software_Execution",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter7": {
+        "name": "D10_Software_Execution",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter8": {
+        "name": "D10_Software_Execution",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "D10_Software_Execution",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "D10_Software_Execution",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "D2_Digitization_Process (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "D2_Digitization_Process",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "D2_Digitization_Process",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "D2_Digitization_Process",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "D2_Digitization_Process",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "D2_Digitization_Process",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "D2_Digitization_Process",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "D2_Digitization_Process",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "D2_Digitization_Process",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "D2_Digitization_Process",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter8": {
+        "name": "D2_Digitization_Process",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "D2_Digitization_Process",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "D2_Digitization_Process",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "D9_Data_Object (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "D9_Data_Object",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "D9_Data_Object",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "D9_Data_Object",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "D9_Data_Object",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "D9_Data_Object",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "D9_Data_Object",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "D9_Data_Object",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "D9_Data_Object",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "D9_Data_Object",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "D9_Data_Object",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "D9_Data_Object",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "D9_Data_Object",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Grade (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "Grade",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "TimeInterval (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": {
+        "name": "TimeInterval",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_1": {
+        "name": "TimeInterval",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "TimeInterval",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "TimeInterval",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "TimeInterval",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "TimeInterval",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "TimeInterval",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "TimeInterval",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "TimeInterval",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "TimeInterval",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "TimeInterval",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "TimeInterval",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "E7_Activity (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": {
+        "name": "E7_Activity",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_2": {
+        "name": "E7_Activity",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_3": {
+        "name": "E7_Activity",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "E7_Activity",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "E7_Activity",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "E7_Activity",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "E7_Activity",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "E7_Activity",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter8": {
+        "name": "E7_Activity",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "E7_Activity",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "E7_Activity",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Equipment (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": {
+        "name": "Equipment",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "Equipment",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "Equipment",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "Equipment",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "Equipment",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "Equipment",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "Equipment",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "Equipment",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "Equipment",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Software (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": {
+        "name": "Software",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "Software",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "Software",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "Software",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "Software",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "Software",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "Software",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "Software",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "Software",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Geometry (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": {
+        "name": "Geometry",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter3_4": {
+        "name": "Geometry",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter4": {
+        "name": "Geometry",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "Geometry",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "Geometry",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "Geometry",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "Geometry",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "Geometry",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "Geometry",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "RTIModel (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": {
+        "name": "RTIModel",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter3_4": {
+        "name": "RTIModel",
+        "kind": "Auto-generated",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter4": {
+        "name": "RTIModel",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter5": {
+        "name": "RTIModel",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "RTIModel",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "RTIModel",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "RTIModel",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "RTIModel",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "RTIModel",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "CulturalHeritageProject (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": {
+        "name": "CulturalHeritageProject",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "CulturalHeritageProject",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "CulturalHeritageProject",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "CulturalHeritageProject",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "CulturalHeritageProject",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "CulturalHeritageProject",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "DatasetSeries (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": {
+        "name": "DatasetSeries",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 3
+      },
+      "iter6": {
+        "name": "DatasetSeries",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 3
+      },
+      "iter7": {
+        "name": "DatasetSeries",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 5
+      },
+      "iter8": {
+        "name": "DatasetSeries",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "DatasetSeries",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "DatasetSeries",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Distribution (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": {
+        "name": "Distribution",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter6": {
+        "name": "Distribution",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter7": {
+        "name": "Distribution",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 4
+      },
+      "iter8": {
+        "name": "Distribution",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter9": {
+        "name": "Distribution",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter10": {
+        "name": "Distribution",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 30
+      }
+    },
+    {
+      "key": "QualityAssessment (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": {
+        "name": "QualityAssessment",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter6": {
+        "name": "QualityAssessment",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter7": {
+        "name": "QualityAssessment",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "Grade (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": {
+        "name": "Grade",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter6": {
+        "name": "Grade",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter7": {
+        "name": "Grade",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "AssessmentCriterion (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": {
+        "name": "AssessmentCriterion",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter6": {
+        "name": "AssessmentCriterion",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter7": {
+        "name": "AssessmentCriterion",
+        "kind": "Manual",
+        "status": "no_data",
+        "violations": null
+      },
+      "iter8": null,
+      "iter9": null,
+      "iter10": null
+    },
+    {
+      "key": "RockArtFigure (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": {
+        "name": "RockArtFigure",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter6": {
+        "name": "RockArtFigure",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "RockArtFigure",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter8": {
+        "name": "RockArtFigure",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter9": {
+        "name": "RockArtFigure",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter10": {
+        "name": "RockArtFigure",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Hardware (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": {
+        "name": "Hardware",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "Hardware",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "Hardware",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "Hardware",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "Hardware",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Result (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": {
+        "name": "Result",
+        "kind": "Auto-generated",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter7": {
+        "name": "Result",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "Result",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "Result",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "Result",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "RTIFitting (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": {
+        "name": "RTIFitting",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "RTIFitting",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "RTIFitting",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "RTIFitting",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "RTIFitting",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "RTIMethod (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": {
+        "name": "RTIMethod",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "RTIMethod",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "RTIMethod",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "RTIMethod",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "RTIMethod",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "RockArtFigure (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": {
+        "name": "RockArtFigure",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "RockArtFigure",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "RockArtFigure",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "RockArtFigure",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "RockArtFigure",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "RockArtSite (Auto-generated)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": {
+        "name": "RockArtSite",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter7": {
+        "name": "RockArtSite",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter8": {
+        "name": "RockArtSite",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter9": {
+        "name": "RockArtSite",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10": {
+        "name": "RockArtSite",
+        "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      }
+    }
+  ],
+  "cqs": [
+    {
+      "key": "CQ1",
+      "question": "Which survey or investigation activities were performed on a given cultural property or on a specific feature of interest?",
+      "iter0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter2": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter3_0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_3": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_4": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter4": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 48
+      }
+    },
+    {
+      "key": "CQ2",
+      "question": "Which method or investigation technique was adopted in a specific survey or investigation activity?",
+      "iter0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter2": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter3_0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_3": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_4": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter4": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 1221
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 1221
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 1221
+      }
+    },
+    {
+      "key": "CQ3",
+      "question": "Which observations were produced during a given survey or investigation activity?",
+      "iter0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": {
+        "status": "ok",
+        "count": 2202
+      },
+      "iter3_1": {
+        "status": "ok",
+        "count": 2202
+      },
+      "iter3_2": {
+        "status": "ok",
+        "count": 2202
+      },
+      "iter3_3": {
+        "status": "ok",
+        "count": 2202
+      },
+      "iter3_4": {
+        "status": "ok",
+        "count": 2202
+      },
+      "iter4": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 24
+      }
+    },
+    {
+      "key": "CQ4",
+      "question": "Which experts participated in the survey or investigation activity, and with which roles?",
+      "iter0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_3": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_4": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter4": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 50
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 50
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 96
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 96
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 96
+      }
+    },
+    {
+      "key": "CQ5",
+      "question": "Which hardware, software, and technical configurations were used to conduct a specific survey or investigation activity?",
+      "iter0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter2": {
+        "status": "ok",
+        "count": 144
+      },
+      "iter3_0": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter3_1": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter3_2": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter3_3": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter3_4": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter4": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 144
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 144
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 144
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 5271
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 5271
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 5271
+      }
+    },
+    {
+      "key": "CQ6",
+      "question": "What interpretations or claims are supported by the observations produced during a survey?",
+      "iter0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_3": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_4": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter4": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 25
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 25
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 48
+      }
+    },
+    {
+      "key": "CQ7",
+      "question": "How are post-processed outputs (e.g., interactive images, spectra, datasets) related to the underlying acquisition or observation activities?",
+      "iter0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter2": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter3_0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_3": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_4": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter4": {
+        "status": "ok",
+        "count": 3
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 24
+      }
+    },
+    {
+      "key": "CQ8",
+      "question": "Which acquisition parameters (e.g., exposure time, ISO, aperture) characterised a specific photographic acquisition cycle within a survey? a-dd:MeasurementCollection (≡ chs:EquipmentConfiguration).",
+      "iter0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter2": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter3_0": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_3": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_4": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter4": {
+        "status": "ok",
+        "count": 4
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 48
+      }
+    },
+    {
+      "key": "CQ9",
+      "question": "CQ1 How many files are there for each file format in the dataset?\"",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter3_0": {
+        "status": "ok",
+        "count": 3
+      },
+      "iter3_1": {
+        "status": "ok",
+        "count": 3
+      },
+      "iter3_2": {
+        "status": "ok",
+        "count": 3
+      },
+      "iter3_3": {
+        "status": "ok",
+        "count": 3
+      },
+      "iter3_4": {
+        "status": "ok",
+        "count": 3
+      },
+      "iter4": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 3
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 3
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 3
+      }
+    },
+    {
+      "key": "CQ10",
+      "question": "CQ-A2 — Which procedure (E29) and which technique (E55) characterise an acquisition? Exercises §3 dual method typing: the changelog's headline claim that chs:useMethod -> rpm-rti:RTIMethod (P33/E29) is paralleled by crm:P32_used_general_technique -> rpm-rti:tech-rti (E55). A survey ontology without the CHAD-AP dual typing returns only one column. Supersedes old CQ2. Source:   iterations/iter4/cq/competency-questions-v1.4.md KG-completeness note (verified 2026-07-19 with rdflib): only rpm-rti:survey-RTI-03 has a populated Survey layer in the current iter4 KG — see cq-chsodp1-survey-target.rq / cq-A1-survey-figure.rq for the full finding. This query correctly returns 1 row.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter3_0": {
+        "status": "ok",
+        "count": 11
+      },
+      "iter3_1": {
+        "status": "ok",
+        "count": 11
+      },
+      "iter3_2": {
+        "status": "ok",
+        "count": 11
+      },
+      "iter3_3": {
+        "status": "ok",
+        "count": 11
+      },
+      "iter3_4": {
+        "status": "ok",
+        "count": 11
+      },
+      "iter4": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 24
+      }
+    },
+    {
+      "key": "CQ11",
+      "question": "CQ-B2 — Confirm the JPEG is a derivative, not a sibling result of the exposure. ⚙ Exercises §4 directly: the model's correctness hinges on the RAF being the observation's result while the JPEG is the output of rpm-rti:RAWDevelopment. This CQ should return, per observation, its RAF result AND the developed image that derivedFrom it — and the developed image must NOT appear as a chs:hasResult of the observation. Entailment note: relies on the rpm-rti:derivedFrom property chain (L11i_was_output_of o L10_had_input). Run against a materialised graph (or an OWL-RL reasoner). Source:   iterations/iter4/cq/competency-questions-v1.4.md Verified 2026-07-19 with rdflib against rupe-magna-knowledge-graph.ttl + rupemagna-rti-1_5.2.ttl: 0 rows. This is not a query bug — it is exactly the diagnostic this CQ is designed to run, and it fails the test. chs:hasResult is asserted exactly ONCE in the whole KG, on the ObservationCollection itself (rpm-rti:ocoll-RTI-03 chs:hasResult rpm-rti:data-RTI-03), never on an individual chs:Observation. So the mandatory `?obs ... chs:hasResult ?raf` pattern never matches, and the query correctly reports that the \"each Observation yields exactly one chs:hasResult\" premise (Group B's stated design intent) does not hold in this KG snapshot. Left unchanged per project decision: fix broken queries, but don't weaken a query's semantics just to force a non-empty result, and don't touch the KG/ontology. See also cq-chsodp3-observations.rq / cq-B1-observation-result.rq, which surface the same gap less directly (their OPTIONAL hasResult always comes back unbound).",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter5": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter6": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 933
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 933
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 933
+      }
+    },
+    {
+      "key": "CQ12",
+      "question": "CQ-C2 — Does role assignment reach the processing stages, not just acquisition? Exercises the §7 domain broadening specifically: retrieve roles attached to crmdig:D10_Software_Execution activities. Empty result here means the broadening from survey->E7_Activity is not being used by the data. Source:   iterations/iter4/cq/competency-questions-v1.4.md FIX (2026-07-19): AgentRole->Agent joined via acore:hasAgent (0 uses in KG, same bug as CQ4/CQ-C1) — corrected to acore:hasAgentRole, the predicate the KG actually uses for that hop. Verified 2026-07-19 (rdflib): still 0 rows after the fix, and that is the CORRECT, expected answer for the current KG — not a residual bug. There are zero acore:hasAgentRole triples on any crmdig:D10_Software_Execution anywhere in the KG (the only agent-role assignment in the whole graph is on survey-RTI-03 itself). This is exactly the diagnostic this CQ was designed to run: it confirms the §7 domain broadening (role assignment reaching processing steps, not just acquisition) is not yet exercised by the data.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter5": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter6": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter9": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter10": {
+        "status": "no_results",
+        "count": 0
+      }
+    },
+    {
+      "key": "CQ13",
+      "question": "CQ-D2 — Which exposure parameters (ISO, aperture, shutter, focal length) characterise a session, with value and unit? Exercises §5/§6: chs:EquipmentConfiguration is itself an add:MeasurementCollection grouping the four exposure measurements directly via add:hasMeasurement; value is muapit:value (MU ns), unit via muapit:hasMeasurementUnit. Supersedes old CQ8. Source:   iterations/iter4/cq/competency-questions-v1.4.md also loaded (measurement-type/unit rdfs:label live in the TBox, not the instance data). FIX (2026-07-19): EquipmentConfiguration does not carry add:hasMeasurement directly — it points via add:hasMeasurementCollection to a separate MeasurementCollection individual, and the exposure measurements hang off THAT collection (same bug as old CQ8). Added the missing hop, plus an @en language filter (units carry both @en and @it rdfs:label, which otherwise doubles every row). Verified with rdflib against rupe-magna-knowledge-graph.ttl + rupemagna-rti-1_5.2.ttl: was 0 rows, now returns exactly 4 (ISO, exposure time, aperture, focal length) for RTI-03. KG-completeness note: only RTI-03 has a populated EquipmentConfiguration in the current iter4 KG, so 4 rows (1 session x 4 parameters) is the complete, correct answer, not a partial one — see the master KG-completeness finding noted in cq-A1-survey-figure.rq / cq-D1-hardware-software.rq.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 4
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 4
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 97
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 97
+      }
+    },
+    {
+      "key": "CQ14",
+      "question": "CQ-E2 — Which PTM/RTI header parameters (crop origin, n-planes, open flag) are recorded, and on what? ⚠ Exercises §6's three new mtype-ptm-* types. Surfaces a gap (see \"Gaps\" in competency-questions-v1.4.md) — the profile narrows add:hasMeasurementCollection to PhotographicDocumentation, so there is no profiled path attaching these header measurements to the rpm-rti:RTIModel / -ptm distribution. The query is written attachment-agnostically and will bind only if the data (or a fixed TBox) provides a link. Source:   iterations/iter4/cq/competency-questions-v1.4.md FIX (2026-07-19): the carrier path `(add:hasMeasurementCollection|^rpm-rti:isDistributedAs)?` used a trailing `?` (zero-or-one) on the whole alternation. Since the group is already inside an OPTIONAL{}, the extra `?` let the zero-length match bind ?carrier to the MeasurementCollection itself (which also carries an rdfs:label) IN ADDITION TO the real 1-hop carrier (the distribution) — doubling every row (48->96 for 2 param types x 24 hits x 2 carrier bindings). Removed the `?`; the outer OPTIONAL{} already handles \"no carrier found\" gracefully. Verified with rdflib: 96 rows -> 48. Two genuine, unrelated data findings surfaced (not fixed, per project decision to leave the KG/ontology alone): 1. rpm-rti:mtype-ptm-open is declared in the ontology (comment at rupemagna-rti-1_5.2.ttl line ~156, \"PTM header (3): ...crop-origin, nplanes, open\") but has 0 uses anywhere in the KG. The closest data analog — the \"OpenLime viewer\" boolean flag — is typed rpm-rti:mtype-rti-openlime instead. Left the VALUES clause as originally specified (matching the ontology's own documented PTM-header triad) rather than silently swapping in a differently-scoped type. 2. Same KG-completeness gap as elsewhere: PTM header measurements exist for all 24 sessions, but distributions only carry a label for the small subset with a-dd:hasMeasurementCollection asserted; verified counts are per-session-correct (24 hits per populated param type), not per-CQ-doc's illustrative \"how many total\" framing.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 48
+      }
+    },
+    {
+      "key": "CQ15",
+      "question": "CQ-F2 — From which raw capture set is a given RTI model derived (transitively)? ⚙ Exercises §3's property-chain inference directly: rpm-rti:derivedFrom should chain RTIModel -> DevelopedImageSet -> RawCaptureSet. If the reasoner (or materialisation) is off, this returns nothing — which is itself the test that the chain axiom is doing work. Reasoner-free variant: replace rpm-rti:derivedFrom+ with the explicit walk (crmdig:L11i_was_output_of/crmdig:L10_had_input)+ Source:   iterations/iter4/cq/competency-questions-v1.4.md",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "ok",
+        "count": 25
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 25
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 25
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 25
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 48
+      }
+    },
+    {
+      "key": "CQ16",
+      "question": "CQ-G2 — Which acquisition datasets make up a figure's series, and how many files does each distribution hold? Exercises the DCAT dataset/series structure: dcat:DatasetSeries (F01-F11), dcat:inSeries/seriesMember, dcat:distribution, schema:numberOfItems (48 for jpg/raf, 1 for ptm). Source:   iterations/iter4/cq/competency-questions-v1.4.md FIX (2026-07-19): dcat:DatasetSeries individuals in the KG carry dct:title but no rdfs:label (e.g. rpm-rti:series-F01); the same is true of the member dataset itself (rpm-rti:data-RTI-03 has dct:title only) and of some distributions (e.g. the JPEG distribution) — a plain `rdfs:label` join on any of the three silently dropped them, returning 0 rows. Fixed with COALESCE(rdfs:label, dct:title) for the series, dataset, and distribution labels (same pattern as CQ7's fix). Verified with rdflib: 0 rows -> 1 row (series-F01 / RTI-03 / both distributions). KG-completeness note: rpm-rti:series-F01 is the only dcat:DatasetSeries whose member dataset (data-RTI-03) is fully populated in the current iter4 KG — see the master finding in cq-A1-survey-figure.rq / cq-D1-hardware-software.rq. 1 row is the correct, complete answer.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 67
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 67
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 67
+      }
+    },
+    {
+      "key": "CQ17",
+      "question": "Which method or investigation technique was adopted in a specific survey or investigation activity? v1.4 notes: - property is chs:useMethod (⊑ crm:P33), NOT chs:usesMethod. - the RTI procedure individual is an rpm-rti:RTIMethod (⊑ chs:Method). - an E55 technique (rpm-rti:tech-rti) is also available via crm:P32; add a UNION on P32 if you also want the technique typing. KG-completeness note (verified 2026-07-19 with rdflib): only rpm-rti:survey-RTI-03 has a populated Survey layer in the current iter4 KG — see cq-chsodp1-survey-target.rq / cq-A1-survey-figure.rq for the full finding. This query correctly returns 1 row.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 50
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 24
+      }
+    },
+    {
+      "key": "CQ18",
+      "question": "CQ10 (originally labelled \"CQ2\" in this file) — For each figure, how many JPEG / RAW / RTI files document it? (JPEG + RAW summed from numberOfItems; RTI counted as distributions). Traverses survey->figure via a-cd:isSurveyOn, filtering to actual rock-art figures (not the co-asserted site). FIX (2026-07-19): two bugs. 1. `chs:isSurveyOn` does not exist in v1.4 — the survey->target predicate is `a-cd:isSurveyOn` (context-description namespace). chs:isSurveyOn has 0 KG uses. 2. The site-exclusion filter `CONTAINS(STR(?figure), \"/figure/\")` never matched anything — v1.4 URIs are `rpm-rti:fig-F01` etc. (a \"#fig-\" fragment, not a \"/figure/\" path segment), so the filter silently discarded every row, including genuine figures. Replaced with a type check (`?figure a rpm-rti:RockArtFigure`), which is exactly what distinguishes a figure from the co-asserted rpm-rti:RockArtSite / external Wikidata link on the same isSurveyOn triple. Verified with rdflib against rupe-magna-knowledge-graph.ttl: now returns 1 row (fig-F01: 48 JPEG, 0 RAW, 1 RTI). RAW is genuinely 0 — the DCAT layer currently publishes only a JPEG and a PTM/RTI(WEB) distribution per session, no separate RAF distribution; this is a real data/profile gap, not a query bug.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 4
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 11
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 11
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 11
+      }
+    },
+    {
+      "key": "CQ19",
+      "question": "CQ-F3 — Full lineage of an RTI model back to the physical figure, with actors and software. ⚙ Integrative provenance CQ spanning §2/§3/§7: figure -> digitised-by acquisition -> raw set -> derivation chain -> model, annotated with who carried out the acquisition and which software fitted the model. This is the flagship \"does the whole CHAD-AP spine connect end to end?\" question. Source:   iterations/iter4/cq/competency-questions-v1.4.md FIX (2026-07-19): the photographer OPTIONAL joined AgentRole->Agent via acore:hasAgent, a property with 0 uses in the KG (same bug as CQ4/CQ-C1) — the KG reuses acore:hasAgentRole for both survey->AgentRole and AgentRole->Agent. Verified with rdflib: photographerName now binds (\"Hüseyin Erdoğan\") instead of coming back unbound. KG-completeness note (verified 2026-07-19): only rpm-rti:survey-RTI-03 has a populated Survey/ObservationCollection layer in the current iter4 KG — the other 23 sessions' survey-RTI-XX individuals are referenced (e.g. via prov:wasGeneratedBy) but never declared as subjects (no type, no properties). So this query — correctly — returns exactly 1 row (RTI-03's full lineage), not 24. That is a KG-generation gap, not a query defect.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 144
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 24
+      }
+    },
+    {
+      "key": "CQ20",
+      "question": "CQ-G3 — Where is a rock-art figure located, and which site is it part of? Exercises §9: the new CRM-typed rpm-rti:RockArtFigure / rpm-rti:RockArtSite, geo:lat/long/alt on the figure, and arco:isPartOf to the park/site. Source:   iterations/iter4/cq/competency-questions-v1.4.md",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "ok",
+        "count": 12
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 12
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 12
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 12
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 12
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 12
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 12
+      }
+    },
+    {
+      "key": "CQ21",
+      "question": "Which observations were produced during a given survey or investigation activity? v1.4 notes: - there is no chs:hasObservation. A survey reaches its 48 Observations through the ObservationCollection: chs:hasObservationCollection → chs:hasMember. - an Observation yields ONE result via chs:hasResult (the RAF acd:PhotographicDocumentation); the JPEG is a downstream derivative of rpm-rti:RAWDevelopment, not a sibling result. Data findings (verified 2026-07-19 with rdflib, not fixed per project decision to leave the KG/ontology alone): 1. Only rpm-rti:survey-RTI-03 has a populated Survey/ObservationCollection layer in the current iter4 KG — see cq-chsodp1-survey-target.rq / cq-A1-survey-figure.rq for the full finding. This query correctly returns 48 rows, all from RTI-03. 2. chs:hasResult is asserted exactly ONCE in the whole KG — on the ObservationCollection itself, pointing to the Dataset (rpm-rti:ocoll-RTI-03 chs:hasResult rpm-rti:data-RTI-03), never on an individual chs:Observation. So ?resultLabel is unbound for all 48 rows; the \"one result per observation\" premise in the v1.4 notes above does not hold in this KG snapshot (see also cq-B2-jpeg-derivative.rq / CQ-B2, which surfaces the same gap directly).",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 25
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 1221
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 1221
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 1221
+      }
+    },
+    {
+      "key": "CQ22",
+      "question": "CQ-F4 — Can every activity of one acquisition session be enumerated uniformly as crm:E7_Activity, with its aat type? Exercises §2 (the point of the CRM alignment) together with §3. Acquisition (D2) and all processing steps (D10) should be reachable as E7_Activity and carry a crm:P2_has_type AAT code (data processing / modelling / saving). Tests whether the alignment actually enables cross-stage abstraction. Executions are gathered through the shared data-object chain, since there is no direct session->step link (see Gaps). Source:   iterations/iter4/cq/competency-questions-v1.4.md Verification caveat (2026-07-19): rdflib returns 49 rows (full 24-session coverage: 1 RTISurvey + 24 RAWDevelopment + 24 RTIFitting). Isolating the join manually (`?acq a crmdig:D2_Digitization_Process ; crmdig:L11_had_output ?seed` — which only ever binds to survey-RTI-03/ocoll-RTI-03, since the other 23 sessions' Survey individuals are unpopulated, see cq-chsodp1-survey-target.rq / cq-A1-survey-figure.rq) suggests the UNION branch's `?obj rpm-rti:derivedFrom* ?seed` should restrict to RTI-03's own chain only (~3 activities), not all 24 sessions'. The 49-row result may be an rdflib property-path/UNION evaluation artifact rather than ground truth — I could not fully resolve the discrepancy with local tooling and did not want to guess-edit a query whose bug status is unconfirmed. Left unchanged; recommend re-checking this one against the actual production endpoint (Jena/Fuseki via the X-DigCheck portal) before trusting either row count.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 25
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 49
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 49
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "error",
+        "count": null
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 72
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 72
+      }
+    },
+    {
+      "key": "CQ23",
+      "question": "CQ-G4 — Which renderings were produced from a given RTI model? ⚠ Exercises §3's explicit model-vs-rendering distinction (rpm-rti:RTIRendering != rpm-rti:RTIModel). Surfaces a gap: the TBox provides no dedicated renderedFrom property, so this only works if a rendering is the L11_had_output of a D10 that took the model as L10_had_input (hence derivedFrom). If your data has renderings, decide whether an explicit link is warranted. Source:   iterations/iter4/cq/competency-questions-v1.4.md Verified 2026-07-19 with rdflib: 0 rows, confirmed — not a query bug. There are zero rpm-rti:RTIRendering individuals anywhere in the KG, exactly the gap already flagged with ⚠ above. Left unchanged per project decision: don't add example data or ontology terms to force a result.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter5": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter6": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter9": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 24
+      }
+    },
+    {
+      "key": "CQ24",
+      "question": "Which experts participated in the survey or investigation activity, and with which roles? v1.4 notes: - the AgentRole vocabulary is ArCo core (acore: = https://w3id.org/arco/ontology/core/), NOT the italia core namespace. - AgentRole -> person is acore:hasAgentRole (NOT acore:hasAgent — the KG reuses the same predicate for both survey->AgentRole and AgentRole->Agent; acore:hasAgent has 0 uses in the data). AgentRole -> role class is roapit:withRole. - acore:hasAgentRole is declared on crm:E7_Activity, so the RTISurvey (a D2 acquisition) and the D10 executions can each carry a role; querying the survey covers the acquisition. - person name is exposed via foaf:name (declared as annotation property in the profile). FIX (2026-07-19): was joining via acore:hasAgent, an unused property (0 KG uses per analyze_ontology.py) — the query returned 0 rows. Verified against iterations/iter4/rupe-magna-knowledge-graph.ttl with rdflib: now returns 1 row (survey-RTI-03, Hüseyin Erdoğan, Photographer).",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 49
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 1
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 48
+      }
+    },
+    {
+      "key": "CQ25",
+      "question": "CQ-F5 — When did each pipeline activity run (time-spans)? Exercises the process-module temporal axes: crm:P4_has_time-span -> E52 with P82a/P82b, and the survey's own chs:hasTemporalScope -> tiapit:TimeInterval (start/end). Tests that the CHAD-AP time-span carrier is populated on activities, not only on the survey scope. Source:   iterations/iter4/cq/competency-questions-v1.4.md",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 48
+      }
+    },
+    {
+      "key": "CQ26",
+      "question": "Which hardware, software, and technical configurations were used to conduct a specific survey or investigation activity? v1.4 notes: - property names unchanged (chs:usesEquipmentConfiguration, chs:usesEquipment); only the chs: namespace was corrected. - the EquipmentConfiguration is also an add:MeasurementCollection carrying the 4 exposure measurements (see CQ8); its Hardware is linked via chs:usesEquipment. KG-completeness note (verified 2026-07-19 with rdflib): only rpm-rti:survey-RTI-03 has a populated Survey layer in the current iter4 KG — see cq-chsodp1-survey-target.rq / cq-A1-survey-figure.rq. This query correctly returns 2 rows (the 2 hardware items on RTI-03's EquipmentConfiguration).",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter7": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter10": {
+        "status": "no_results",
+        "count": 0
+      }
+    },
+    {
+      "key": "CQ27",
+      "question": "What interpretations or claims are supported by the observations produced during a survey? !!! NOT COVERED BY rupemagna-rti 1.4 !!! The profile declares chs:Interpretation (⊑ crmsci:S6_Data_Evaluation) but does NOT profile any interpretation→observation link (no chs:basedOn) nor an interpretation→claim link (no chs:supports). RTI acquisition is modelled directly as a survey/digitisation pipeline, not as interpretation (see the comment on acd:PhotoInterpretationRendering). To restore this CQ you must first add to the ontology, e.g.: rpm-rti:basedOn  a owl:ObjectProperty ; rdfs:subPropertyOf crmsci:O8_observed ;   # or a suitable S6→S4 link rdfs:domain chs:Interpretation ; rdfs:range chs:Observation . rpm-rti:supports a owl:ObjectProperty ; rdfs:domain chs:Interpretation ; rdfs:range crm:E13_Attribute_Assignment . Best-effort placeholder: enumerate any Interpretation individuals currently present. (Returns empty against the standard v1.4 example data.) Re-verified 2026-07-19 with rdflib against iterations/iter4/rupe-magna-knowledge-graph.ttl + rupemagna-rti-1_5.2.ttl (ontology + data merged): 0 rows, confirmed. This is not a query bug — there are zero chs:Interpretation individuals in the KG, and the ontology still declares no basedOn/supports property. Left unchanged per project decision: fix the other broken CQs' queries, but don't add speculative ontology terms or fabricated example data for the interpretation layer.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 2
+      },
+      "iter5": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter6": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter9": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 1005
+      }
+    },
+    {
+      "key": "CQ28",
+      "question": "How are post-processed outputs (developed image sets, RTI models, renderings, published distributions) related to the underlying acquisition activity? v1.4 notes: - chs:Observation / chs:produces are the wrong spine here. The processing chain lives in the Process Module: a crmdig:D2 acquisition L11_had_output the RawCaptureSet, then D10 software executions (RAWDevelopment, RTIFitting, RTIExport) chain via L10/L11. - rpm-rti:derivedFrom is the shortcut over (L11i_was_output_of ∘ L10_had_input); the KG asserts it explicitly at every step (RTIModel -> DevelopedImageSet -> RawCaptureSet), so this works without a reasoner. - each data object is published through rpm-rti:isDistributedAs -> dcat:Distribution. FIX (2026-07-19): the original query returned 15 noisy rows — one per rdf:type of each output (including blank-node types and owl:NamedIndividual), because ?outputType was unconstrained. Also, distributions in the KG are inconsistently labelled: some carry rdfs:label (e.g. the PTM distribution), others only dct:title (e.g. the JPEG export) — a plain rdfs:label join silently dropped the latter. Fixed by: (1) restricting ?outputType to the four v1.4 process-module classes with a FILTER, (2) DISTINCT, (3) COALESCE(rdfs:label, dct:title) for the distribution label. Verified with rdflib against iterations/iter4/rupe-magna-knowledge-graph.ttl: now returns exactly 3 clean rows (RawCaptureSet -> DevelopedImageSet -> RTIModel) for RTI-03.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "ok",
+        "count": 12
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 3
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 3
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "ok",
+        "count": 1005
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 1005
+      },
+      "iter10": {
+        "status": "ok",
+        "count": 97
+      }
+    },
+    {
+      "key": "CQ29",
+      "question": "Which acquisition parameters (exposure time, ISO, aperture, focal length) characterised a specific photographic acquisition cycle within a survey? Session-level parameters are add:Measurement instances grouped by the chs:EquipmentConfiguration (which IS an add:MeasurementCollection). v1.4 notes: - the numeric value property is muapit:value (MU namespace), NOT add:value. - add:hasMeasurement / add:measurementType are the a-dd properties (same URIs, add: prefix). - EquipmentConfiguration does NOT carry add:hasMeasurement directly: it points via add:hasMeasurementCollection to a separate MeasurementCollection individual, and the 4 exposure measurements hang off THAT collection. - measurement-type and unit individuals (rdfs:label) are declared in the ontology (TBox), not in the instance data — the query needs both graphs loaded (Fuseki's default/union graph, or `g.parse()` both files) or the type/unit labels won't bind. - measurement units carry both @en and @it rdfs:label — filtered to @en to avoid duplicate rows per language. FIX (2026-07-19): the original query joined chs:EquipmentConfiguration directly to add:hasMeasurement, skipping the intermediate add:hasMeasurementCollection hop — it returned 0 rows. Verified with rdflib against rupe-magna-knowledge-graph.ttl + rupemagna-rti-1_5.2.ttl: now returns exactly 4 rows for RTI-03 (ISO, exposure time, aperture, focal length), each with its English unit label.",
+      "iter0": null,
+      "iter1": null,
+      "iter2": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter5": {
+        "status": "ok",
+        "count": 4
+      },
+      "iter6": {
+        "status": "ok",
+        "count": 4
+      },
+      "iter7": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter8": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter9": {
+        "status": "ok",
+        "count": 97
+      },
+      "iter10": null
+    }
+  ],
+  "classes": [
+    {
+      "key": "add:Measurement",
+      "uri": "https://w3id.org/arco/ontology/denotative-description/Measurement",
+      "iter0": 5466,
+      "iter1": 5466,
+      "iter2": 317,
+      "iter3_0": 5469,
+      "iter3_1": 5469,
+      "iter3_2": 5469,
+      "iter3_3": 5469,
+      "iter3_4": 5469,
+      "iter4": 317,
+      "iter5": 317,
+      "iter6": 317,
+      "iter7": 317,
+      "iter8": 5470,
+      "iter9": 5470,
+      "iter10": 5470
+    },
+    {
+      "key": "crm:E54_Dimension",
+      "uri": "http://www.cidoc-crm.org/cidoc-crm/E54_Dimension",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 0,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": 317,
+      "iter6": 317,
+      "iter7": 0,
+      "iter8": 5470,
+      "iter9": 5470,
+      "iter10": 5470
+    },
+    {
+      "key": "crmdig:D9_Data_Object",
+      "uri": "http://www.cidoc-crm.org/extensions/CRMdig/D9_Data_Object",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 49,
+      "iter3_0": 0,
+      "iter3_1": 0,
+      "iter3_2": 0,
+      "iter3_3": 0,
+      "iter3_4": 0,
+      "iter4": 98,
+      "iter5": 98,
+      "iter6": 98,
+      "iter7": 49,
+      "iter8": 2130,
+      "iter9": 2130,
+      "iter10": 2130
+    },
+    {
+      "key": "dul:Collection",
+      "uri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Collection",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 0,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": 76,
+      "iter7": 0,
+      "iter8": 2107,
+      "iter9": 2107,
+      "iter10": 2107
+    },
+    {
+      "key": "add:MeasurementCollection",
+      "uri": "https://w3id.org/arco/ontology/denotative-description/MeasurementCollection",
+      "iter0": 2081,
+      "iter1": 2081,
+      "iter2": 73,
+      "iter3_0": 2082,
+      "iter3_1": 2082,
+      "iter3_2": 2082,
+      "iter3_3": 2082,
+      "iter3_4": 2082,
+      "iter4": 75,
+      "iter5": 75,
+      "iter6": 75,
+      "iter7": 73,
+      "iter8": 2083,
+      "iter9": 2083,
+      "iter10": 2083
+    },
+    {
+      "key": "chs:Result",
+      "uri": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Result",
+      "iter0": 2057,
+      "iter1": 2057,
+      "iter2": 72,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": 2058,
+      "iter4": 72,
+      "iter5": 72,
+      "iter6": 72,
+      "iter7": 72,
+      "iter8": 2058,
+      "iter9": 2058,
+      "iter10": 2058
+    },
+    {
+      "key": "crmdig:D1_Digital_Object",
+      "uri": "http://www.cidoc-crm.org/extensions/CRMdig/D1_Digital_Object",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 0,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": 0,
+      "iter4": 72,
+      "iter5": 72,
+      "iter6": 72,
+      "iter7": 0,
+      "iter8": 2058,
+      "iter9": 2058,
+      "iter10": 2058
+    },
+    {
+      "key": "acd:PhotographicDocumentation",
+      "uri": "https://w3id.org/arco/ontology/context-description/PhotographicDocumentation",
+      "iter0": 2033,
+      "iter1": 2033,
+      "iter2": 48,
+      "iter3_0": 2034,
+      "iter3_1": 2034,
+      "iter3_2": 2034,
+      "iter3_3": 2034,
+      "iter3_4": 2034,
+      "iter4": 48,
+      "iter5": 48,
+      "iter6": 48,
+      "iter7": 48,
+      "iter8": 2034,
+      "iter9": 2034,
+      "iter10": 2034
+    },
+    {
+      "key": "crm:E36_Visual_Item",
+      "uri": "http://www.cidoc-crm.org/cidoc-crm/E36_Visual_Item",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 0,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": 48,
+      "iter7": 0,
+      "iter8": 2034,
+      "iter9": 2034,
+      "iter10": 2034
+    },
+    {
+      "key": "crm:E7_Activity",
+      "uri": "http://www.cidoc-crm.org/cidoc-crm/E7_Activity",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 0,
+      "iter3_0": null,
+      "iter3_1": 0,
+      "iter3_2": 0,
+      "iter3_3": 0,
+      "iter3_4": 0,
+      "iter4": 98,
+      "iter5": 98,
+      "iter6": 98,
+      "iter7": 0,
+      "iter8": 1209,
+      "iter9": 1209,
+      "iter10": 1209
+    },
+    {
+      "key": "crmdig:D2_Digitization_Process",
+      "uri": "http://www.cidoc-crm.org/extensions/CRMdig/D2_Digitization_Process",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 0,
+      "iter3_0": 0,
+      "iter3_1": 0,
+      "iter3_2": 0,
+      "iter3_3": 0,
+      "iter3_4": 0,
+      "iter4": 49,
+      "iter5": 49,
+      "iter6": 49,
+      "iter7": 0,
+      "iter8": 1161,
+      "iter9": 1161,
+      "iter10": 1161
+    },
+    {
+      "key": "chs:Observation",
+      "uri": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#Observation",
+      "iter0": 1136,
+      "iter1": 1136,
+      "iter2": 48,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": 1137,
+      "iter4": 48,
+      "iter5": 48,
+      "iter6": 48,
+      "iter7": 48,
+      "iter8": 1137,
+      "iter9": 1137,
+      "iter10": 1137
+    },
+    {
+      "key": "crmsci:S4_Observation",
+      "uri": "http://www.cidoc-crm.org/extensions/crmsci/S4_Observation",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 0,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": 48,
+      "iter7": 0,
+      "iter8": 1137,
+      "iter9": 1137,
+      "iter10": 1137
+    },
+    {
+      "key": "crm:E16_Measurement",
+      "uri": "http://www.cidoc-crm.org/cidoc-crm/E16_Measurement",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 0,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": 48,
+      "iter7": 0,
+      "iter8": 1137,
+      "iter9": 1137,
+      "iter10": 1137
+    },
+    {
+      "key": "dul:Situation",
+      "uri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 0,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": 48,
+      "iter7": 0,
+      "iter8": 1137,
+      "iter9": 1137,
+      "iter10": 1137
+    },
+    {
+      "key": "dcat:Distribution",
+      "uri": "http://www.w3.org/ns/dcat#Distribution",
+      "iter0": 67,
+      "iter1": 67,
+      "iter2": 25,
+      "iter3_0": 67,
+      "iter3_1": 67,
+      "iter3_2": 67,
+      "iter3_3": 67,
+      "iter3_4": 67,
+      "iter4": 25,
+      "iter5": 25,
+      "iter6": 25,
+      "iter7": 25,
+      "iter8": 67,
+      "iter9": 67,
+      "iter10": 67
+    },
+    {
+      "key": "crmdig:D10_Software_Execution",
+      "uri": "http://www.cidoc-crm.org/extensions/CRMdig/D10_Software_Execution",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 0,
+      "iter3_0": 0,
+      "iter3_1": 0,
+      "iter3_2": 0,
+      "iter3_3": 0,
+      "iter3_4": 0,
+      "iter4": 48,
+      "iter5": 48,
+      "iter6": 48,
+      "iter7": 0,
+      "iter8": 48,
+      "iter9": 48,
+      "iter10": 48
+    },
+    {
+      "key": "tiapit:TimeInterval",
+      "uri": "https://w3id.org/italia/onto/TI/TimeInterval",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 2,
+      "iter3_0": 0,
+      "iter3_1": 0,
+      "iter3_2": 0,
+      "iter3_3": 0,
+      "iter3_4": 0,
+      "iter4": 2,
+      "iter5": 2,
+      "iter6": 2,
+      "iter7": 2,
+      "iter8": 25,
+      "iter9": 25,
+      "iter10": 25
+    },
+    {
+      "key": "chs:TemporalScope",
+      "uri": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#TemporalScope",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 2,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": 0,
+      "iter4": 2,
+      "iter5": 2,
+      "iter6": 2,
+      "iter7": 2,
+      "iter8": 25,
+      "iter9": 25,
+      "iter10": 25
+    },
+    {
+      "key": "dul:Description",
+      "uri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Description",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 0,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": 2,
+      "iter7": 0,
+      "iter8": 25,
+      "iter9": 25,
+      "iter10": 25
+    }
+  ]
+}
