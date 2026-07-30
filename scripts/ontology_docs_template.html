@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rupe Magna RTI — Ontology Documentation</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1:      #fcfcfb;
+    --page-plane:     #f9f9f7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --grid-line:      #e1e0d9;
+    --axis-line:      #c3c2b7;
+    --border:         rgba(11,11,11,0.10);
+    --series-1: #2a78d6;
+    --good:     #0ca30c;
+    --warning:  #fab219;
+    --type-c:  #b8600a;
+    --type-op: #2a78d6;
+    --type-dp: #1b8a4a;
+    --type-ni: #a13d8f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1:      #1a1a19;
+      --page-plane:     #0d0d0d;
+      --text-primary:   #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #898781;
+      --grid-line:      #2c2c2a;
+      --axis-line:      #383835;
+      --border:         rgba(255,255,255,0.10);
+      --series-1: #3987e5;
+      --good: #0ca30c; --warning: #fab219;
+      --type-c:  #e0973f;
+      --type-op: #6ea8f0;
+      --type-dp: #4fc47f;
+      --type-ni: #d17ac2;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-1:      #1a1a19;
+    --page-plane:     #0d0d0d;
+    --text-primary:   #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #898781;
+    --grid-line:      #2c2c2a;
+    --axis-line:      #383835;
+    --border:         rgba(255,255,255,0.10);
+    --series-1: #3987e5;
+    --good: #0ca30c; --warning: #fab219;
+    --type-c:  #e0973f;
+    --type-op: #6ea8f0;
+    --type-dp: #4fc47f;
+    --type-ni: #d17ac2;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page-plane);
+    color: var(--text-primary);
+    padding: 28px clamp(16px, 4vw, 40px) 60px;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; }
+  h3 { font-size: 0.95rem; }
+  h4 { font-size: 0.88rem; margin: 0 0 4px; }
+  .subtitle { color: var(--text-secondary); margin: 0 0 24px; font-size: 0.95rem; }
+  .subtitle a { color: var(--series-1); }
+  .backlink { display: inline-block; margin-bottom: 14px; font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; }
+  .backlink:hover { color: var(--series-1); }
+  a { color: var(--series-1); }
+
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .badge {
+    font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--text-secondary); background: var(--surface-1);
+  }
+  .badge b { color: var(--text-primary); }
+
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px 20px;
+    margin-bottom: 22px;
+  }
+  .card > h2 { margin: 0 0 10px; }
+  .card p { line-height: 1.55; color: var(--text-secondary); font-size: 0.92rem; }
+  .card p.description { color: var(--text-primary); }
+
+  dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 0.86rem; margin: 0; }
+  dl.meta dt { color: var(--text-muted); }
+  dl.meta dd { margin: 0; color: var(--text-primary); }
+  dl.meta a { color: var(--series-1); }
+
+  nav.toc { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; font-size: 0.85rem; }
+  nav.toc a { color: var(--text-secondary); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+  nav.toc a:hover { color: var(--series-1); border-bottom-color: var(--series-1); }
+
+  .switcher-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .switcher-row label { font-size: 0.85rem; color: var(--text-secondary); }
+  select#viewSelect {
+    font: inherit; font-size: 0.88rem; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--page-plane); color: var(--text-primary);
+  }
+  .view-stats { display: flex; gap: 14px; font-size: 0.82rem; color: var(--text-secondary); flex-wrap: wrap; }
+  .view-stats b { color: var(--text-primary); }
+
+  iframe.vowl-frame {
+    width: 100%; height: 640px; border: 1px solid var(--border); border-radius: 10px;
+    background: #fff;
+  }
+
+  /* LODE-style cross-reference */
+  .hlist { list-style: none; margin: 4px 0 14px; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; background: var(--page-plane); border: 1px solid var(--border); border-radius: 8px; }
+  .hlist li { font-size: 0.85rem; }
+  sup.type-c, sup.type-op, sup.type-dp, sup.type-ni {
+    font-size: 0.62rem; font-weight: 700; margin-left: 2px; cursor: help;
+  }
+  sup.type-c  { color: var(--type-c); }
+  sup.type-op { color: var(--type-op); }
+  sup.type-dp { color: var(--type-dp); }
+  sup.type-ni { color: var(--type-ni); }
+
+  .entity {
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--series-1);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 0 0 12px;
+    background: var(--surface-1);
+  }
+  .entity .backlink { float: right; margin: 0; font-size: 0.75rem; }
+  .entity p.iri { font-size: 0.78rem; color: var(--text-muted); margin: 2px 0 8px; word-break: break-all; }
+  .entity .comment span { font-size: 0.88rem; line-height: 1.5; }
+  .entity dl.description { margin: 8px 0 0; font-size: 0.84rem; border-top: 1px dashed var(--border); padding-top: 6px; }
+  .entity dl.description dt { color: var(--text-muted); margin-top: 6px; }
+  .entity dl.description dd { margin: 0 0 2px; }
+
+  .crossref-section { margin-bottom: 10px; }
+
+  .legend .entity { border-left-color: var(--text-muted); }
+  .legend dl { font-size: 0.85rem; margin: 0; }
+  .legend dt { display: inline-block; width: 3em; }
+
+  .scope-note {
+    font-size: 0.82rem; color: var(--text-muted); border-left: 3px solid var(--warning);
+    padding: 8px 12px; background: var(--surface-1); border-radius: 0 8px 8px 0;
+    margin-bottom: 22px;
+  }
+  footer { margin-top: 26px; font-size: 0.78rem; color: var(--text-muted); }
+  footer a { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <a class="backlink" href="../index.html">&larr; Rupe Magna RTI docs</a>
+  <h1 id="ontoTitle">Ontology documentation</h1>
+  <p class="subtitle" id="ontoSubtitle"></p>
+
+  <div class="badge-row" id="badgeRow"></div>
+
+  <div class="card">
+    <p class="description" id="ontoDescription"></p>
+    <dl class="meta" id="metaList"></dl>
+  </div>
+
+  <nav class="toc">
+    <a href="#module">Module</a>
+    <a href="#overview">Overview</a>
+    <a href="#diagram">WebVOWL diagram</a>
+    <a href="#crossref">Cross-reference</a>
+    <a href="#legend">Legend</a>
+  </nav>
+
+  <div class="card" id="module">
+    <h2>Module</h2>
+    <div class="switcher-row">
+      <label for="viewSelect">Showing</label>
+      <select id="viewSelect"></select>
+      <div class="view-stats" id="viewStats"></div>
+    </div>
+    <p id="viewDescription" style="margin-top:0"></p>
+  </div>
+
+  <div class="card" id="overview">
+    <h2>Overview</h2>
+    <div id="overviewBody"></div>
+  </div>
+
+  <div class="card" id="diagram">
+    <h2>WebVOWL diagram</h2>
+    <iframe class="vowl-frame" id="vowlFrame" title="WebVOWL diagram"></iframe>
+  </div>
+
+  <div class="card" id="crossref">
+    <h2>Cross-reference</h2>
+    <p>
+      A LODE-style (<a href="https://essepuntato.it/lode/" target="_blank" rel="noopener">Live OWL
+      Documentation Environment</a>) entry per class, object property, datatype property, and named
+      individual native to this module: definition, hierarchy, and domain/range relations. Imported
+      terms (CIDOC-CRM, ArCo, DCAT, etc.) link out to their own IRI rather than getting a card here.
+    </p>
+    <div id="crossrefBody"></div>
+  </div>
+
+  <div class="card legend" id="legend">
+    <h2>Legend</h2>
+    <div class="entity">
+      <dl>
+        <dt><sup class="type-c" title="class">c</sup></dt><dd>Class</dd>
+        <dt><sup class="type-op" title="object property">op</sup></dt><dd>Object property</dd>
+        <dt><sup class="type-dp" title="datatype property">dp</sup></dt><dd>Datatype property</dd>
+        <dt><sup class="type-ni" title="named individual">ni</sup></dt><dd>Named individual</dd>
+      </dl>
+    </div>
+  </div>
+
+  <p class="scope-note">
+    This ontology has no OWL restrictions, <code>owl:equivalentClass</code>, or
+    <code>owl:disjointWith</code> axioms to render — cardinality, fixed-value, and
+    datatype constraints live in its companion SHACL application profile instead.
+    The WebVOWL diagram and cross-reference below cover everything the OWL file
+    actually asserts: class hierarchy, and object/datatype property domain,
+    range, sub-property, and inverse relations.
+  </p>
+
+  <footer id="footerNote"></footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+function el(tag, attrs, text) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function render() {
+  const onto = DATA.ontology;
+  document.getElementById("ontoTitle").textContent = onto.title;
+  document.getElementById("ontoSubtitle").textContent = onto.iri;
+
+  const badgeRow = document.getElementById("badgeRow");
+  const badges = [
+    ["Version", onto.version],
+    ["Iteration", DATA.iteration],
+    ["Generated", DATA.generated_at],
+  ];
+  for (const [label, value] of badges) {
+    if (!value) continue;
+    const b = el("span", {class: "badge"});
+    b.innerHTML = label + ": <b>" + value + "</b>";
+    badgeRow.appendChild(b);
+  }
+
+  document.getElementById("ontoDescription").textContent = onto.description;
+
+  const metaList = document.getElementById("metaList");
+  const metaRows = [
+    ["Creators", (onto.creators || []).join(", ")],
+    ["License", onto.license],
+    ["Created", onto.created],
+    ["Modified", onto.modified],
+  ];
+  for (const [k, v] of metaRows) {
+    if (!v) continue;
+    metaList.appendChild(el("dt", null, k));
+    const dd = el("dd");
+    if (/^https?:\/\//.test(v)) {
+      const a = el("a", {href: v, target: "_blank", rel: "noopener"}, v);
+      dd.appendChild(a);
+    } else {
+      dd.textContent = v;
+    }
+    metaList.appendChild(dd);
+  }
+
+  const select = document.getElementById("viewSelect");
+  DATA.views.forEach((v) => {
+    select.appendChild(el("option", {value: v.slug}, v.label));
+  });
+
+  const frame = document.getElementById("vowlFrame");
+  const viewDescription = document.getElementById("viewDescription");
+  const viewStats = document.getElementById("viewStats");
+  const overviewBody = document.getElementById("overviewBody");
+  const crossrefBody = document.getElementById("crossrefBody");
+
+  function showView(slug) {
+    const v = DATA.views.find(x => x.slug === slug) || DATA.views[0];
+    frame.src = "views/" + v.slug + "/index.html";
+    viewDescription.textContent = v.description || "";
+    viewStats.innerHTML =
+      "<span><b>" + v.classes + "</b> classes</span>" +
+      "<span><b>" + v.object_properties + "</b> object properties</span>" +
+      "<span><b>" + v.datatype_properties + "</b> datatype properties</span>";
+    overviewBody.innerHTML = v.overview_html || "";
+    crossrefBody.innerHTML = v.crossref_html || "<p><em>No native entities in this module.</em></p>";
+  }
+
+  select.addEventListener("change", () => showView(select.value));
+  const defaultSlug = DATA.default_view || DATA.views[0].slug;
+  select.value = defaultSlug;
+  showView(defaultSlug);
+
+  document.getElementById("footerNote").innerHTML =
+    "Generated by <code>scripts/generate_ontology_docs.py</code> from <code>" +
+    DATA.source_path + "</code>. WebVOWL viewer vendored from " +
+    '<a href="https://github.com/aschimmenti/opino" target="_blank" rel="noopener">aschimmenti/opino</a> ' +
+    "(MIT-licensed WebVOWL 1.1.7). Cross-reference layout in the spirit of " +
+    '<a href="https://essepuntato.it/lode/" target="_blank" rel="noopener">LODE</a>, ' +
+    "reimplemented in Python (see <code>scripts/lode_crossref.py</code>) rather than calling the " +
+    "live LODE service.";
+}
+
+render();
+</script>
+</body>
+</html>

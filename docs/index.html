@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RupeMagnaOnto — Docs</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1:      #fcfcfb;
+    --page-plane:     #f9f9f7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --border:         rgba(11,11,11,0.10);
+    --series-1: #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1:      #1a1a19;
+      --page-plane:     #0d0d0d;
+      --text-primary:   #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #898781;
+      --border:         rgba(255,255,255,0.10);
+      --series-1: #3987e5;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-1:      #1a1a19;
+    --page-plane:     #0d0d0d;
+    --text-primary:   #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #898781;
+    --border:         rgba(255,255,255,0.10);
+    --series-1: #3987e5;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page-plane);
+    color: var(--text-primary);
+    padding: 40px clamp(16px, 6vw, 64px) 60px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 1.7rem; margin: 0 0 6px; }
+  .subtitle { color: var(--text-secondary); margin: 0 0 32px; font-size: 0.95rem; }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: border-color 0.15s;
+  }
+  .card:hover { border-color: var(--series-1); }
+  .card h2 { font-size: 1.1rem; margin: 0 0 8px; color: var(--series-1); }
+  .card p { margin: 0; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
+
+  footer { margin-top: 36px; font-size: 0.78rem; color: var(--text-muted); }
+  footer a { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <h1>Rupe Magna RTI — Ontology Documentation</h1>
+  <p class="subtitle">Documentation and diagnostics for the Rupe Magna RTI application-profile ontology.</p>
+
+  <div class="card-grid">
+    <a class="card" href="ontology/index.html">
+      <h2>Ontology docs, WebVOWL &amp; LODE cross-reference</h2>
+      <p>Metadata, interactive WebVOWL diagrams, and a LODE-style class/property
+      cross-reference for the latest ontology iteration — switch between the
+      global merged ontology and each of its 7 modules.</p>
+    </a>
+    <a class="card" href="dataviz/dashboard.html">
+      <h2>X-DigCheck history</h2>
+      <p>Ontology evolution dashboard: competency-question and SHACL-shape
+      pass rates, class/property counts, and TBox/ABox drift across every
+      tracked iteration.</p>
+    </a>
+  </div>
+
+  <footer>RupeMagnaOnto — generated docs. See <a href="../README.md">README.md</a> for the project overview.</footer>
+</div>
+</body>
+</html>

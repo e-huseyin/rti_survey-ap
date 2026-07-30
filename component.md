@@ -18,7 +18,7 @@ description: "An ontology and SHACL application profile for the semantic documen
 # (see LICENSE); verify/replace this code against the live REECO vocabulary
 # before relying on it, per the note below.
 licence:
-- "CC-BY-4.0"
+- "https://creativecommons.org/licenses/by/4.0/"
 
 # Mandatory: must be present, even as an empty list.
 related-components: []
