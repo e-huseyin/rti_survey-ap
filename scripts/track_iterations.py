@@ -44,7 +44,10 @@ def iter_sort_key(path: Path):
 
 
 def find_kg_file(iter_dir: Path) -> Path | None:
-    candidates = sorted(iter_dir.glob("rupe-magna-knowledge-graph*.ttl"))
+    # rdf_data/ is the current (post-template-retrofit) location; the flat
+    # top-level glob is kept as a fallback for any iteration not yet migrated.
+    candidates = sorted((iter_dir / "rdf_data").glob("rupe-magna-knowledge-graph*.ttl"))
+    candidates += sorted(iter_dir.glob("rupe-magna-knowledge-graph*.ttl"))
     if not candidates:
         return None
     non_annotated = [p for p in candidates if "annotated" not in p.name]
@@ -54,11 +57,23 @@ def find_kg_file(iter_dir: Path) -> Path | None:
 def find_ontology_file(iter_dir: Path) -> Path | None:
     # Later iterations (iter5+) split the ontology into modules under
     # ontology/ and build a merged "-global.ttl"; that's the canonical
-    # full ontology (the "-modular.ttl" file is just an owl:imports shell).
+    # full ontology (the "-modular.ttl" file, now under ontology/modules/,
+    # is just an owl:imports shell).
     global_candidates = sorted((iter_dir / "ontology").glob("*-global.ttl"))
     if global_candidates:
         return global_candidates[0]
 
+    # Post-retrofit: earlier iterations keep their one canonical ontology
+    # file directly under ontology/ (not loose at the iteration root).
+    onto_dir_candidates = [
+        p
+        for p in list((iter_dir / "ontology").glob("*.ttl")) + list((iter_dir / "ontology").glob("*.owl"))
+        if "-modular" not in p.name
+    ]
+    if onto_dir_candidates:
+        return sorted(onto_dir_candidates)[0]
+
+    # Fallback for any iteration not yet migrated to the ontology/ folder.
     top_level = [
         p
         for p in list(iter_dir.glob("rupemagna-rti*.ttl")) + list(iter_dir.glob("rupemagna-rti*.owl"))
@@ -75,7 +90,10 @@ def find_ontology_file(iter_dir: Path) -> Path | None:
 
 
 def find_report(iter_dir: Path, stem: str) -> Path | None:
-    candidates = sorted((iter_dir / "validation").glob(f"{stem}*.md"))
+    # Reports now live under typed subfolders (validation/ontology_gap_analysis/,
+    # validation/cq_results/, validation/shacl_validation_results/) rather than
+    # flat in validation/ -- rglob covers both the new and the old layout.
+    candidates = sorted((iter_dir / "validation").rglob(f"{stem}*.md"))
     return candidates[0] if candidates else None
 
 
