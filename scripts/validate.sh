@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Check this repository against the mandatory and recommended requirements of the
-# Technical Rulebook for INFINITY Developers. Exits non-zero if a mandatory check fails.
+# Technical Rulebook for INFINITY Developers
+# (https://codeberg.org/infinity-project/rulebook). Exits non-zero if a mandatory check fails.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -57,12 +58,16 @@ if [ -f "component.md" ]; then
     # the ecosystem site runs at build time; not required to run validate.sh.
     if python3 -c "import reeco, frontmatter" >/dev/null 2>&1; then
         python3 - "component.md" <<'PYEOF'
-import sys, frontmatter, reeco
+import contextlib, io, sys, frontmatter, reeco
 with open(sys.argv[1], encoding="utf-8") as f:
     data, _ = frontmatter.parse(f.read())
-v = reeco.Validator()
-is_container = "container-id" in data
-result = v.asContainer(data) if is_container else v.asComponent(data)
+# reeco.Schema.__init__ unconditionally prints its own package directory on
+# instantiation (a debug leftover in the upstream package); swallow it so it
+# can't corrupt this script's output.
+with contextlib.redirect_stdout(io.StringIO()):
+    v = reeco.Validator()
+    is_container = "container-id" in data
+    result = v.asContainer(data) if is_container else v.asComponent(data)
 errors = result.get("error", [])
 warnings = result.get("warning", [])
 for e in errors:
@@ -101,10 +106,25 @@ fi
 
 echo
 echo "== Continuous Integration =="
-if [ -d ".forgejo/workflows" ] && [ -n "$(find .forgejo/workflows -type f 2>/dev/null)" ]; then
-    ok ".forgejo/workflows contains at least one workflow"
-else
-    fail "no Forgejo Actions workflow found under .forgejo/workflows/"
+CI_FOUND=0
+for d in ".forgejo/workflows" ".github/workflows" ".ci" ".woodpecker"; do
+    if [ -d "$d" ] && [ -n "$(find "$d" -type f 2>/dev/null)" ]; then
+        ok "$d contains at least one workflow file"
+        CI_FOUND=1
+        break
+    fi
+done
+if [ "$CI_FOUND" -eq 0 ]; then
+    for f in ".woodpecker.yml" ".woodpecker.yaml"; do
+        if [ -f "$f" ]; then
+            ok "$f present"
+            CI_FOUND=1
+            break
+        fi
+    done
+fi
+if [ "$CI_FOUND" -eq 0 ]; then
+    fail "no CI workflow found (expected .forgejo/workflows, .github/workflows, .ci, or a Woodpecker pipeline: .woodpecker/ or .woodpecker.yml)"
 fi
 
 echo

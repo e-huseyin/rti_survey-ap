@@ -45,6 +45,7 @@ contributors:
 
 # ============================================================================
 # INFINITY Rulebook extensions
+# (https://codeberg.org/infinity-project/rulebook)
 # ----------------------------------------------------------------------------
 # Not part of the REECO schema -- ignored by reeco.Validator, but kept here
 # because the rulebook's own YAML header example includes them.

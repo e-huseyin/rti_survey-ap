@@ -1,7 +1,7 @@
 # Governance
 
-This document describes how this repository is governed, per the Technical Rulebook for
-INFINITY Developers.
+This document describes how this repository is governed, per the
+[Technical Rulebook for INFINITY Developers](https://codeberg.org/infinity-project/rulebook).
 
 ## The Champion
 

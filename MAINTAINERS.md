@@ -1,7 +1,8 @@
 # Maintainers
 
-This file defines ownership and roles for **Rupe Magna RTI Ontology**, per the Technical
-Rulebook for INFINITY Developers. Every repository must always have an active Champion.
+This file defines ownership and roles for **Rupe Magna RTI Ontology**, per the
+[Technical Rulebook for INFINITY Developers](https://codeberg.org/infinity-project/rulebook).
+Every repository must always have an active Champion.
 
 ## Champion
 

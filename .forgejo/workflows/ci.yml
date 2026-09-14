@@ -2,7 +2,7 @@ name: CI
 
 # Runs on every push and pull request: validates the ontology parses and the exemplar
 # instance data validates against the SHACL application profile, per the Rulebook's
-# testing requirements.
+# testing requirements (https://codeberg.org/infinity-project/rulebook).
 
 on:
   push:

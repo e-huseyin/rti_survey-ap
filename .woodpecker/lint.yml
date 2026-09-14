@@ -1,4 +1,5 @@
-# Enforces the code style guide required by the Rulebook (e.g. PEP8, ESLint+Prettier,
+# Enforces the code style guide required by the Rulebook
+# (https://codeberg.org/infinity-project/rulebook) (e.g. PEP8, ESLint+Prettier,
 # Rustfmt, gofmt — pick the one matching this component's language).
 #
 # Woodpecker equivalent of .forgejo/workflows/lint.yml.

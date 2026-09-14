@@ -1,7 +1,8 @@
 name: Rulebook compliance
 
-# Checks this repository against the mandatory requirements of the Technical Rulebook for
-# INFINITY Developers (files present, metadata valid, ethics declaration present, etc.) using
+# Checks this repository against the mandatory requirements of the Technical
+# Rulebook for INFINITY Developers (https://codeberg.org/infinity-project/rulebook)
+# (files present, metadata valid, ethics declaration present, etc.) using
 # scripts/validate.sh.
 
 on:

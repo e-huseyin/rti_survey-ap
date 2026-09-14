@@ -1,5 +1,6 @@
 # Runs on every push and pull request: executes the project's test suite so
-# broken code is caught before a merge, per the Rulebook's testing requirements.
+# broken code is caught before a merge, per the Rulebook's testing requirements
+# (https://codeberg.org/infinity-project/rulebook).
 #
 # This template is language-agnostic. Uncomment/adapt the block matching your
 # stack, or replace the "test" step's commands with your own test command.

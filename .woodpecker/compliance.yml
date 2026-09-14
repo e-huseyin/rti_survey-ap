@@ -1,7 +1,8 @@
 # Checks this repository against the mandatory requirements of the Technical
-# Rulebook for INFINITY Developers using the centrally maintained
-# infinity-validator (https://codeberg.org/infinity-project/infinity-validator),
-# so the rulebook can evolve without every repository's CI config changing.
+# Rulebook for INFINITY Developers (https://codeberg.org/infinity-project/rulebook)
+# using the centrally maintained infinity-validator
+# (https://codeberg.org/infinity-project/infinity-validator), so the rulebook
+# can evolve without every repository's CI config changing.
 #
 # Woodpecker equivalent of .forgejo/workflows/compliance.yml. Unlike that
 # workflow, this does not call the local scripts/validate.sh copy — Woodpecker

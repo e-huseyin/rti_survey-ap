@@ -8,8 +8,9 @@ An ontology and SHACL application profile for the semantic documentation of an R
 rock-art site (Grosio, Valtellina, Italy).
 
 > This repository is structured to comply with the
-> [Technical Rulebook for INFINITY Developers](docs/) v1.0. Run `scripts/bootstrap.sh` to
-> (re)fill the placeholders below, then `scripts/validate.sh` to check compliance.
+> [Technical Rulebook for INFINITY Developers](https://codeberg.org/infinity-project/rulebook)
+> v1.0. Run `scripts/bootstrap.sh` to (re)fill the placeholders below, then `scripts/validate.sh`
+> to check compliance.
 
 ## Status
 

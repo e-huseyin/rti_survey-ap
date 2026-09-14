@@ -1,8 +1,8 @@
 # Contributing to Rupe Magna RTI Ontology
 
 Thank you for your interest in contributing. This repository follows the
-[Technical Rulebook for INFINITY Developers](docs/) v1.0. Please read this file before opening
-an issue or pull request.
+[Technical Rulebook for INFINITY Developers](https://codeberg.org/infinity-project/rulebook)
+v1.0. Please read this file before opening an issue or pull request.
 
 ## Who can contribute
 
@@ -11,7 +11,7 @@ Contributors are welcome, provided they:
 - are permitted to do so by the Champion of this repository (see [MAINTAINERS.md](MAINTAINERS.md)),
 - accept the Contributor Licence Agreement below,
 - follow the [Code of Conduct](CODE_OF_CONDUCT.md),
-- comply with the Technical Rulebook.
+- comply with the [Technical Rulebook](https://codeberg.org/infinity-project/rulebook).
 
 Contributors must use a verified developer identity to ensure accountability. The Champion has
 final discretion over external contributions.
