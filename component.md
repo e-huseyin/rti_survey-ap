@@ -13,14 +13,22 @@ description: "An ontology and SHACL application profile for the semantic documen
 
 # Mandatory: at least one licence code from REECO's controlled vocabulary
 # (reeco-python/src/reeco/schema/licences.yml). This is NOT SPDX -- see the
-# licence note below. CC-BY-4.0 is this repository's actual SPDX licence
-# (see LICENSE); verify/replace this code against the live REECO vocabulary
-# before relying on it, per the note below.
+# licence note below. This repository's actual SPDX licence is CC-BY-4.0
+# (see LICENSE); "CC-BY_v4" is the matching REECO vocabulary code, confirmed
+# against reeco.Validator() locally.
 licence:
-- "https://creativecommons.org/licenses/by/4.0/"
+- "CC-BY_v4"
 
-# Mandatory: must be present, even as an empty list.
-related-components: []
+# Mandatory: must be present, even as an empty list. Each relation value is
+# resolved by the ecosystem site against another component's `component-id`
+# (a bare slug, no org prefix) to build a cross-link; if nothing matches, it
+# falls back to a plain hyperlink only when the value starts with "http", or
+# inert text otherwise. See infinity-ecosystem's _includes/reeco-value.html.
+related-components:
+- generated-by:
+  - "x-digcheck"
+- derived-from:
+  - "x-digcheck-template"
 
 work-package:
 - "WP5"
@@ -29,6 +37,10 @@ pilot:
 project: infinity-project
 contributors:
 - "Célian Ringwald <University of Bologna, celian.ringwald@unibo.it>"
+
+# Recommended: associated publications/deliverables for this component.
+bibliography:
+- main-publication: "Ringwald, C., Erdogan, H., Presutti, V., Putzolu, C. (2026). X-DigCheck: Co-Evolving Application Profiles and Knowledge Graphs, Demonstrated on the RTI Documentation of Rupe Magna. arXiv:2609.07694 [cs.DB]. https://arxiv.org/abs/2609.07694"
 
 # Optional and validated LIVE over HTTP by reeco.Validator when present. Left
 # out entirely until there is a real release: no tag/release/DOI exists yet
@@ -65,10 +77,10 @@ YAML header both REECO-valid and up to date at every release.
 - **`type`** must be one of REECO's component subtypes (`Ontology` is one of the schema's main
   categories alongside `Data`, `Application`, `Software`, `Report`, `Dataset`, `KnowledgeGraph`).
 - **`licence`** must be a code from REECO's own vocabulary
-  (`reeco-python/src/reeco/schema/licences.yml`), **not an SPDX identifier**. This repository's
-  actual licence is CC-BY-4.0 (see [LICENSE](LICENSE)); confirm the exact REECO code for it
-  (e.g. it may be listed as `CC-BY-4.0` or under a DALICC-derived name) before treating the value
-  above as final — validate with the command below.
+  (`reeco-python/src/reeco/schema/licences.yml`), **not an SPDX identifier or a URL**. This
+  repository's actual licence is CC-BY-4.0 (see [LICENSE](LICENSE)); the matching REECO code is
+  `CC-BY_v4` (`_position: 64` in the vocabulary file) — re-check it against the live vocabulary if
+  the licence ever changes.
 - **`related-components`** must be present (an empty list is valid).
 - This repository is part of INFINITY **WP5**, pilot **D3ARCHEO**.
 - Validate locally before pushing: `pip install reeco && python -c "import frontmatter, reeco, sys; a,_ = frontmatter.parse(open('component.md').read()); v = reeco.Validator(); r = (v.asComponent(a) if 'component-id' in a else v.asContainer(a)); print(r)"`

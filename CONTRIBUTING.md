@@ -41,6 +41,9 @@ deployable, feature work happens on short-lived branches, and changes land via p
 - Commits SHOULD follow [Conventional Commits](https://github.com/angular/angular/blob/22b96b9/CONTRIBUTING.md#-commit-message-guidelines)
   (`type(scope): description`) to enable automated changelog generation, semantic versioning, and
   AI-assisted analysis.
+- Optional local tooling to help with both: `git config commit.template .gitmessage` pre-fills the
+  editor with the expected format; `git config core.hooksPath .githooks` enables a `commit-msg`
+  hook that warns (non-blocking) when a commit doesn't match.
 
 ## Discussion and decisions
 

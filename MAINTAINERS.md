@@ -14,15 +14,13 @@ long-term sustainability. Full definition: [docs/governance.md](docs/governance.
 | Role | Name | Organisation | Email |
 |---|---|---|---|
 | Champion | Célian Ringwald | University of Bologna | celian.ringwald@unibo.it |
-| Deputy (optional) | {{DEPUTY_NAME}} | {{DEPUTY_ORG}} | {{DEPUTY_EMAIL}} |
 
-The deputy, where named, takes over the Champion's role when the Champion is unavailable.
+The deputy, where named, takes over the Champion's role when the Champion is unavailable. None is
+named yet.
 
 ## Other contributors
 
-| Name | Organisation | Role |
-|---|---|---|
-| {{CONTRIBUTOR_NAME}} | {{CONTRIBUTOR_ORG}} | {{CONTRIBUTOR_ROLE}} |
+None yet.
 
 ## Succession
 
