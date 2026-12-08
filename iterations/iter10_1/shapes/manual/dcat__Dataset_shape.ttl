@@ -1,0 +1,56 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcat:      <http://www.w3.org/ns/dcat#> .
+@prefix dct:       <http://purl.org/dc/terms/> .
+@prefix arco:      <https://w3id.org/arco/ontology/arco/> .
+@prefix rpm-rti:   <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  Aligned to rupemagna-rti-1_5.2.ttl (iter5). Carries forward the iter3
+#  claude_proposal distribution/creator/license constraints unchanged, and adds
+#  two constraints that were documented in
+#  tests/shapes/constraints_definition.md from the start but never previously
+#  turned into a shape:
+#   - dct:identifier as the session-code pattern "RTI-NN".
+#   - dct:spatial pinned to the single site individual (every session was shot
+#     at Rupe Magna; only the figure varies).
+
+rpm-shape:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass dcat:Dataset ;
+    rdfs:comment "One RTI acquisition-session dataset." ;
+
+    sh:property [
+        sh:path dcat:distribution ;
+        sh:class dcat:Distribution ;
+        sh:minCount 2 ;
+        sh:maxCount 3 ;
+        sh:message "A dataset must have at least two dcat:Distribution (JPEG + RAF; PTM optional)." ] ;
+
+    sh:property [
+        sh:path dct:creator ;
+        sh:hasValue rpm-rti:agent-huseyin-erdogan ;
+        sh:minCount 1 ;
+        sh:message "A dataset must have dct:creator rpm-rti:agent-huseyin-erdogan." ] ;
+
+    sh:property [
+        sh:path dct:license ;
+        sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
+        sh:minCount 1 ;
+        sh:message "A dataset must have dct:license CC BY 4.0." ] ;
+
+    sh:property [
+        sh:path dct:identifier ;
+        sh:datatype xsd:string ;
+        sh:pattern "^RTI-\\d{2}$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A dataset's dct:identifier must be a session code matching \"RTI-NN\" (e.g. \"RTI-09\")." ] ;
+
+    sh:property [
+        sh:path dct:spatial ;
+        sh:class arco:ArchaeologicalProperty ;
+        sh:hasValue rpm-rti:site-rupe-magna ;
+        sh:minCount 1 ;
+        sh:message "A dataset must have dct:spatial rpm-rti:site-rupe-magna." ] .

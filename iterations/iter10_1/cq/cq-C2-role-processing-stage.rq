@@ -1,0 +1,37 @@
+# CQ-C2 — Does role assignment reach the processing stages, not just
+#         acquisition?
+#
+# Exercises the §7 domain broadening specifically: retrieve roles attached to
+# crmdig:D10_Software_Execution activities. Empty result here means the
+# broadening from survey->E7_Activity is not being used by the data.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# FIX (2026-07-19): AgentRole->Agent joined via acore:hasAgent (0 uses in KG,
+# same bug as CQ4/CQ-C1) — corrected to acore:hasAgentRole, the predicate the
+# KG actually uses for that hop.
+#
+# Verified 2026-07-19 (rdflib): still 0 rows after the fix, and that is the
+# CORRECT, expected answer for the current KG — not a residual bug. There are
+# zero acore:hasAgentRole triples on any crmdig:D10_Software_Execution anywhere
+# in the KG (the only agent-role assignment in the whole graph is on
+# survey-RTI-03 itself). This is exactly the diagnostic this CQ was designed to
+# run: it confirms the §7 domain broadening (role assignment reaching
+# processing steps, not just acquisition) is not yet exercised by the data.
+
+PREFIX crmdig: <http://www.cidoc-crm.org/extensions/CRMdig/>
+PREFIX acore:  <https://w3id.org/arco/ontology/core/>
+PREFIX roapit: <https://w3id.org/italia/onto/RO/>
+PREFIX foaf:   <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?executionLabel ?roleLabel ?agentName
+WHERE {
+  ?exec a crmdig:D10_Software_Execution ; rdfs:label ?executionLabel ;
+        acore:hasAgentRole ?ar .
+  ?ar roapit:withRole ?role ; acore:hasAgentRole ?agent .
+  ?role rdfs:label ?roleLabel .
+  ?agent foaf:name ?agentName .
+}
+ORDER BY ?executionLabel

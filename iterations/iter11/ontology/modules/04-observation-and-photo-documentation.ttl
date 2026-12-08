@@ -1,0 +1,271 @@
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix geo:       <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix exif:   <http://www.w3.org/2003/12/exif/ns#> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix dul:    <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+
+@prefix arco:   <https://w3id.org/arco/ontology/arco/> .
+@prefix acd:    <https://w3id.org/arco/ontology/context-description/> .
+@prefix add:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix acore:  <https://w3id.org/arco/ontology/core/> .
+@prefix muapit: <https://w3id.org/italia/onto/MU/> .
+@prefix roapit: <https://w3id.org/italia/onto/RO/> .
+@prefix tiapit: <https://w3id.org/italia/onto/TI/> .
+@prefix cis:    <http://dati.beniculturali.it/cis/#> .
+
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmsci:  <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix crmarch: <http://www.cidoc-crm.org/extensions/CRMarchaeo/> .
+@prefix crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/> .
+@prefix aat:     <http://vocab.getty.edu/aat/> .
+
+@prefix rpm-rti: <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-mod: <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/> .
+
+
+###############################################################################
+# MODULE 04: OBSERVATION-AND-PHOTO-DOCUMENTATION (was OBSERVATION-RESULTS-MEASURES)
+#            (Group B + the Result/output half of Group E; CQ-B1/B2, CQ-E1/E2)
+#
+# Instantiates: the CHS Observation/Result pattern (CRMsci S4_Observation-
+# aligned), plus 00-core.ttl's generic Measurement ODP applied to per-image
+# EXIF and PTM/RTI output parameters.
+#
+# The single-LED chs:Observation, its chs:Result / acd:PhotographicDocumentation
+# output, and every MeasurementType individual that characterises an
+# OBSERVATION's OUTPUT rather than the equipment that captured it: per-image
+# EXIF (file size, width, height) and PTM/RTI processing parameters (crop
+# origin, plane count, JPEG quality, basis type, web layout, colour profile,
+# OpenLime flag). Session-level exposure params and hardware physical
+# dimensions live in 03-equipment-and-raw-capture.ttl instead.
+#
+# Declares owl:imports 00-core.ttl, resolved via ../catalog-v001.xml (Protégé/
+# OWL2Graffoo) so the shared CIDOC-CRM stubs and the generic Measurement
+# pattern (crmdig:D1/D9, crm:E55_Type, MeasurementUnit/Type/Collection/
+# Measurement) come from 00-core.ttl and are no longer duplicated here. Still
+# carries full duplicates of every bridge class/property this layer shares
+# with SIBLING modules (no import between siblings by design — see
+# ../README.md), plus lightweight stubs.
+###############################################################################
+
+rpm-mod:observation-results-measures
+  a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/observation-results-measures/1.5> ;
+  owl:imports <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
+  dct:title "Rupe Magna RTI — Observation, Results & Measures module"@en ;
+  dct:description "chs:Observation / chs:Result, acd:PhotographicDocumentation, and the per-image + PTM/RTI-processing measurement vocabulary. Plus (duplicated, full) hasFeatureOfInterest, hasResult, hasMeasurementCollection, dct:isPartOf. Corresponds to CQ groups B and the output half of E."@en ;
+  rdfs:label "Rupe Magna RTI — Observation, Results & Measures module"@en ;
+  owl:versionInfo "1.5" .
+
+
+###############################################################################
+# OBSERVATION / RESULT  (native)
+###############################################################################
+
+chs:Observation
+  a owl:Class ;
+  rdfs:subClassOf dul:Situation, crm:E16_Measurement, crmsci:S4_Observation ;
+  rdfs:label "Observation (single LED exposure)"@en ;
+  rdfs:comment "One camera exposure under a single LED. URI pattern rpm-rti:obs-{basename}. Yields ONE Result: the RAF raw capture (the JPEG is a downstream derivative produced by rpm-rti:RAWDevelopment, not a sibling result of the observation)."@en .
+
+chs:Result
+  a owl:Class ;
+  rdfs:subClassOf crmdig:D1_Digital_Object ;
+  rdfs:label "Result"@en ;
+  rdfs:comment "Co-type on every PhotographicDocumentation, marking it as the output of a survey Observation."@en .
+
+chs:hasMember
+  a owl:ObjectProperty ;
+  owl:inverseOf chs:isMemberOf;
+  rdfs:domain chs:ObservationCollection ;
+  rdfs:range  chs:Observation ;
+  rdfs:label "has member"@en .
+
+# FIX (rename, authorized — see ../../rupemagna-rti-1_6.ttl): was
+# chs:inMember, whose own owl:inverseOf target above didn't even match this
+# URI. Renamed to chs:isMemberOf to match the real KG data.
+chs:isMemberOf
+  a owl:ObjectProperty ;
+  owl:inverseOf chs:hasMember;
+  rdfs:domain chs:Observation ;
+  rdfs:range  chs:ObservationCollection ;
+  rdfs:label "is member of"@en .
+
+# FIX (typing stub, authorized — see ../../validation/ontology-analysis-2026-07-20.md
+# and ../README.md "Two distinct typing gaps"): dul:Situation, crm:E16_Measurement
+# and crmsci:S4_Observation are chs:Observation's own rdfs:subClassOf targets
+# above; crm:E36_Visual_Item is acd:PhotographicDocumentation's, below
+# (duplicated, full, in 05-digitization-process.ttl and 06-dcat-publication.ttl too — see those
+# modules). crmsci:O8_observed is chs:hasFeatureOfInterest's subPropertyOf
+# target — duplicated from 01-survey.ttl (domain owned there), since this module
+# also declares that property in full below. None were ever typed anywhere in
+# the whole ontology, not even the original monolithic file — same
+# untyped-everywhere pattern as crm:PC14_carried_out_by in 02-agent-role.ttl.
+# Minimal stubs only, no domain/range invented — see ../README.md.
+dul:Situation             a owl:Class ; rdfs:label "Situation"@en .
+crm:E16_Measurement       a owl:Class ; rdfs:label "Measurement (CRM)"@en .
+crmsci:S4_Observation     a owl:Class ; rdfs:label "Observation (CRMsci)"@en .
+crm:E36_Visual_Item       a owl:Class ; rdfs:label "Visual Item"@en .
+crmsci:O8_observed        a owl:ObjectProperty ; rdfs:label "observed"@en .
+
+
+###############################################################################
+# PER-IMAGE + PTM/RTI-PROCESSING MEASUREMENT VOCABULARY  (native — 2 units,
+# 11 types). The remaining 4 units + 4 types (session exposure + hardware
+# physical) live in 03-equipment-and-raw-capture.ttl.
+###############################################################################
+
+rpm-rti:unit-megabyte
+  a owl:NamedIndividual, muapit:MeasurementUnit ;
+  rdfs:label "megabyte"@en ;
+  skos:notation "MB" ;
+  skos:exactMatch <http://qudt.org/vocab/unit/MegaBYTE> .
+
+rpm-rti:unit-pixel
+  a owl:NamedIndividual, muapit:MeasurementUnit ;
+  rdfs:label "pixel"@en ;
+  skos:notation "px" ;
+  skos:exactMatch <http://www.ontology-of-units-of-measure.org/resource/om-2/pixel> .
+
+rpm-rti:mtype-file-size
+  a owl:NamedIndividual, add:MeasurementType ;
+  rdfs:label "file size"@en ;
+  rdfs:comment "Size of the digital file on disk. Not an EXIF property; corresponds informally to schema:contentSize."@en ;
+  skos:closeMatch <https://vocab.getty.edu/aat/300265863> .
+
+rpm-rti:mtype-image-width
+  a owl:NamedIndividual, add:MeasurementType ;
+  rdfs:label "image width"@en ;
+  skos:exactMatch exif:imageWidth .
+
+rpm-rti:mtype-image-height
+  a owl:NamedIndividual, add:MeasurementType ;
+  rdfs:label "image height"@en ;
+  skos:exactMatch exif:imageLength .
+
+rpm-rti:mtype-ptm-crop-origin
+  a owl:NamedIndividual, add:MeasurementType ;
+  rdfs:label "PTM crop origin"@en ;
+  rdfs:comment "Crop origin recorded in the PTM/RTI output file header."@en .
+
+rpm-rti:mtype-ptm-nplanes
+  a owl:NamedIndividual, add:MeasurementType ;
+  rdfs:label "PTM number of planes"@en ;
+  rdfs:comment "Number of coefficient planes in the PTM/RTI output file."@en .
+
+rpm-rti:mtype-ptm-open
+  a owl:NamedIndividual, add:MeasurementType ;
+  rdfs:label "PTM open flag"@en ;
+  rdfs:comment "Open/format flag recorded in the PTM/RTI output file header."@en .
+
+rpm-rti:mtype-jpeg-quality
+  a owl:NamedIndividual, add:MeasurementType ;
+  rdfs:label "JPEG compression quality"@en ;
+  rdfs:comment "JPEG quality setting (0-100) used when exporting the RTI/PTM output raster."@en .
+
+rpm-rti:mtype-rti-basis-type
+  a owl:NamedIndividual, add:MeasurementType ;
+  rdfs:label "RTI basis type"@en ;
+  rdfs:comment "The reflectance-fitting basis used by the RTI output (e.g. PTM, HSH)."@en .
+
+rpm-rti:mtype-rti-web-layout
+  a owl:NamedIndividual, add:MeasurementType ;
+  rdfs:label "RTI web output layout"@en ;
+  rdfs:comment "Tiling/layout scheme used by the web-delivery export of the RTI model."@en .
+
+rpm-rti:mtype-rti-color-profile-mode
+  a owl:NamedIndividual, add:MeasurementType ;
+  rdfs:label "RTI colour profile mode"@en ;
+  rdfs:comment "Colour space the RTI output raster was exported in (e.g. linear RGB, sRGB, Display P3)."@en .
+
+rpm-rti:mtype-rti-openlime
+  a owl:NamedIndividual, add:MeasurementType ;
+  rdfs:label "OpenLime web viewer enabled"@en ;
+  rdfs:comment "Boolean flag recording whether the RTI processing run enabled OpenLime web-viewer output."@en .
+
+
+###############################################################################
+# DUPLICATED (full) — bridge classes/properties this module participates in.
+###############################################################################
+
+# Also declared, verbatim, in 05-digitization-process.ttl, 03-equipment-and-raw-capture.ttl
+# (stub only there), and 06-dcat-publication.ttl.
+acd:PhotographicDocumentation
+  a owl:Class ;
+  rdfs:subClassOf chs:Result, crmdig:D9_Data_Object, crm:E36_Visual_Item ;
+  rdfs:label "Photographic Documentation"@en ;
+  rdfs:comment "A single photograph file. URI patterns rpm-rti:photo-{basename}-jpg (JPEG) and rpm-rti:photo-{basename}-raw (RAF). Carries dct:created, dct:format, acd:digitalFileName, acd:hasCaption, its distribution (dct:isPartOf) and its per-image measurement collection. Fixed-value/cardinality constraints in SHACL."@en .
+
+# FIX (rename, authorized — see ../../../rupemagna-rti-1_6.ttl): was
+# add:digitalFileName/add:hasCaption, matching neither the real KG data nor
+# the acd:PhotographicDocumentation domain's own namespace.
+acd:digitalFileName  a owl:ObjectProperty ;
+    rdfs:domain acd:PhotographicDocumentation;
+    rdfs:range xsd:string ;
+    rdfs:label "Digital File Name"@en ;
+    rdfs:comment "The digital file name of a Photographic Documenetation"@en .
+
+acd:hasCaption  a owl:ObjectProperty ;
+    rdfs:domain acd:PhotographicDocumentation;
+    rdfs:range xsd:string ;
+    rdfs:label "Caption"@en ;
+    rdfs:comment "The caption of a Photographic Documenetation"@en .
+
+# Also declared, verbatim, in 01-survey.ttl (range owned there).
+chs:hasFeatureOfInterest
+  a owl:ObjectProperty ;
+  rdfs:domain chs:Observation ;
+  rdfs:range  arco:ArchaeologicalProperty ;
+  rdfs:label "has feature of interest"@en ;
+  rdfs:comment "Links each Observation to the rock art figure it documents. Valid because arco:ArchaeologicalProperty is a subclass of chs:FeatureOfInterest."@en ;
+  rdfs:subPropertyOf crmsci:O8_observed, crmdig:L1_digitized .
+
+# Also declared, verbatim, in 06-dcat-publication.ttl (range co-owned there).
+chs:hasResult
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( chs:Observation chs:ObservationCollection ) ] ;
+  rdfs:range  [ a owl:Class ; owl:unionOf ( chs:Result dcat:Dataset ) ] ;
+  rdfs:label "has result"@en ;
+  rdfs:comment "An Observation yields ONE chs:Result / acd:PhotographicDocumentation: the RAF raw capture. (The JPEG is the output of rpm-rti:RAWDevelopment, chained via L10/L11 — see Process Module.) An ObservationCollection yields the session dcat:Dataset."@en ;
+  rdfs:subPropertyOf crmdig:L11_had_output .
+
+# Also declared, verbatim, in 03-equipment-and-raw-capture.ttl (chs:Equipment half
+# of the domain, structural home there).
+add:hasMeasurementCollection
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( acd:PhotographicDocumentation chs:Equipment ) ] ;
+  rdfs:range  add:MeasurementCollection ;
+  rdfs:label "has measurement collection"@en ;
+  rdfs:comment "Links a photograph — or (since v1.5) a piece of chs:Equipment — to the collection grouping its technical measurements. On a photograph: per-image measurements (file size, width, height). On Equipment: physical measurements of the device (e.g. the dome diameter, via rpm-rti:mtype-physical-diameter + rpm-rti:unit-millimetre). Domain WIDENED in v1.5 from acd:PhotographicDocumentation to (acd:PhotographicDocumentation ⊔ chs:Equipment): a widening, so all pre-v1.5 usage stays valid. (Session-level exposure measurements are still carried by chs:EquipmentConfiguration, which is itself an add:MeasurementCollection.)"@en .
+
+# Also declared, verbatim, in 05-digitization-process.ttl and 06-dcat-publication.ttl (range owned
+# there).
+dct:isPartOf
+  a owl:ObjectProperty ;
+  rdfs:domain acd:PhotographicDocumentation ;
+  rdfs:range  dcat:Distribution ;
+  rdfs:label "is part of"@en ;
+  rdfs:comment "Links each photograph to its distribution (JPEG → -jpg, RAF → -raw)."@en .
+
+
+###############################################################################
+# LIGHTWEIGHT STUBS — foreign classes referenced above.
+###############################################################################
+
+arco:ArchaeologicalProperty a owl:Class ; rdfs:label "Archaeological Property"@en .   # full definition: 01-survey.ttl
+chs:ObservationCollection a owl:Class ; rdfs:label "Observation Collection"@en .      # full definition: 03-equipment-and-raw-capture.ttl
+dcat:Dataset a owl:Class ; rdfs:label "Dataset"@en .                                  # full definition: 06-dcat-publication.ttl
+dcat:Distribution a owl:Class ; rdfs:label "Distribution"@en .                        # full definition: 06-dcat-publication.ttl
+chs:Equipment a owl:Class ; rdfs:label "Equipment"@en .                               # full definition: 03-equipment-and-raw-capture.ttl
+
+# --- end 04-observation-and-photo-documentation.ttl --------------------------------------

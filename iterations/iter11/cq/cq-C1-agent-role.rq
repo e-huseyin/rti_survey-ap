@@ -1,0 +1,40 @@
+# CQ-C1 — Which agent carried out each activity, in which typed role?
+#
+# Exercises §7: acore:hasAgentRole now sits on crm:E7_Activity (not just the
+# survey), acore:hasAgent replaces roapit:isRoleOf, and roapit:withRole points
+# at a roapit:Role class (PhotographerRole/AnalystRole) rather than a string
+# literal. Supersedes old CQ4.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# REVERTED (2026-07-21): the 2026-07-19 "FIX" below joined AgentRole->Agent via
+# a second acore:hasAgentRole hop, working around an iter4-era KG where
+# acore:hasAgent was declared but never asserted. As of iter8 the KG was
+# regenerated to assert acore:hasAgent as designed (24 role-RTI-XX-photographer
+# acore:hasAgent agent-huseyin-erdogan triples, one per session) — so that
+# workaround now matches nothing and returns 0 rows. Reverted to the correct
+# join predicate, acore:hasAgent. Verified with rdflib against iter8: 0 -> 24
+# rows (one per session, all Hüseyin Erdoğan / Photographer).
+#
+# Original 2026-07-19 note (kept for history, no longer applicable): "AgentRole
+# ->Agent joined via acore:hasAgent, a property with 0 uses in the KG. The KG
+# reuses acore:hasAgentRole for both survey->AgentRole and AgentRole->Agent."
+
+PREFIX crm:     <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX acore:   <https://w3id.org/arco/ontology/core/>
+PREFIX roapit:  <https://w3id.org/italia/onto/RO/>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?activityLabel ?agentName ?roleLabel ?roleClass
+WHERE {
+  ?activity a crm:E7_Activity ; rdfs:label ?activityLabel ;
+            acore:hasAgentRole ?ar .
+  ?ar acore:hasAgent ?agent ; roapit:withRole ?role .
+  ?agent foaf:name ?agentName .
+  ?role  rdfs:label ?roleLabel ; a ?roleClass .
+  FILTER (?roleClass IN (rpm-rti:PhotographerRole, rpm-rti:AnalystRole))
+}
+ORDER BY ?activityLabel ?agentName

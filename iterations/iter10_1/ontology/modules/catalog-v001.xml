@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OASIS XML catalog, read automatically by Protege/OWL API-based tools
+  (including OWL2Graffoo) when a file in this directory is opened directly.
+
+  Every modules/*.ttl file declares owl:imports against an abstract
+  versionIRI (e.g. .../modules/core/1.5) rather than a fetchable URL, so
+  without this catalog that import silently fails to resolve — which is why
+  every module used to carry a hand-duplicated "CORE STUBS, DUPLICATED
+  LOCALLY" section. With this catalog in place, owl:imports core.ttl
+  resolves to the local sibling file below, so that section is no longer
+  needed (see modules/README.md).
+-->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5" uri="00-core.ttl"/>
+</catalog>
