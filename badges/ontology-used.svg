@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="201" height="20" role="img" aria-label="XDC: ontology used · iter11: 95%">
+  <title>XDC: ontology used · iter11: 95%</title>
+  <g shape-rendering="crispEdges">
+    <rect width="165" height="20" fill="#555"/>
+    <rect x="165" width="36" height="20" fill="#4c1"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-size="11" font-family="Verdana,Geneva,DejaVu Sans,sans-serif">
+    <text x="82.5" y="14" textLength="153">XDC: ontology used · iter11</text>
+    <text x="183" y="14" textLength="24">95%</text>
+  </g>
+</svg>

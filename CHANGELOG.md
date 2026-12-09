@@ -28,6 +28,9 @@ Reference issues, pull requests, or commits (e.g. `#12`) to help trace the reaso
 
 - Repository scaffolding aligned with the `infinity-template` (README, governance, ethics
   workflow, CI, machine-readable metadata) layered on top of the existing ontology work.
+- `scripts/make_badges.py` (from `X-DigCheck_template`) and `badges/`: README badges generated
+  from the latest X-DigCheck SHACL, competency-question and ontology-analysis reports under
+  `iterations/*/validation/` (currently iter11).
 
 ### Changed
 
