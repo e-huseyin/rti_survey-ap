@@ -31,6 +31,10 @@ Reference issues, pull requests, or commits (e.g. `#12`) to help trace the reaso
 - `scripts/make_badges.py` (from `X-DigCheck_template`) and `badges/`: README badges generated
   from the latest X-DigCheck SHACL, competency-question and ontology-analysis reports under
   `iterations/*/validation/` (currently iter11).
+- `scripts/xdc_ap_viewer.py` and `ap-viewer/` (from `X-DigCheck_template`): the XDC-AP viewer, an
+  interactive Graffoo view of the last iteration with its competency questions, SHACL shapes,
+  vocabularies and X-DigCheck status. `scripts/pages_publish.sh` publishes it under `/ap-viewer/`
+  on the `pages` branch, next to the existing docs site, and the landing page links to it.
 
 ### Changed
 
