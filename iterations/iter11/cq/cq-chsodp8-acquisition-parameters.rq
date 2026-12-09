@@ -1,0 +1,59 @@
+# CQ8 — Which acquisition parameters (exposure time, ISO, aperture, focal length)
+#        characterised a specific photographic acquisition cycle within a survey?
+#
+# Primarily relevant to UC1 (RTI photographic survey, Rupe Magna).
+# Session-level parameters are add:Measurement instances grouped by the
+# chs:EquipmentConfiguration (which IS an add:MeasurementCollection).
+#
+# Expected result: config label + parameter type + value + unit
+# Test dataset:    data/examples/ (run with the ontology graph also loaded — see FIX below)
+# Ontology:        rupemagna-rti 1.4 (CHS-ODP profile) + ArCo a-dd / MU modules
+#
+# v1.4 notes:
+#  - the numeric value property is muapit:value (MU namespace), NOT add:value.
+#  - add:hasMeasurement / add:measurementType are the a-dd properties (same URIs, add: prefix).
+#  - EquipmentConfiguration does NOT carry add:hasMeasurement directly: it points via
+#    add:hasMeasurementCollection to a separate MeasurementCollection individual, and the
+#    4 exposure measurements hang off THAT collection.
+#  - measurement-type and unit individuals (rdfs:label) are declared in the ontology
+#    (TBox), not in the instance data — the query needs both graphs loaded (Fuseki's
+#    default/union graph, or `g.parse()` both files) or the type/unit labels won't bind.
+#  - measurement units carry both @en and @it rdfs:label — filtered to @en to avoid
+#    duplicate rows per language.
+#
+# REVERTED (2026-07-21): the 2026-07-19 "FIX" below inserted an intermediate
+# add:hasMeasurementCollection hop, working around an iter4-era KG shape. As of
+# iter8 the KG matches the ontology's actual design (changelog.md §5:
+# EquipmentConfiguration is itself an add:MeasurementCollection and carries
+# add:hasMeasurement directly, no separate collection individual), so that
+# hop now matches nothing and returns 0 rows. Reverted to the direct join.
+# Verified with rdflib against iter8: 0 -> 97 rows (24 sessions x 4 params,
+# except RTI-26 which has 5 — a real double focal-length measurement in the
+# data, not a query artifact).
+#
+# Original 2026-07-19 note (kept for history, no longer applicable): "the
+# original query joined chs:EquipmentConfiguration directly to
+# add:hasMeasurement, skipping the intermediate add:hasMeasurementCollection
+# hop — it returned 0 rows."
+
+PREFIX chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX add:    <https://w3id.org/arco/ontology/denotative-description/>
+PREFIX muapit: <https://w3id.org/italia/onto/MU/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?configLabel ?paramTypeLabel ?paramValue ?unitLabel
+WHERE {
+    ?config a chs:EquipmentConfiguration ;
+            rdfs:label                    ?configLabel ;
+            add:hasMeasurement  ?measurement .
+    ?measurement add:measurementType ?paramType ;
+                 muapit:value        ?paramValue .
+    ?paramType rdfs:label ?paramTypeLabel .
+
+    OPTIONAL {
+        ?measurement muapit:hasMeasurementUnit ?unit .
+        ?unit        rdfs:label                ?unitLabel .
+        FILTER (LANG(?unitLabel) = "en")
+    }
+}
+ORDER BY ?configLabel ?paramTypeLabel

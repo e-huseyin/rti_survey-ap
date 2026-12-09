@@ -1,0 +1,69 @@
+# CQ-F4 — Can every activity of one acquisition session be enumerated
+#         uniformly as crm:E7_Activity, with its aat type?
+#
+# Exercises §2 (the point of the CRM alignment) together with §3. Acquisition
+# (D2) and all processing steps (D10) should be reachable as E7_Activity and
+# carry a crm:P2_has_type AAT code (data processing / modelling / saving).
+# Tests whether the alignment actually enables cross-stage abstraction.
+# Executions are gathered through the shared data-object chain, since there is
+# no direct session->step link (see Gaps).
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+#
+# SIMPLIFIED (2026-07-21): the report recorded this as "Query error", which on
+# inspection was a timeout (it never returned), caused by two compounding
+# issues in the original query below — neither is a real ontology/data gap:
+#
+# 1. `?acq a crmdig:D2_Digitization_Process` matched far more than the 24
+#    RTISurvey acquisitions it was meant to seed from. The iter8 KG mistakenly
+#    also types every individual chs:Observation (one per photo exposure —
+#    1,137 of them) as crmdig:D2_Digitization_Process. Checked with rdflib:
+#    24 real RTISurvey instances vs. 1,161 total D2_Digitization_Process
+#    instances. That's a KG data-quality bug worth fixing at the source
+#    eventually, but per project convention this file only works around it:
+#    the seed pattern now types `?acq` as rpm-rti:RTISurvey specifically
+#    (RTISurvey ⊑ D2_Digitization_Process, so this loses no legitimate rows).
+# 2. The old UNION branch used `?obj rpm-rti:derivedFrom* ?seed`, a
+#    zero-or-more property path with an unbound start. Restricting issue #1
+#    alone did not fix the timeout (confirmed: still 117s+ with rdflib) — the
+#    Kleene-star itself is the remaining cost. Replaced with fully explicit,
+#    depth-bounded joins over the known 2-3-stage pipeline (raw capture set ->
+#    RAWDevelopment -> developed set -> RTIFitting -> model [-> RTIExport]),
+#    since the process module's depth is fixed and small — no property path
+#    needed at all.
+#
+# Verified with rdflib against iter8: now terminates (vs. never returning
+# before) with the correct 72 rows (24 sessions x {RTISurvey, RAWDevelopment,
+# RTIFitting}; no RTIExport instances in this KG). Still ~117s in pure-Python
+# rdflib against the 148k-triple graph — expect this to be far faster on the
+# actual production endpoint (Jena/Fuseki), which is the recommended place to
+# re-time it; the goal here was correctness and termination, not a fast local
+# benchmark.
+
+PREFIX crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+PREFIX crm:     <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?activityLabel ?activityClass ?aatType
+WHERE {
+  ?acq a rpm-rti:RTISurvey ; crmdig:L11_had_output ?raw .
+  {
+    BIND(?acq AS ?activity)
+  } UNION {
+    ?activity crmdig:L10_had_input ?raw ; a crmdig:D10_Software_Execution .
+  } UNION {
+    ?stage1 crmdig:L10_had_input ?raw ; crmdig:L11_had_output ?developed .
+    ?activity crmdig:L10_had_input ?developed ; a crmdig:D10_Software_Execution .
+  } UNION {
+    ?stage1 crmdig:L10_had_input ?raw ; crmdig:L11_had_output ?developed .
+    ?stage2 crmdig:L10_had_input ?developed ; crmdig:L11_had_output ?model .
+    ?activity crmdig:L10_had_input ?model ; a crmdig:D10_Software_Execution .
+  }
+  ?activity a ?activityClass ; rdfs:label ?activityLabel .
+  FILTER (?activityClass IN (rpm-rti:RTISurvey, rpm-rti:RAWDevelopment,
+                             rpm-rti:RTIFitting, rpm-rti:RTIExport))
+  OPTIONAL { ?activity crm:P2_has_type ?aatType }
+}
+ORDER BY ?activityLabel

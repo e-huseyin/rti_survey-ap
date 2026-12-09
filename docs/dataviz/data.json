@@ -314,6 +314,48 @@
       "undeclared_kg_classes": 0,
       "undeclared_kg_properties": 0,
       "run_at": "21/07/2026 21:02:40"
+    },
+    {
+      "iteration": "iter10_1",
+      "kg_triples": 147715,
+      "onto_triples": 875,
+      "nb_cq": 28,
+      "nb_valid_cq": 26,
+      "cq_pass_rate_pct": 92.9,
+      "nb_shapes": 54,
+      "nb_validated_shapes": 32,
+      "shape_pass_rate_pct": 59.3,
+      "nb_shapes_no_data": 0,
+      "onto_classes": 75,
+      "onto_properties": 92,
+      "kg_classes": 69,
+      "kg_properties": 89,
+      "unused_classes_pct": 8,
+      "unused_properties_pct": 3,
+      "undeclared_kg_classes": 0,
+      "undeclared_kg_properties": 0,
+      "run_at": "08/12/2026"
+    },
+    {
+      "iteration": "iter11",
+      "kg_triples": 146566,
+      "onto_triples": 875,
+      "nb_cq": 28,
+      "nb_valid_cq": 26,
+      "cq_pass_rate_pct": 92.9,
+      "nb_shapes": 54,
+      "nb_validated_shapes": 30,
+      "shape_pass_rate_pct": 55.6,
+      "nb_shapes_no_data": 0,
+      "onto_classes": 75,
+      "onto_properties": 92,
+      "kg_classes": 69,
+      "kg_properties": 89,
+      "unused_classes_pct": 8,
+      "unused_properties_pct": 3,
+      "undeclared_kg_classes": 0,
+      "undeclared_kg_properties": 0,
+      "run_at": "08/12/2026"
     }
   ],
   "shapes": [
@@ -403,7 +445,9 @@
         "kind": "Auto-generated",
         "status": "fail",
         "violations": 80
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Measurement (Auto-generated)",
@@ -491,7 +535,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "MeasurementCollection (Auto-generated)",
@@ -579,7 +625,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "ArchaeologicalProperty (Auto-generated)",
@@ -667,7 +715,9 @@
         "kind": "Auto-generated",
         "status": "fail",
         "violations": 11
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "CulturalHeritageProject (Auto-generated)",
@@ -750,7 +800,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "CulturalHeritageSurvey (Auto-generated)",
@@ -838,7 +890,9 @@
         "kind": "Auto-generated",
         "status": "fail",
         "violations": 24
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "EquipmentConfiguration (Auto-generated)",
@@ -921,7 +975,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Observation (Auto-generated)",
@@ -1009,7 +1065,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "ObservationCollection (Auto-generated)",
@@ -1092,7 +1150,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "AgentRole (Auto-generated)",
@@ -1180,7 +1240,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Dataset (Auto-generated)",
@@ -1268,7 +1330,9 @@
         "kind": "Auto-generated",
         "status": "fail",
         "violations": 24
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "DatasetSeries (Auto-generated)",
@@ -1356,7 +1420,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Distribution (Auto-generated)",
@@ -1444,7 +1510,9 @@
         "kind": "Auto-generated",
         "status": "fail",
         "violations": 30
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Person (Auto-generated)",
@@ -1532,7 +1600,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "PhotographicDocumentation",
@@ -1555,7 +1625,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Measurement",
@@ -1578,7 +1650,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "CulturalHeritageProject",
@@ -1601,7 +1675,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "CulturalHeritageSurvey",
@@ -1624,7 +1700,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "EquipmentConfiguration",
@@ -1647,7 +1725,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "ObservationCollection",
@@ -1670,7 +1750,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Observation",
@@ -1693,7 +1775,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "AgentRole",
@@ -1716,7 +1800,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "DatasetSeries",
@@ -1739,7 +1825,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Dataset",
@@ -1762,7 +1850,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Distribution",
@@ -1785,7 +1875,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "MeasurementCollection",
@@ -1808,7 +1900,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "ArchaeologicalPark",
@@ -1831,7 +1925,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "ArchaeologicalProperty",
@@ -1854,7 +1950,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Equipment",
@@ -1877,7 +1975,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Hardware",
@@ -1900,7 +2000,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Result",
@@ -1923,7 +2025,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Software",
@@ -1946,7 +2050,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "CulturalInstituteOrSite",
@@ -1969,7 +2075,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "E52_Time-Span",
@@ -1992,7 +2100,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "E7_Activity",
@@ -2015,7 +2125,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "D10_Software_Execution",
@@ -2038,7 +2150,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "D2_Digitization_Process",
@@ -2061,7 +2175,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "D9_Data_Object",
@@ -2084,7 +2200,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Person",
@@ -2107,7 +2225,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Geometry",
@@ -2130,7 +2250,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "RTIFitting",
@@ -2153,7 +2275,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "RTIMethod",
@@ -2176,7 +2300,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "RTIModel",
@@ -2199,7 +2325,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "RockArtFigure",
@@ -2222,7 +2350,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "RockArtSite",
@@ -2245,7 +2375,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "TimeInterval",
@@ -2268,7 +2400,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "QualityAssessment",
@@ -2291,7 +2425,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Grade",
@@ -2314,7 +2450,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "AssessmentCriterion",
@@ -2337,7 +2475,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "PhotographicDocumentation (Manual)",
@@ -2415,6 +2555,18 @@
         "kind": "Manual",
         "status": "pass",
         "violations": 0
+      },
+      "iter10_1": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 2
+      },
+      "iter11": {
+        "name": "PhotographicDocumentation",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 2
       }
     },
     {
@@ -2493,6 +2645,18 @@
         "kind": "Manual",
         "status": "pass",
         "violations": 0
+      },
+      "iter10_1": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 10
+      },
+      "iter11": {
+        "name": "Measurement",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 10
       }
     },
     {
@@ -2571,6 +2735,18 @@
         "kind": "Manual",
         "status": "fail",
         "violations": 24
+      },
+      "iter10_1": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "CulturalHeritageSurvey",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
       }
     },
     {
@@ -2645,6 +2821,18 @@
         "violations": 4
       },
       "iter10": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10_1": {
+        "name": "EquipmentConfiguration",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
         "name": "EquipmentConfiguration",
         "kind": "Manual",
         "status": "pass",
@@ -2727,6 +2915,18 @@
         "kind": "Manual",
         "status": "fail",
         "violations": 3
+      },
+      "iter10_1": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter11": {
+        "name": "ObservationCollection",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
       }
     },
     {
@@ -2805,6 +3005,18 @@
         "kind": "Manual",
         "status": "fail",
         "violations": 56
+      },
+      "iter10_1": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "Observation",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
       }
     },
     {
@@ -2879,6 +3091,18 @@
         "violations": 0
       },
       "iter10": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10_1": {
+        "name": "AgentRole",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
         "name": "AgentRole",
         "kind": "Manual",
         "status": "pass",
@@ -2961,6 +3185,18 @@
         "kind": "Manual",
         "status": "fail",
         "violations": 24
+      },
+      "iter10_1": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter11": {
+        "name": "Dataset",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
       }
     },
     {
@@ -3039,7 +3275,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "CulturalInstituteOrSite (Auto-generated)",
@@ -3107,7 +3345,9 @@
         "violations": 0
       },
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "E13_Attribute_Assignment (Auto-generated)",
@@ -3130,7 +3370,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "E52_Time-Span (Auto-generated)",
@@ -3198,7 +3440,9 @@
         "violations": 0
       },
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "D10_Software_Execution (Auto-generated)",
@@ -3276,7 +3520,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "D2_Digitization_Process (Auto-generated)",
@@ -3354,7 +3600,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "D9_Data_Object (Auto-generated)",
@@ -3432,7 +3680,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Grade (Auto-generated)",
@@ -3455,7 +3705,9 @@
       "iter7": null,
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "TimeInterval (Auto-generated)",
@@ -3533,7 +3785,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "E7_Activity (Auto-generated)",
@@ -3606,7 +3860,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Equipment (Auto-generated)",
@@ -3669,7 +3925,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Software (Auto-generated)",
@@ -3732,7 +3990,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Geometry (Auto-generated)",
@@ -3795,7 +4055,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "RTIModel (Auto-generated)",
@@ -3858,7 +4120,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "CulturalHeritageProject (Manual)",
@@ -3906,6 +4170,18 @@
         "kind": "Manual",
         "status": "pass",
         "violations": 0
+      },
+      "iter10_1": {
+        "name": "CulturalHeritageProject",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "CulturalHeritageProject",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
       }
     },
     {
@@ -3950,6 +4226,18 @@
         "violations": 0
       },
       "iter10": {
+        "name": "DatasetSeries",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10_1": {
+        "name": "DatasetSeries",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
         "name": "DatasetSeries",
         "kind": "Manual",
         "status": "pass",
@@ -4002,6 +4290,18 @@
         "kind": "Manual",
         "status": "fail",
         "violations": 30
+      },
+      "iter10_1": {
+        "name": "Distribution",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter11": {
+        "name": "Distribution",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
       }
     },
     {
@@ -4035,7 +4335,9 @@
       },
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Grade (Manual)",
@@ -4068,7 +4370,9 @@
       },
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "AssessmentCriterion (Manual)",
@@ -4101,7 +4405,9 @@
       },
       "iter8": null,
       "iter9": null,
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "RockArtFigure (Manual)",
@@ -4149,6 +4455,18 @@
         "kind": "Manual",
         "status": "pass",
         "violations": 0
+      },
+      "iter10_1": {
+        "name": "RockArtFigure",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "RockArtFigure",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
       }
     },
     {
@@ -4192,7 +4510,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "Result (Auto-generated)",
@@ -4235,7 +4555,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "RTIFitting (Auto-generated)",
@@ -4278,7 +4600,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "RTIMethod (Auto-generated)",
@@ -4321,7 +4645,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "RockArtFigure (Auto-generated)",
@@ -4364,7 +4690,9 @@
         "kind": "Auto-generated",
         "status": "pass",
         "violations": 0
-      }
+      },
+      "iter10_1": null,
+      "iter11": null
     },
     {
       "key": "RockArtSite (Auto-generated)",
@@ -4405,6 +4733,548 @@
       "iter10": {
         "name": "RockArtSite",
         "kind": "Auto-generated",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter10_1": null,
+      "iter11": null
+    },
+    {
+      "key": "E7_Activity (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "E7_Activity",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "E7_Activity",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "D10_Software_Execution (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "D10_Software_Execution",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "D10_Software_Execution",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "D2_Digitization_Process (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "D2_Digitization_Process",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "D2_Digitization_Process",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "D9_Data_Object (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "D9_Data_Object",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "D9_Data_Object",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Equipment (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "Equipment",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "Equipment",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Hardware (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "Hardware",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "Hardware",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Result (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "Result",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "Result",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Software (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "Software",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "Software",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Geometry (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "Geometry",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "Geometry",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "Person (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "Person",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "Person",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "ArchaeologicalPark (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "ArchaeologicalPark",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "ArchaeologicalPark",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "ArchaeologicalProperty (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      },
+      "iter11": {
+        "name": "ArchaeologicalProperty",
+        "kind": "Manual",
+        "status": "fail",
+        "violations": 1
+      }
+    },
+    {
+      "key": "MeasurementCollection (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "MeasurementCollection",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "MeasurementCollection",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "TimeInterval (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "TimeInterval",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "TimeInterval",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "RTIFitting (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "RTIFitting",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "RTIFitting",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "RTIMethod (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "RTIMethod",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "RTIMethod",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "RTIModel (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "RTIModel",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "RTIModel",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      }
+    },
+    {
+      "key": "RockArtSite (Manual)",
+      "iter0": null,
+      "iter1": null,
+      "iter2": null,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": null,
+      "iter6": null,
+      "iter7": null,
+      "iter8": null,
+      "iter9": null,
+      "iter10": null,
+      "iter10_1": {
+        "name": "RockArtSite",
+        "kind": "Manual",
+        "status": "pass",
+        "violations": 0
+      },
+      "iter11": {
+        "name": "RockArtSite",
+        "kind": "Manual",
         "status": "pass",
         "violations": 0
       }
@@ -4473,6 +5343,14 @@
       "iter10": {
         "status": "ok",
         "count": 48
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 48
       }
     },
     {
@@ -4537,6 +5415,14 @@
       "iter10": {
         "status": "ok",
         "count": 1221
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 24
       }
     },
     {
@@ -4601,6 +5487,14 @@
       "iter10": {
         "status": "ok",
         "count": 24
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 1221
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 1221
       }
     },
     {
@@ -4665,6 +5559,14 @@
       "iter10": {
         "status": "ok",
         "count": 96
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 933
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 933
       }
     },
     {
@@ -4729,6 +5631,14 @@
       "iter10": {
         "status": "ok",
         "count": 5271
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 72
       }
     },
     {
@@ -4793,6 +5703,14 @@
       "iter10": {
         "status": "ok",
         "count": 48
+      },
+      "iter10_1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter11": {
+        "status": "no_results",
+        "count": 0
       }
     },
     {
@@ -4857,6 +5775,14 @@
       "iter10": {
         "status": "ok",
         "count": 24
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 96
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 96
       }
     },
     {
@@ -4921,6 +5847,14 @@
       "iter10": {
         "status": "ok",
         "count": 48
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 97
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 97
       }
     },
     {
@@ -4979,6 +5913,14 @@
       "iter10": {
         "status": "ok",
         "count": 3
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 5271
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 5271
       }
     },
     {
@@ -5037,6 +5979,14 @@
       "iter10": {
         "status": "ok",
         "count": 24
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 48
       }
     },
     {
@@ -5080,6 +6030,14 @@
       "iter10": {
         "status": "ok",
         "count": 933
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 48
       }
     },
     {
@@ -5123,6 +6081,14 @@
       "iter10": {
         "status": "no_results",
         "count": 0
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 48
       }
     },
     {
@@ -5166,6 +6132,14 @@
       "iter10": {
         "status": "ok",
         "count": 97
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 24
       }
     },
     {
@@ -5209,6 +6183,14 @@
       "iter10": {
         "status": "ok",
         "count": 48
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 72
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 72
       }
     },
     {
@@ -5250,6 +6232,14 @@
         "count": 48
       },
       "iter10": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter11": {
         "status": "ok",
         "count": 48
       }
@@ -5295,6 +6285,14 @@
       "iter10": {
         "status": "ok",
         "count": 67
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 24
       }
     },
     {
@@ -5338,6 +6336,14 @@
       "iter10": {
         "status": "ok",
         "count": 24
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 67
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 67
       }
     },
     {
@@ -5381,6 +6387,14 @@
       "iter10": {
         "status": "ok",
         "count": 11
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 12
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 12
       }
     },
     {
@@ -5424,6 +6438,14 @@
       "iter10": {
         "status": "ok",
         "count": 24
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 48
       }
     },
     {
@@ -5467,6 +6489,14 @@
       "iter10": {
         "status": "ok",
         "count": 12
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 24
       }
     },
     {
@@ -5508,6 +6538,14 @@
         "count": 1221
       },
       "iter10": {
+        "status": "ok",
+        "count": 1221
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 1221
+      },
+      "iter11": {
         "status": "ok",
         "count": 1221
       }
@@ -5553,6 +6591,14 @@
       "iter10": {
         "status": "ok",
         "count": 72
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 24
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 24
       }
     },
     {
@@ -5596,6 +6642,14 @@
       "iter10": {
         "status": "ok",
         "count": 24
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 48
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 48
       }
     },
     {
@@ -5639,6 +6693,14 @@
       "iter10": {
         "status": "ok",
         "count": 48
+      },
+      "iter10_1": {
+        "status": "no_results",
+        "count": 0
+      },
+      "iter11": {
+        "status": "no_results",
+        "count": 0
       }
     },
     {
@@ -5682,6 +6744,14 @@
       "iter10": {
         "status": "ok",
         "count": 48
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 1005
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 72
       }
     },
     {
@@ -5725,6 +6795,14 @@
       "iter10": {
         "status": "no_results",
         "count": 0
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 97
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 97
       }
     },
     {
@@ -5768,6 +6846,14 @@
       "iter10": {
         "status": "ok",
         "count": 1005
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 3
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 3
       }
     },
     {
@@ -5811,6 +6897,14 @@
       "iter10": {
         "status": "ok",
         "count": 97
+      },
+      "iter10_1": {
+        "status": "ok",
+        "count": 11
+      },
+      "iter11": {
+        "status": "ok",
+        "count": 11
       }
     },
     {
@@ -5851,7 +6945,9 @@
         "status": "ok",
         "count": 97
       },
-      "iter10": null
+      "iter10": null,
+      "iter10_1": null,
+      "iter11": null
     }
   ],
   "classes": [
@@ -5872,7 +6968,9 @@
       "iter7": 317,
       "iter8": 5470,
       "iter9": 5470,
-      "iter10": 5470
+      "iter10": 5470,
+      "iter10_1": 5470,
+      "iter11": 5470
     },
     {
       "key": "crm:E54_Dimension",
@@ -5891,7 +6989,9 @@
       "iter7": 0,
       "iter8": 5470,
       "iter9": 5470,
-      "iter10": 5470
+      "iter10": 5470,
+      "iter10_1": 5470,
+      "iter11": 5470
     },
     {
       "key": "crmdig:D9_Data_Object",
@@ -5910,7 +7010,9 @@
       "iter7": 49,
       "iter8": 2130,
       "iter9": 2130,
-      "iter10": 2130
+      "iter10": 2130,
+      "iter10_1": 2130,
+      "iter11": 2130
     },
     {
       "key": "dul:Collection",
@@ -5929,7 +7031,9 @@
       "iter7": 0,
       "iter8": 2107,
       "iter9": 2107,
-      "iter10": 2107
+      "iter10": 2107,
+      "iter10_1": 2107,
+      "iter11": 2107
     },
     {
       "key": "add:MeasurementCollection",
@@ -5948,7 +7052,9 @@
       "iter7": 73,
       "iter8": 2083,
       "iter9": 2083,
-      "iter10": 2083
+      "iter10": 2083,
+      "iter10_1": 2083,
+      "iter11": 2083
     },
     {
       "key": "chs:Result",
@@ -5967,7 +7073,9 @@
       "iter7": 72,
       "iter8": 2058,
       "iter9": 2058,
-      "iter10": 2058
+      "iter10": 2058,
+      "iter10_1": 2058,
+      "iter11": 2058
     },
     {
       "key": "crmdig:D1_Digital_Object",
@@ -5986,7 +7094,9 @@
       "iter7": 0,
       "iter8": 2058,
       "iter9": 2058,
-      "iter10": 2058
+      "iter10": 2058,
+      "iter10_1": 2058,
+      "iter11": 2058
     },
     {
       "key": "acd:PhotographicDocumentation",
@@ -6005,7 +7115,9 @@
       "iter7": 48,
       "iter8": 2034,
       "iter9": 2034,
-      "iter10": 2034
+      "iter10": 2034,
+      "iter10_1": 2034,
+      "iter11": 2034
     },
     {
       "key": "crm:E36_Visual_Item",
@@ -6024,7 +7136,9 @@
       "iter7": 0,
       "iter8": 2034,
       "iter9": 2034,
-      "iter10": 2034
+      "iter10": 2034,
+      "iter10_1": 2034,
+      "iter11": 2034
     },
     {
       "key": "crm:E7_Activity",
@@ -6043,7 +7157,9 @@
       "iter7": 0,
       "iter8": 1209,
       "iter9": 1209,
-      "iter10": 1209
+      "iter10": 1209,
+      "iter10_1": 1209,
+      "iter11": 1209
     },
     {
       "key": "crmdig:D2_Digitization_Process",
@@ -6062,7 +7178,9 @@
       "iter7": 0,
       "iter8": 1161,
       "iter9": 1161,
-      "iter10": 1161
+      "iter10": 1161,
+      "iter10_1": 1161,
+      "iter11": 24
     },
     {
       "key": "chs:Observation",
@@ -6081,7 +7199,9 @@
       "iter7": 48,
       "iter8": 1137,
       "iter9": 1137,
-      "iter10": 1137
+      "iter10": 1137,
+      "iter10_1": 1137,
+      "iter11": 1137
     },
     {
       "key": "crmsci:S4_Observation",
@@ -6100,7 +7220,9 @@
       "iter7": 0,
       "iter8": 1137,
       "iter9": 1137,
-      "iter10": 1137
+      "iter10": 1137,
+      "iter10_1": 1137,
+      "iter11": 1137
     },
     {
       "key": "crm:E16_Measurement",
@@ -6119,7 +7241,9 @@
       "iter7": 0,
       "iter8": 1137,
       "iter9": 1137,
-      "iter10": 1137
+      "iter10": 1137,
+      "iter10_1": 1137,
+      "iter11": 1137
     },
     {
       "key": "dul:Situation",
@@ -6138,7 +7262,9 @@
       "iter7": 0,
       "iter8": 1137,
       "iter9": 1137,
-      "iter10": 1137
+      "iter10": 1137,
+      "iter10_1": 1137,
+      "iter11": 1137
     },
     {
       "key": "dcat:Distribution",
@@ -6157,7 +7283,51 @@
       "iter7": 25,
       "iter8": 67,
       "iter9": 67,
-      "iter10": 67
+      "iter10": 67,
+      "iter10_1": 67,
+      "iter11": 67
+    },
+    {
+      "key": "acore:AgentRole",
+      "uri": "https://w3id.org/arco/ontology/core/AgentRole",
+      "iter0": 24,
+      "iter1": 24,
+      "iter2": 1,
+      "iter3_0": 24,
+      "iter3_1": 24,
+      "iter3_2": 24,
+      "iter3_3": 24,
+      "iter3_4": 24,
+      "iter4": 2,
+      "iter5": 2,
+      "iter6": 2,
+      "iter7": 1,
+      "iter8": 24,
+      "iter9": 24,
+      "iter10": 24,
+      "iter10_1": 24,
+      "iter11": 48
+    },
+    {
+      "key": "crm:PC14_carried_out_by",
+      "uri": "http://www.cidoc-crm.org/cidoc-crm/PC14_carried_out_by",
+      "iter0": null,
+      "iter1": null,
+      "iter2": 0,
+      "iter3_0": null,
+      "iter3_1": null,
+      "iter3_2": null,
+      "iter3_3": null,
+      "iter3_4": null,
+      "iter4": null,
+      "iter5": 2,
+      "iter6": 2,
+      "iter7": 0,
+      "iter8": 24,
+      "iter9": 24,
+      "iter10": 24,
+      "iter10_1": 24,
+      "iter11": 48
     },
     {
       "key": "crmdig:D10_Software_Execution",
@@ -6176,7 +7346,9 @@
       "iter7": 0,
       "iter8": 48,
       "iter9": 48,
-      "iter10": 48
+      "iter10": 48,
+      "iter10_1": 48,
+      "iter11": 48
     },
     {
       "key": "tiapit:TimeInterval",
@@ -6195,45 +7367,9 @@
       "iter7": 2,
       "iter8": 25,
       "iter9": 25,
-      "iter10": 25
-    },
-    {
-      "key": "chs:TemporalScope",
-      "uri": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#TemporalScope",
-      "iter0": null,
-      "iter1": null,
-      "iter2": 2,
-      "iter3_0": null,
-      "iter3_1": null,
-      "iter3_2": null,
-      "iter3_3": null,
-      "iter3_4": 0,
-      "iter4": 2,
-      "iter5": 2,
-      "iter6": 2,
-      "iter7": 2,
-      "iter8": 25,
-      "iter9": 25,
-      "iter10": 25
-    },
-    {
-      "key": "dul:Description",
-      "uri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Description",
-      "iter0": null,
-      "iter1": null,
-      "iter2": 0,
-      "iter3_0": null,
-      "iter3_1": null,
-      "iter3_2": null,
-      "iter3_3": null,
-      "iter3_4": null,
-      "iter4": null,
-      "iter5": null,
-      "iter6": 2,
-      "iter7": 0,
-      "iter8": 25,
-      "iter9": 25,
-      "iter10": 25
+      "iter10": 25,
+      "iter10_1": 25,
+      "iter11": 25
     }
   ]
 }

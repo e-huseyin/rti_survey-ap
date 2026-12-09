@@ -1,0 +1,22 @@
+# CQ-F1 — What is the processing chain of a session: which execution produced
+#         which data object from which input?
+#
+# Exercises §3: the L10_had_input / L11_had_output spine over
+# crmdig:D10_Software_Execution. This is the core new structure iter2 had no
+# equivalent of.
+#
+# Source:   iterations/iter4/cq/competency-questions-v1.4.md
+# Ontology: rupemagna-rti 1.4 (CHS-ODP profile)
+
+PREFIX crmdig: <http://www.cidoc-crm.org/extensions/CRMdig/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?executionLabel ?inputLabel ?outputLabel ?softwareLabel
+WHERE {
+  ?exec a crmdig:D10_Software_Execution ; rdfs:label ?executionLabel ;
+        crmdig:L10_had_input ?in ; crmdig:L11_had_output ?out .
+  ?in  rdfs:label ?inputLabel .
+  ?out rdfs:label ?outputLabel .
+  OPTIONAL { ?exec crmdig:L23_used_software_or_firmware ?sw . ?sw rdfs:label ?softwareLabel }
+}
+ORDER BY ?executionLabel

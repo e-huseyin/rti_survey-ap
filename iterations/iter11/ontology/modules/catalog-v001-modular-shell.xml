@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OASIS XML catalog, read automatically by Protege/OWL API-based tools
+  when rupemagna-rti-1_7-modular.ttl (or the older -1_6-modular.ttl, which
+  resolves via the same still-"1.5"-labelled module IRIs below) is opened
+  from this directory.
+  Maps the 7 module owl:imports IRIs (abstract versionIRIs, not fetchable
+  URLs) to the local files under modules/. See modules/catalog-v001.xml for
+  the sibling catalog used when a module is opened standalone.
+-->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5" uri="00-core.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/survey/1.5" uri="01-survey.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/agent-role/1.5" uri="02-agent-role.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/materials-raw-collection/1.5" uri="03-equipment-and-raw-capture.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/observation-results-measures/1.5" uri="04-observation-and-photo-documentation.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/process/1.5" uri="05-digitization-process.ttl"/>
+  <uri name="https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/publication/1.5" uri="06-dcat-publication.ttl"/>
+</catalog>
