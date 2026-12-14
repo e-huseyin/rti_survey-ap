@@ -2,10 +2,23 @@
 # Check this repository against the mandatory and recommended requirements of the
 # Technical Rulebook for INFINITY Developers
 # (https://codeberg.org/infinity-project/rulebook). Exits non-zero if a mandatory check fails.
+#
+# When run outside CI, the result is also recorded in the README's RuleBook badge
+# (.badges/rulebook.json, "validated locally" or "failing"; see scripts/badges.sh).
+# Pass --no-badge to skip that.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+
+UPDATE_BADGE=1
+[ -n "${CI:-}" ] && UPDATE_BADGE=0   # in CI, only Woodpecker certifies (scripts/badges.sh ci-woodpecker)
+for arg in "$@"; do
+    case "$arg" in
+        --no-badge) UPDATE_BADGE=0 ;;
+        *) echo "usage: $0 [--no-badge]" >&2; exit 2 ;;
+    esac
+done
 
 FAIL=0
 WARN=0
@@ -158,6 +171,17 @@ fi
 echo
 echo "=================================="
 echo "Result: $FAIL failing (mandatory), $WARN warnings (recommended)"
+
+if [ "$UPDATE_BADGE" -eq 1 ]; then
+    if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        RESULT=pass; [ "$FAIL" -gt 0 ] && RESULT=fail
+        bash "$ROOT/scripts/badges.sh" rulebook "$RESULT" local \
+            && echo "(commit .badges/ to publish the badges)"
+    else
+        echo "Badge: not updated (not a git repository yet)"
+    fi
+fi
+
 if [ "$FAIL" -gt 0 ]; then
     echo "Rulebook compliance: FAIL"
     exit 1

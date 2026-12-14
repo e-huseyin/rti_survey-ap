@@ -31,6 +31,19 @@ Not applicable — Step 1 was answered Yes, so this step is left blank per the i
 
 Not applicable — Step 1 was answered Yes, so this step is left blank per the instructions above.
 
+## Technical Board acceptance
+
+_Completed once the Technical Board has reviewed this declaration. Filling in this section moves
+the README's DH Ethics badge to "board accepted" (see `scripts/badges.sh`)._
+
+- [ ] Accepted by the Technical Board
+
+**Accepted by:** {{BOARD_ACCEPTED_BY}}
+
+**Date of acceptance:** {{BOARD_ACCEPTANCE_DATE}}
+
+**Reference (minutes, issue or email link):** {{BOARD_REFERENCE}}
+
 ---
 
 *Re-submit an updated form with each new version of the component, per the instructions above. See
