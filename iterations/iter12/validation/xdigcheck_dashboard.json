@@ -1,0 +1,603 @@
+{
+  "iteration": {
+    "name": "iter12",
+    "computed_at": "2026-12-22",
+    "method": "full validation on all focus nodes (pyshacl 0.40.2) and all CQs (rdflib), KG + global ontology; manual and automatic shapes validated separately; same shapes and CQs as the X-DigCheck portal, no sampling"
+  },
+  "cqs": [
+    {
+      "id": "cq-A1-survey-figure",
+      "status": "ok",
+      "count": 80
+    },
+    {
+      "id": "cq-A2-method-technique",
+      "status": "ok",
+      "count": 40
+    },
+    {
+      "id": "cq-B1-observation-result",
+      "status": "ok",
+      "count": 1149
+    },
+    {
+      "id": "cq-B2-jpeg-derivative",
+      "status": "ok",
+      "count": 909
+    },
+    {
+      "id": "cq-C1-agent-role",
+      "status": "ok",
+      "count": 128
+    },
+    {
+      "id": "cq-C2-role-processing-stage",
+      "status": "no_results",
+      "count": 0
+    },
+    {
+      "id": "cq-D1-hardware-software",
+      "status": "ok",
+      "count": 128
+    },
+    {
+      "id": "cq-D2-exposure-parameters",
+      "status": "ok",
+      "count": 161
+    },
+    {
+      "id": "cq-E1-image-measurements",
+      "status": "ok",
+      "count": 5265
+    },
+    {
+      "id": "cq-E2-ptm-header-parameters",
+      "status": "ok",
+      "count": 48
+    },
+    {
+      "id": "cq-F1-processing-chain",
+      "status": "ok",
+      "count": 48
+    },
+    {
+      "id": "cq-F2-derivation-lineage",
+      "status": "ok",
+      "count": 48
+    },
+    {
+      "id": "cq-F3-full-lineage",
+      "status": "ok",
+      "count": 24
+    },
+    {
+      "id": "cq-F4-activity-enumeration",
+      "status": "ok",
+      "count": 88
+    },
+    {
+      "id": "cq-F5-time-spans",
+      "status": "ok",
+      "count": 80
+    },
+    {
+      "id": "cq-G1-publication-distribution",
+      "status": "ok",
+      "count": 24
+    },
+    {
+      "id": "cq-G2-dataset-series",
+      "status": "ok",
+      "count": 91
+    },
+    {
+      "id": "cq-G3-figure-geolocation",
+      "status": "ok",
+      "count": 12
+    },
+    {
+      "id": "cq-H1-quality-tier",
+      "status": "ok",
+      "count": 40
+    },
+    {
+      "id": "cq-H2-rejected-surveys",
+      "status": "ok",
+      "count": 64
+    },
+    {
+      "id": "cq-H3-tier-by-focus-mode",
+      "status": "ok",
+      "count": 8
+    },
+    {
+      "id": "cq-H4-best-survey-per-figure",
+      "status": "ok",
+      "count": 17
+    },
+    {
+      "id": "cq-H5-assessment-basis",
+      "status": "ok",
+      "count": 24
+    },
+    {
+      "id": "cq-chsodp1-survey-target",
+      "status": "ok",
+      "count": 80
+    },
+    {
+      "id": "cq-chsodp2-method-technique",
+      "status": "ok",
+      "count": 40
+    },
+    {
+      "id": "cq-chsodp3-observations",
+      "status": "ok",
+      "count": 1149
+    },
+    {
+      "id": "cq-chsodp4-agent-roles",
+      "status": "ok",
+      "count": 40
+    },
+    {
+      "id": "cq-chsodp5-equipment-configuration",
+      "status": "ok",
+      "count": 80
+    },
+    {
+      "id": "cq-chsodp6-interpretation-claims",
+      "status": "ok",
+      "count": 40
+    },
+    {
+      "id": "cq-chsodp7-post-processed-outputs",
+      "status": "ok",
+      "count": 72
+    },
+    {
+      "id": "cq-chsodp8-acquisition-parameters",
+      "status": "ok",
+      "count": 161
+    },
+    {
+      "id": "cq-rm1-file-format-counts",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "id": "cq-rm2-figure-file-counts",
+      "status": "ok",
+      "count": 11
+    }
+  ],
+  "shapes": [
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/DistributionShape",
+      "set": "manual",
+      "status": "fail",
+      "violations": 96,
+      "focus_nodes": 48
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/InterpretationShape",
+      "set": "manual",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/DatasetShape",
+      "set": "manual",
+      "status": "fail",
+      "violations": 43,
+      "focus_nodes": 24
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/ObservationCollectionShape",
+      "set": "manual",
+      "status": "fail",
+      "violations": 3,
+      "focus_nodes": 3
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/PhotographicDocumentationShape",
+      "set": "manual",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/AgentRoleShape",
+      "set": "manual",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/ObservationShape",
+      "set": "manual",
+      "status": "fail",
+      "violations": 240,
+      "focus_nodes": 240
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/CulturalHeritageSurveyShape",
+      "set": "manual",
+      "status": "fail",
+      "violations": 40,
+      "focus_nodes": 40
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/RockArtFigureShape",
+      "set": "manual",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/EquipmentConfigurationShape",
+      "set": "manual",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/ClaimShape",
+      "set": "manual",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/DatasetSeriesShape",
+      "set": "manual",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/CulturalHeritageProjectShape",
+      "set": "manual",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/MeasurementShape",
+      "set": "manual",
+      "status": "fail",
+      "violations": 1,
+      "focus_nodes": 1
+    },
+    {
+      "shape": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#EquipmentShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#EquipmentConfigurationShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/InterpretationShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#SoftwareShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/PhotographicDocumentationShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.cidoc-crm.org/extensions/CRMdig/D10_Software_ExecutionShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/italia/onto/TI/TimeIntervalShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/EquipmentConfigurationShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/arco/ontology/context-description/PhotographicDocumentationShape",
+      "set": "automatic",
+      "status": "fail",
+      "violations": 4116,
+      "focus_nodes": 2058
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/DatasetSeriesShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#InterpretationShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/arco/ontology/arco/ArchaeologicalParkShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/arco/ontology/core/AgentRoleShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/arco/ontology/denotative-description/MeasurementCollectionShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/ontology#RockArtSiteShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://xmlns.com/foaf/0.1/PersonShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.cidoc-crm.org/cidoc-crm/E55_TypeShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/ObservationCollectionShape",
+      "set": "automatic",
+      "status": "fail",
+      "violations": 3,
+      "focus_nodes": 3
+    },
+    {
+      "shape": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#HardwareShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalHeritageProjectShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.cidoc-crm.org/extensions/CRMdig/D2_Digitization_ProcessShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#ResultShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/ontology#RTIMethodShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/CulturalHeritageProjectShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.w3.org/ns/dcat#DatasetSeriesShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#ObservationShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#ClaimShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/ontology#RockArtFigureShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/DatasetShape",
+      "set": "automatic",
+      "status": "fail",
+      "violations": 43,
+      "focus_nodes": 24
+    },
+    {
+      "shape": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#CulturalHeritageSurveyShape",
+      "set": "automatic",
+      "status": "fail",
+      "violations": 40,
+      "focus_nodes": 40
+    },
+    {
+      "shape": "http://www.cidoc-crm.org/cidoc-crm/E7_ActivityShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/ontology#RTIFittingShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/RockArtFigureShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/ClaimShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/ObservationShape",
+      "set": "automatic",
+      "status": "fail",
+      "violations": 240,
+      "focus_nodes": 240
+    },
+    {
+      "shape": "http://www.w3.org/ns/dcat#DatasetShape",
+      "set": "automatic",
+      "status": "fail",
+      "violations": 24,
+      "focus_nodes": 24
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/DistributionShape",
+      "set": "automatic",
+      "status": "fail",
+      "violations": 96,
+      "focus_nodes": 48
+    },
+    {
+      "shape": "http://www.cidoc-crm.org/extensions/CRMdig/D9_Data_ObjectShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/arco/ontology/denotative-description/MeasurementShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.w3.org/ns/dcat#DistributionShape",
+      "set": "automatic",
+      "status": "fail",
+      "violations": 72,
+      "focus_nodes": 72
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/AgentRoleShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "http://www.opengis.net/ont/geosparql#GeometryShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/ontology#RTIModelShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/CulturalHeritageSurveyShape",
+      "set": "automatic",
+      "status": "fail",
+      "violations": 40,
+      "focus_nodes": 40
+    },
+    {
+      "shape": "https://w3id.org/arco/ontology/arco/ArchaeologicalPropertyShape",
+      "set": "automatic",
+      "status": "fail",
+      "violations": 11,
+      "focus_nodes": 11
+    },
+    {
+      "shape": "https://w3id.org/rupemagna-rti/shapes/MeasurementShape",
+      "set": "automatic",
+      "status": "fail",
+      "violations": 1,
+      "focus_nodes": 1
+    },
+    {
+      "shape": "http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#ObservationCollectionShape",
+      "set": "automatic",
+      "status": "pass",
+      "violations": 0,
+      "focus_nodes": 0
+    }
+  ]
+}

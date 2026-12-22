@@ -58,6 +58,9 @@ on the iter12 KG.
 - CQs 27/28 → 32/33; chsodp6 now answers (40 rows); H1–H5 match their expected answers.
 - Ontology analysis: 75 → 77 classes, 92 → 100 properties; 0 undeclared classes; 4
   undeclared properties, all from P4.
+- `validation/xdigcheck_dashboard.json` (new): the status of every CQ and every shape from
+  this full validation, keyed by CQ id and shape IRI, so the ap-viewer shows a status per
+  question and per shape. The SHACL report lists the shapes one by one in the portal's format.
 
 ## 6. Still open
 
