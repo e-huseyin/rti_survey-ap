@@ -1,0 +1,37 @@
+# CQ-H1 — Which quality tier did each RTI survey receive, from whom, and why?
+#
+# Exercises the P5 interpretation layer (ontology 1.8): survey →
+# chs:hasInterpretation → chs:Interpretation (typed rpm-rti:quality-assessment,
+# carried out by the analyst, dct:description = the analyst's note) →
+# chs:supports → chs:Claim → crm:P2_has_type → a type under rpm-rti:quality-tier.
+#
+# Expected answer: 40 rows, one per survey — Gold 11, Silver 6, Usable 7,
+# Rejected 16; analyst: Hüseyin Erdoğan for all.
+#
+# Ontology: rupemagna-rti 1.8 (iter12). Run on the KG + the ontology graph
+#           (the type labels and P127 groups are also in the ontology).
+# Verified 2026-12-22 with rdflib against iter12/rdf_data (semRTI run
+# 2026-12-21_15-07-55) + rupemagna-rti-1_8.ttl.
+
+PREFIX acore:   <https://w3id.org/arco/ontology/core/>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX chs:     <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX crm:     <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dct:     <http://purl.org/dc/terms/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+
+SELECT ?surveyLabel ?tier ?analyst ?note
+WHERE {
+    ?survey a chs:CulturalHeritageSurvey ;
+            rdfs:label ?surveyLabel ;
+            chs:hasInterpretation ?assessment .
+    ?assessment crm:P2_has_type rpm-rti:quality-assessment ;
+                dct:description ?note ;
+                chs:supports ?claim .
+    ?claim crm:P2_has_type ?tierType .
+    ?tierType crm:P127_has_broader_term rpm-rti:quality-tier ;
+              rdfs:label ?tier .
+    OPTIONAL { ?assessment acore:hasAgentRole/acore:hasAgent/foaf:name ?analyst }
+}
+ORDER BY ?surveyLabel

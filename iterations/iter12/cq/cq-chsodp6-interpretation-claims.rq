@@ -1,0 +1,43 @@
+# CQ6 — What interpretations or claims are supported by the observations
+#        produced during a survey?
+#
+# COVERED SINCE rupemagna-rti 1.8 (iter12, P5): the profile now declares the
+# CHS-ODP links chs:basedOn / chs:isBasisFor and chs:supports / chs:isSupportedBy,
+# and chs:Claim. One row per interpretation: its survey, its type (a quality
+# assessment today; an archaeological interpretation later, P14), the claim it
+# supports, and how many observations it is based on — through the survey's
+# observation collection (chs:basedOn → chs:hasMember) or directly.
+#
+# Expected answer: 40 rows, all typed "quality assessment"; 24 with 47–48
+# observations, 16 (rejected sessions, no photos in the dataset) with none.
+# The old placeholder (iter4–iter11) returned 0 rows: no interpretation existed.
+#
+# Ontology: rupemagna-rti 1.8 (iter12). Run on the KG + the ontology graph
+#           (the type labels and P127 groups are also in the ontology).
+# Verified 2026-12-22 with rdflib against iter12/rdf_data (semRTI run
+# 2026-12-21_15-07-55) + rupemagna-rti-1_8.ttl.
+
+PREFIX chs:     <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX crm:     <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dct:     <http://purl.org/dc/terms/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+
+SELECT ?surveyLabel ?interpretationLabel ?interpretationType ?claimLabel
+       (COUNT(DISTINCT ?observation) AS ?observations)
+WHERE {
+    ?interpretation a chs:Interpretation ;
+                    rdfs:label ?interpretationLabel ;
+                    chs:isInterpretationOf ?survey ;
+                    chs:supports ?claim .
+    ?survey rdfs:label ?surveyLabel .
+    ?claim  rdfs:label ?claimLabel .
+    OPTIONAL { ?interpretation crm:P2_has_type ?type .
+               ?type crm:P127_has_broader_term rpm-rti:interpretation-type ;
+                     rdfs:label ?interpretationType . }
+    OPTIONAL { ?interpretation chs:basedOn ?basis .
+               { ?basis chs:hasMember ?observation } UNION
+               { ?basis a chs:Observation . BIND(?basis AS ?observation) } }
+}
+GROUP BY ?surveyLabel ?interpretationLabel ?interpretationType ?claimLabel
+ORDER BY ?surveyLabel

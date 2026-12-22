@@ -1,0 +1,49 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcat:      <http://www.w3.org/ns/dcat#> .
+@prefix dct:       <http://purl.org/dc/terms/> .
+@prefix schema:    <https://schema.org/> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  New in iter5. Documented since the first pass in
+#  tests/shapes/constraints_definition.md ("schema:numberOfItems ... conditional
+#  sh:hasValue per distribution type") but never previously encoded as a shape —
+#  no dcat__Distribution shape existed in iter2, iter3's shacl_from_onto, or the
+#  iter3 claude_proposal set. dct:format is the discriminator actually present
+#  on every dcat:Distribution individual in the KG.
+#
+#  FIX (2026-07-21, per iter9 shacl-report-analysis): the PTM sh:or branch
+#  expected dct:format "image/x-ptm", a MIME-style string never actually
+#  minted by the pipeline. Every PTM distribution in the KG (and the CQ
+#  queries that read them, e.g. cq-rm1/CQ18) uses dct:format "RTI (WEB)"
+#  instead. Updated the branch to match the pipeline's real convention.
+#  schema:numberOfItems is still genuinely absent on PTM distributions in the
+#  current KG (e.g. dist-RTI-03-ptm) — that is a KG data gap, not a shape bug;
+#  left as sh:hasValue 1 so the violation keeps surfacing until the KG is fixed.
+
+rpm-shape:DistributionShape
+    a sh:NodeShape ;
+    sh:targetClass dcat:Distribution ;
+    rdfs:comment "A concrete file set: JPEG export / RAF raw (48 files each) or PTM/HSH RTI output (1 file)." ;
+
+    sh:property [
+        sh:path dct:format ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A distribution must have exactly one dct:format string." ] ;
+
+    sh:property [
+        sh:path schema:numberOfItems ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A distribution must have exactly one schema:numberOfItems." ] ;
+
+    sh:or (
+        [ sh:property [ sh:path dct:format ; sh:in ( "image/jpeg" "image/x-fujifilm-raf" ) ] ;
+          sh:property [ sh:path schema:numberOfItems ; sh:maxInclusive 48 ; ] ] # TODO : not more than 48 but could be less
+        [ sh:property [ sh:path dct:format ; sh:hasValue "RTI (WEB)" ] ;
+          sh:property [ sh:path schema:numberOfItems ; sh:hasValue 1 ] ]
+    ) .

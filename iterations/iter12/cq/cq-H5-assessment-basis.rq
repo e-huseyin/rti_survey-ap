@@ -1,0 +1,32 @@
+# CQ-H5 — On which observations (frames) is the quality assessment of each
+#         survey based?
+#
+# Exercises chs:basedOn (ontology 1.8): a quality assessment is based on the
+# survey's observation collection, whose members are the single frames.
+#
+# Expected answer: 24 surveys with photos, 1,149 observations in all
+# (48 per survey; 47 for RTI-18, RTI-26 and RTI-40). The 16 rejected surveys
+# have no photos in the dataset, so they do not appear.
+#
+# Ontology: rupemagna-rti 1.8 (iter12). Run on the KG + the ontology graph
+#           (the type labels and P127 groups are also in the ontology).
+# Verified 2026-12-22 with rdflib against iter12/rdf_data (semRTI run
+# 2026-12-21_15-07-55) + rupemagna-rti-1_8.ttl.
+
+PREFIX chs:     <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX crm:     <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dct:     <http://purl.org/dc/terms/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+
+SELECT ?surveyLabel (COUNT(DISTINCT ?observation) AS ?observations)
+WHERE {
+    ?survey rdfs:label ?surveyLabel ;
+            chs:hasInterpretation ?assessment .
+    ?assessment crm:P2_has_type rpm-rti:quality-assessment ;
+                chs:basedOn ?collection .
+    ?collection chs:hasMember ?observation .
+    ?observation a chs:Observation .
+}
+GROUP BY ?surveyLabel
+ORDER BY ?surveyLabel

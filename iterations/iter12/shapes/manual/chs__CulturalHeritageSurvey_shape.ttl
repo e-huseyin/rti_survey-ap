@@ -1,0 +1,74 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix chs:       <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix acd:       <https://w3id.org/arco/ontology/context-description/> .
+@prefix acore:     <https://w3id.org/arco/ontology/core/> .
+@prefix arco:      <https://w3id.org/arco/ontology/arco/> .
+@prefix rpm-rti:   <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+@prefix crm:       <http://www.cidoc-crm.org/cidoc-crm/> .
+
+#  Aligned to rupemagna-rti-1_5.2.ttl (iter5). Fixes a namespace bug carried by
+#  the iter3 claude_proposal: that file bound chs: to
+#  ".../culturalheritagesurvey.owl/#" (trailing slash before the fragment),
+#  which does NOT match the ontology's own "...culturalheritagesurvey.owl#" —
+#  so the shape silently targeted nothing. No other change: acd:isSurveyOn /
+#  acore:hasAgentRole / the site hasValue are unchanged from iter3.
+#  NOTE: the min-2 + hasValue-site constraints assume the ABox links the survey
+#  to BOTH the figure and the site (rpm-rti:site-rupe-magna is an
+#  arco:ArchaeologicalProperty). Relax to minCount 1 if a survey is ever linked
+#  only to its figure.
+
+rpm-shape:CulturalHeritageSurveyShape
+    a sh:NodeShape ;
+    sh:targetClass chs:CulturalHeritageSurvey ;
+    rdfs:comment "One RTI photographic survey session." ;
+
+    sh:property [
+        sh:path chs:usesEquipmentConfiguration ;
+        sh:qualifiedValueShape [ sh:class chs:EquipmentConfiguration ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A survey must use exactly one chs:EquipmentConfiguration." ] ;
+
+    # iter12 (P5): all 40 sessions are surveys now, the 16 rejected ones too,
+    # and those have no photos in the dataset, so no observation collection.
+    # A survey has at most one collection, and exactly one unless its quality
+    # claim is Rejected (the sh:or below).
+    sh:property [
+        sh:path chs:hasObservationCollection ;
+        sh:qualifiedValueShape [ sh:class chs:ObservationCollection ] ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A survey must have at most one chs:ObservationCollection." ] ;
+
+    sh:or (
+        [ sh:path chs:hasObservationCollection ; sh:minCount 1 ]
+        [ sh:path ( chs:hasInterpretation chs:supports crm:P2_has_type ) ; sh:hasValue rpm-rti:tier-rejected ]
+    ) ;
+
+    # iter12 (P5): every survey carries the analyst's quality assessment.
+    sh:property [
+        sh:path chs:hasInterpretation ;
+        sh:qualifiedValueShape [ sh:class chs:Interpretation ;
+            sh:property [ sh:path crm:P2_has_type ; sh:hasValue rpm-rti:quality-assessment ] ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A survey must have exactly one quality assessment (a chs:Interpretation typed rpm-rti:quality-assessment)." ] ;
+
+    sh:property [
+        sh:path acd:isSurveyOn ;
+        sh:class arco:ArchaeologicalProperty ;
+        sh:minCount 2 ;
+        sh:message "A survey must be a survey of at least two arco:ArchaeologicalProperty instances (the figure and the site)." ] ;
+
+    sh:property [
+        sh:path acd:isSurveyOn ;
+        sh:hasValue rpm-rti:site-rupe-magna ;
+        sh:message "A survey must be a survey of the site rpm-rti:site-rupe-magna." ] ;
+
+    sh:property [
+        sh:path acore:hasAgentRole ;
+        sh:qualifiedValueShape [ sh:class acore:AgentRole ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A survey must have exactly one acore:AgentRole." ] .

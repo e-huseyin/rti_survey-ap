@@ -1,0 +1,418 @@
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix geo:       <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix exif:   <http://www.w3.org/2003/12/exif/ns#> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix dul:    <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix chs:    <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+
+@prefix arco:   <https://w3id.org/arco/ontology/arco/> .
+@prefix acd:    <https://w3id.org/arco/ontology/context-description/> .
+@prefix add:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix acore:  <https://w3id.org/arco/ontology/core/> .
+@prefix muapit: <https://w3id.org/italia/onto/MU/> .
+@prefix roapit: <https://w3id.org/italia/onto/RO/> .
+@prefix tiapit: <https://w3id.org/italia/onto/TI/> .
+@prefix cis:    <http://dati.beniculturali.it/cis/#> .
+
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmsci:  <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix crmarch: <http://www.cidoc-crm.org/extensions/CRMarchaeo/> .
+@prefix crmdig:  <http://www.cidoc-crm.org/extensions/CRMdig/> .
+@prefix aat:     <http://vocab.getty.edu/aat/> .
+
+@prefix rpm-rti: <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-mod: <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/> .
+
+
+###############################################################################
+# MODULE 00: CORE
+#
+# Instantiates: the ARCo/MU-APIT generic Measurement ODP (MeasurementUnit /
+# MeasurementType / MeasurementCollection / Measurement), plus shared
+# CIDOC-CRM/CRMdig top-level class stubs reused by 3+ sibling modules. Not
+# itself a domain-notion module — a shared foundation, imported (via
+# catalog-v001.xml) by every other module.
+#
+# Ontology header, annotation-property declarations, the small set of
+# CIDOC-CRM / CRMdig top-level class stubs (crm:E7_Activity, E52_Time-Span,
+# E55_Type, E39_Actor; crmdig:D1/D2/D8/D9/D10/D14; acore:Method, acore:Location;
+# chs:TemporalScope) reused across 3+ of the other modules, and the generic
+# Measurement pattern (MeasurementUnit/Type/Collection/Measurement + their
+# properties) shared identically by 03-equipment-and-raw-capture.ttl and
+# 04-observation-and-photo-documentation.ttl. This is the ONLY module every other base
+# module imports. It imports nothing itself.
+#
+# Part of the modular decomposition of rupemagna-rti-1_6.ttl — see
+# ../README.md for the full module map, the import graph, and how this
+# recombines (via owl:imports transitivity, and via the build_global.py merge
+# script) into the single global ontology file.
+###############################################################################
+
+rpm-mod:core
+  a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.5/modules/core/1.5> ;
+  dct:title "Rupe Magna RTI — Core module"@en ;
+  dct:description "Shared foundation module: ontology header metadata, Dublin-Core-as-annotation-property declarations, the small set of CIDOC-CRM / CRMdig top-level class stubs, and the generic Measurement pattern — all reused across 3+ of the other rupemagna-rti-1_6 modules. Imported by every other base module; imports nothing."@en ;
+  rdfs:label "Rupe Magna RTI — Core module"@en ;
+  owl:versionInfo "1.5" .
+
+# --- Full ontology header, carried here verbatim from the monolithic file ---
+rpm-rti:rti
+  a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/rupemagna-rti/ontology/rti/1.8> ;
+  dct:title "Rupe Magna RTI — Application Profile Ontology (ODP-aligned)"@en ;
+  dct:description "OWL application profile for the Rupe Magna RTI Knowledge Graph, built on the Cultural Heritage Survey Ontology Design Pattern (CulturalHeritageSurvey.ttl). Profiles classes and properties from the CHS-ODP, ArCo, DCAT, DCT, FOAF, GeoWGS84, MUAPIT, ROAPIT and TIAPIT, and aligns the acquisition→processing→review pipeline to the CHAD-AP Process Module (CRMdig)."@en ;
+  dct:creator <https://orcid.org/0000-0002-2965-0918>, <https://orcid.org/0000-0002-7302-9037> ;
+  dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dct:created "2026-05-08"^^xsd:date ;
+  dct:issued  "2026-07-15"^^xsd:date ;
+  dct:modified "2026-12-22"^^xsd:date ;
+  rdfs:label "Rupe Magna RTI Application Profile Ontology"@en ;
+  rdfs:comment """Self-contained profile (no owl:imports): the CHS-ODP and supporting vocabularies are inlined and profiled rather than imported. All rdfs:domain / rdfs:range are PROFILE-SCOPED documentation, not global re-axiomatisations of the source ontologies. Cardinality, fixed-value and datatype constraints live in the companion SHACL file.
+v1.2 adds the CHAD-AP-aligned Process Module: crmdig:D2 acquisition + crmdig:D10 software executions chained by L10/L11 over crmdig:D9 data objects. (v1.4 removes the dataset revision/quality grading design.)
+v1.5 (additive, backward-compatible) closes four data-coverage gaps that had no home in v1.4 — see the GAP-CLOSURE section at the end: (1) software version; (2) pixel dimensions of the RTI output raster; (3) physical dimensions of hardware (via the existing measurement pattern, whose domain is widened from PhotographicDocumentation to also cover Equipment); (4) a reference page for equipment/software. An OPTIONAL GeoSPARQL geometry block is also provided so the site footprint can be a non-point WKT geometry alongside the scalar geo:lat/long/alt.
+v1.7 (2026-07-21, iter9) FIX: crmdig:L1_digitized's rdfs:domain was crmdig:D2_Digitization_Process. chs:hasFeatureOfInterest (domain chs:Observation) is rdfs:subPropertyOf crmdig:L1_digitized, and every Observation legitimately asserts hasFeatureOfInterest — so RDFS subproperty + domain entailment mistyped every one of the KG's ~1,137 individual Observations as crmdig:D2_Digitization_Process (confirmed against the iter8/iter9 KG: 1,161 D2_Digitization_Process instances total, only 24 of them the real rpm-rti:RTISurvey acquisitions). Fixed by widening crmdig:L1_digitized's domain to crm:E7_Activity (crmdig:D2_Digitization_Process ⊑ crm:E7_Activity, so every legitimate use still type-checks); Observations now only entail the correct, already-independently-asserted crm:E7_Activity. Does not touch the KG: existing iter8/iter9 KG files still carry the stale explicit D2_Digitization_Process triples on Observations, baked in at generation time against v1.6.
+v1.7 also DELETES six classes/properties found to be dead weight — each had 0 instances/uses in the KG and no other axiom depending on them: rpm-rti:RTIExport (a third D10_Software_Execution stage the KG folds into RTIFitting/the Distribution format instead of logging separately); rpm-rti:RTIProcessing and its sole superclass crmdig:D3_Formal_Derivation (a disconnected, superseded design, not a data gap); rpm-rti:usedDevice and its target crmdig:L12_happened_on_device (a redundant shortcut duplicating what crm:P16_used_specific_object, 48 real uses, already states); acore:hasLocation (redundant with geosparql:hasGeometry/geo:lat/long) and cis:hasSite (there is exactly one site in this dataset); crm:P82a_begin_of_the_begin/P82b_end_of_the_end (CRM's fuzzy-interval dating properties — the project's acquisition dates are exact and use tiapit:startTime/endTime instead). See the FIX/DELETED notes at each term's declaration for details.
+v1.8 (2026-12-22, iter12) ADD, additive and backward-compatible (P5, the field register): chs:Claim and the CHS-ODP interpretation links (hasInterpretation/isInterpretationOf, basedOn/isBasisFor, supports/isSupportedBy); crm:P127_has_broader_term and its inverse; three crm:E55_Type vocabularies (focus mode, interpretation type, quality tier); chs:Interpretation added to the profiled domain of dct:description. See the two v1.8 sections at the end.
+Key alignment bridge: arco:ArchaeologicalProperty is a subclass of BOTH chs:CulturalProperty AND chs:FeatureOfInterest."""@en ;
+  owl:versionInfo "1.8" .
+
+
+###############################################################################
+# ANNOTATION PROPERTIES
+###############################################################################
+
+skos:exactMatch  a owl:AnnotationProperty .
+skos:closeMatch  a owl:AnnotationProperty .
+skos:notation    a owl:AnnotationProperty .
+
+foaf:name a owl:AnnotationProperty .
+foaf:mbox a owl:AnnotationProperty .
+
+###############################################################################
+# DUBLIN CORE METADATA TERMS  (properly typed, authorized by user)
+# FIX (content upgrade, authorized by user — 2026-07-20): previously all 9 dct:
+# terms below were bare `owl:AnnotationProperty` with no rdfs:range or
+# rdfs:domain, per a stated (but, on audit, unnecessary) "avoid punning"
+# rationale — each term is in fact used with exactly ONE consistent value
+# shape across the whole KG (never both object- and literal-valued), so
+# promoting each to its actual single OWL2 DL property kind introduces no
+# punning at all. Ranges AND domains below are derived from the real Rupe
+# Magna KG data (computed as the minimal rdfs:subClassOf antichain covering
+# every individual actually observed with that predicate), not invented.
+#
+# Domain-declaring these forced 12 classes that are otherwise only DECLARED
+# in a specific domain module (RockArtFigure/RockArtSite/RTIMethod/
+# ArchaeologicalPark in 01-survey.ttl; Hardware/Software in
+# 03-equipment-and-raw-capture.ttl; PhotographicDocumentation in
+# 04-observation-and-photo-documentation.ttl; RTIFitting in 05-digitization-process.ttl;
+# Dataset/DatasetSeries/Distribution in 06-dcat-publication.ttl; CulturalHeritageProject
+# in 01-survey.ttl) to get a lightweight stub here too — same
+# "EXTERNAL VOCABULARY STUBS" treatment already used above for CIDOC-CRM terms,
+# now extended to native project classes because 00-core.ttl (imported by every
+# module) is the only file that can see all 6 domain modules' classes at once.
+# This is the one place in the whole modular split where 00-core.ttl "reaches
+# into" domain-module territory — a direct, known consequence of making
+# genuinely cross-cutting Dublin Core metadata's domain visible in Graffoo,
+# not an accident. If this coupling turns out to be unwanted, reverting to
+# range-only (no domain) on these 9 terms is a clean, isolated rollback.
+###############################################################################
+
+chs:CulturalHeritageProject   a owl:Class ; rdfs:label "Cultural Heritage Project"@en .   # full definition: 01-survey.ttl
+chs:Hardware                  a owl:Class ; rdfs:label "Hardware"@en .                    # full definition: 03-equipment-and-raw-capture.ttl
+chs:Software                  a owl:Class ; rdfs:label "Software"@en .                    # full definition: 03-equipment-and-raw-capture.ttl
+chs:Result                    a owl:Class ; rdfs:label "Result"@en .                      # full definition: 04-observation-and-photo-documentation.ttl
+acd:PhotographicDocumentation a owl:Class ; rdfs:label "Photographic Documentation"@en .  # full definition: 04-observation-and-photo-documentation.ttl
+arco:ArchaeologicalPark       a owl:Class ; rdfs:label "Archaeological Park"@en .          # full definition: 01-survey.ttl
+rpm-rti:RTIMethod             a owl:Class ; rdfs:label "Reflectance Transformation Imaging Method"@en .  # full definition: 01-survey.ttl
+rpm-rti:RockArtFigure         a owl:Class ; rdfs:label "Rock Art Figure"@en .              # full definition: 01-survey.ttl
+rpm-rti:RockArtSite           a owl:Class ; rdfs:label "Rock Art Site"@en .                # full definition: 01-survey.ttl
+rpm-rti:RTIFitting            a owl:Class ; rdfs:label "RTI Fitting"@en .                  # full definition: 05-digitization-process.ttl
+dcat:Dataset                  a owl:Class ; rdfs:label "Dataset"@en .                      # full definition: 06-dcat-publication.ttl
+dcat:DatasetSeries            a owl:Class ; rdfs:label "Dataset Series"@en .               # full definition: 06-dcat-publication.ttl
+dcat:Distribution              a owl:Class ; rdfs:label "Distribution"@en .                # full definition: 06-dcat-publication.ttl
+
+dct:LicenseDocument a owl:Class ; rdfs:label "License Document"@en ;
+  rdfs:comment "An external license resource, e.g. a Creative Commons deed URI. Not further modelled locally — range target for dct:license/dct:rights only."@en .
+
+dct:creator
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( chs:CulturalHeritageProject dcat:Dataset dcat:DatasetSeries dcat:Distribution acd:PhotographicDocumentation ) ] ;
+  rdfs:range crm:E39_Actor ;
+  rdfs:label "creator"@en ;
+  rdfs:comment "Always an individual in the KG (e.g. rpm-rti:agent-huseyin-erdogan, co-typed acore:Agent ⊑ crm:E39_Actor), never a literal name."@en .
+
+dct:license
+  a owl:ObjectProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( chs:CulturalHeritageProject crmdig:D9_Data_Object dcat:Dataset dcat:DatasetSeries dcat:Distribution chs:Result ) ] ;
+  rdfs:range dct:LicenseDocument ;
+  rdfs:label "license"@en ;
+  rdfs:comment "Always the same external URI in this KG: <https://creativecommons.org/licenses/by/4.0/>."@en .
+
+dct:rights
+  a owl:ObjectProperty ;
+  rdfs:domain acd:PhotographicDocumentation ;
+  rdfs:range dct:LicenseDocument ;
+  rdfs:label "rights"@en ;
+  rdfs:comment "In this KG always asserted alongside dct:license, pointing at the same CC-BY-4.0 URI (not free-text rights language)."@en .
+
+dct:title
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( crmdig:D9_Data_Object dcat:Dataset dcat:DatasetSeries dcat:Distribution chs:Result ) ] ;
+  rdfs:range rdfs:Literal ;
+  rdfs:label "title"@en ;
+  rdfs:comment "rdfs:Literal, not rdf:langString: the KG is inconsistent — 13/37 values carry @en, 24/37 do not."@en .
+
+dct:description
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( arco:ArchaeologicalPark chs:CulturalHeritageProject chs:Interpretation crmdig:D9_Data_Object dcat:Dataset dcat:DatasetSeries chs:Hardware rpm-rti:RTIMethod rpm-rti:RockArtFigure rpm-rti:RockArtSite chs:Software ) ] ;
+  rdfs:range rdf:langString ;
+  rdfs:label "description"@en ;
+  rdfs:comment "Always @en-tagged in this KG (30/30)."@en .
+
+dct:created
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( dcat:Distribution acd:PhotographicDocumentation rpm-rti:RTIFitting ) ] ;
+  rdfs:range xsd:dateTime ;
+  rdfs:label "created"@en .
+
+dct:issued
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( crmdig:D9_Data_Object dcat:Dataset ) ] ;
+  rdfs:range xsd:date ;
+  rdfs:label "issued"@en .
+
+dct:identifier
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( crmdig:D9_Data_Object dcat:Dataset dcat:Distribution chs:Result rpm-rti:RockArtFigure ) ] ;
+  rdfs:range xsd:string ;
+  rdfs:label "identifier"@en ;
+  rdfs:comment "Human-readable local ID. On dcat:Dataset: session code (e.g. \"RTI-09\"); on arco:ArchaeologicalProperty: figure code (e.g. \"F01\")."@en .
+
+dct:format
+  a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( dcat:Distribution acd:PhotographicDocumentation ) ] ;
+  rdfs:range xsd:string ;
+  rdfs:label "format"@en ;
+  rdfs:comment "MIME type string: \"image/jpeg\", \"image/x-fujifilm-raf\", \"image/x-ptm\"."@en .
+
+schema:affiliation     a owl:AnnotationProperty .
+schema:jobTitle        a owl:AnnotationProperty .
+schema:brand           a owl:AnnotationProperty .
+schema:model           a owl:AnnotationProperty .
+schema:addressLocality a owl:AnnotationProperty .
+schema:addressRegion   a owl:AnnotationProperty .
+schema:addressCountry  a owl:AnnotationProperty .
+
+
+###############################################################################
+# SHARED CIDOC-CRM TOP-LEVEL CLASS STUBS
+# Bare "a owl:Class" declarations, reused (as rdfs:subClassOf parents or
+# rdfs:domain/range targets) across 3+ other modules. Declaring them once here
+# is what lets every base module import ONLY 00-core.ttl instead of each other.
+###############################################################################
+
+crm:E7_Activity   a owl:Class ; rdfs:label "Activity"@en .
+crm:E52_Time-Span a owl:Class ; rdfs:label "Time-Span"@en .
+crm:E55_Type      a owl:Class ; rdfs:label "Type"@en .
+crm:E39_Actor     a owl:Class ; rdfs:label "Actor"@en .
+
+crmdig:D1_Digital_Object       a owl:Class .
+crmdig:D2_Digitization_Process a owl:Class ; rdfs:subClassOf crm:E7_Activity ; rdfs:label "Digitization Process"@en .
+crmdig:D8_Digital_Device       a owl:Class ; rdfs:label "Digital Device"@en .
+crmdig:D9_Data_Object          a owl:Class ; rdfs:label "Data Object"@en .
+crmdig:D10_Software_Execution  a owl:Class ; rdfs:subClassOf crm:E7_Activity ; rdfs:label "Software Execution"@en .
+crmdig:D14_Software            a owl:Class ; rdfs:label "Software"@en .
+
+acore:Method   a owl:Class ; rdfs:label "Method"@en .
+acore:Location a owl:Class ; rdfs:label "Location"@en .
+
+chs:TemporalScope a owl:Class ; rdfs:label "Temporal Scope"@en .
+
+
+###############################################################################
+# GENERIC MEASUREMENT PATTERN
+# Promoted here (rather than living in one module) because it is reused
+# IDENTICALLY, with no variation, by two sibling modules:
+# 03-equipment-and-raw-capture.ttl (session-level exposure params + hardware
+# physical dimensions) and 04-observation-and-photo-documentation.ttl (per-image + PTM
+# output params). Only the pattern itself lives here; the 6 MeasurementUnit
+# and 15 MeasurementType INDIVIDUALS are split between those two modules by
+# which layer they characterise.
+###############################################################################
+
+muapit:MeasurementUnit
+  a owl:Class ;
+  rdfs:subClassOf crm:E58_Measurement_Unit ;
+  rdfs:label "Measurement Unit"@en ;
+  rdfs:comment "6 units: rpm-rti:unit-iso-sensitivity, rpm-rti:unit-f-stop, rpm-rti:unit-second, rpm-rti:unit-millimetre, rpm-rti:unit-megabyte, rpm-rti:unit-pixel."@en .
+
+add:MeasurementType
+  a owl:Class ;
+  rdfs:subClassOf crm:E55_Type ;
+  rdfs:label "Measurement Type"@en ;
+  rdfs:comment "15 types. EXIF/file-level (7): rpm-rti:mtype-iso, rpm-rti:mtype-f-number, rpm-rti:mtype-exposure-time, rpm-rti:mtype-focal-length, rpm-rti:mtype-file-size, rpm-rti:mtype-image-width, rpm-rti:mtype-image-height. PTM header (3): rpm-rti:mtype-ptm-crop-origin, rpm-rti:mtype-ptm-nplanes, rpm-rti:mtype-ptm-open. RTI processing params (5): rpm-rti:mtype-jpeg-quality, rpm-rti:mtype-rti-basis-type, rpm-rti:mtype-rti-web-layout, rpm-rti:mtype-rti-color-profile-mode, rpm-rti:mtype-rti-openlime."@en .
+
+add:MeasurementCollection
+  a owl:Class ;
+  rdfs:subClassOf dul:Collection ;
+  rdfs:label "Measurement Collection"@en ;
+  rdfs:comment "Session-level: groups the 4 camera-exposure measurements (ISO, aperture, shutter, focal length) — this is the role played by chs:EquipmentConfiguration. Image-level: groups 3 measurements for JPEG (file size, width, height) or 2 for RAF (width, height)."@en .
+
+add:Measurement
+  a owl:Class ;
+  rdfs:subClassOf crm:E54_Dimension ;
+  rdfs:label "Measurement"@en ;
+  rdfs:comment "One quantitative measurement with type, unit and value. URI pattern rpm-rti:meas-{sessionID}-{type} (session-level) or rpm-rti:meas-{basename}-{format}-{type} (image-level). Value datatype validated in SHACL."@en .
+
+# EXTERNAL VOCABULARY STUBS — crm:E54_Dimension / E58_Measurement_Unit (the
+# superclasses just above) and crm:P43_has_dimension / P91_has_unit /
+# P90_has_value / P2_has_type (the rdfs:subPropertyOf targets below) are never
+# typed anywhere in the whole ontology, not even here — the same
+# untyped-everywhere pattern as crm:PC14_carried_out_by. P2_has_type is the
+# one exception: it's given a full declaration in 05-digitization-process.ttl (range
+# crm:E55_Type); duplicated here too so the Measurement pattern is
+# self-contained wherever it's used. dul:Collection is add:MeasurementCollection's
+# own rdfs:subClassOf target just above — same untyped-everywhere gap,
+# identified in the 2026-07-20 KG/ontology consistency audit (see
+# ../../validation/ontology-analysis-2026-07-20.md); also duplicated into
+# 03-equipment-and-raw-capture.ttl, whose own chs:ObservationCollection needs the
+# same stub. See ../README.md.
+crm:E54_Dimension        a owl:Class ; rdfs:label "Dimension"@en .
+crm:E58_Measurement_Unit a owl:Class ; rdfs:label "Measurement Unit (CRM)"@en .
+crm:P43_has_dimension    a owl:ObjectProperty ; rdfs:label "has dimension"@en .
+crm:P91_has_unit         a owl:ObjectProperty ; rdfs:label "has unit"@en .
+crm:P90_has_value        a owl:ObjectProperty ; rdfs:label "has value"@en .
+crm:P2_has_type          a owl:ObjectProperty ; rdfs:range crm:E55_Type ; rdfs:label "has type"@en .
+dul:Collection            a owl:Class ; rdfs:label "Collection"@en .
+
+add:hasMeasurement
+  a owl:ObjectProperty ;
+  rdfs:domain add:MeasurementCollection ;
+  rdfs:range  add:Measurement ;
+  rdfs:label "has measurement"@en ;
+  rdfs:subPropertyOf crm:P43_has_dimension .
+
+add:measurementType
+  a owl:ObjectProperty ;
+  rdfs:domain add:Measurement ;
+  rdfs:range  add:MeasurementType ;
+  rdfs:label "measurement type"@en ;
+  rdfs:subPropertyOf crm:P2_has_type .
+
+muapit:hasMeasurementUnit
+  a owl:ObjectProperty ;
+  rdfs:domain add:Measurement ;
+  rdfs:range  muapit:MeasurementUnit ;
+  rdfs:label "has measurement unit"@en ;
+  rdfs:subPropertyOf crm:P91_has_unit .
+
+muapit:value
+  a owl:DatatypeProperty ;
+  rdfs:domain add:Measurement ;
+  rdfs:label "value"@en ;
+  rdfs:comment "Numeric value. xsd:integer for ISO, file-size, image-width, image-height; xsd:decimal for aperture, exposure-time, focal-length. Datatype enforced in SHACL."@en ;
+  rdfs:subPropertyOf crm:P90_has_value .
+
+###############################################################################
+# v1.8 (2026-12-22, iter12) — TYPE VOCABULARIES  (P5: the field register)
+#   Categories are crm:E55_Type individuals, given with crm:P2_has_type;
+#   quantities stay add:Measurement (a crm:E54_Dimension). Each value points to
+#   its group (an E55 "facet") with crm:P127_has_broader_term, so a query can
+#   tell a focus mode from a quality tier on the same node. Moved here from
+#   semRTI's shared.ttl (section 5), where they were declared temporarily.
+###############################################################################
+
+crm:P127_has_broader_term
+  a owl:ObjectProperty ;
+  rdfs:domain crm:E55_Type ;
+  rdfs:range  crm:E55_Type ;
+  owl:inverseOf crm:P127i_has_narrower_term ;
+  rdfs:label "has broader term"@en .
+
+crm:P127i_has_narrower_term
+  a owl:ObjectProperty ;
+  rdfs:domain crm:E55_Type ;
+  rdfs:range  crm:E55_Type ;
+  rdfs:label "has narrower term"@en .
+
+# --- Focus mode: a type of the survey's chs:EquipmentConfiguration ---
+rpm-rti:focus-mode
+    a owl:NamedIndividual, crm:E55_Type ;
+    rdfs:label "focus mode"@en ;
+    rdfs:comment "How the camera was focused during the acquisition. A setting of the equipment configuration, given as one of the narrower types below."@en .
+
+rpm-rti:focus-mode-mf
+    a owl:NamedIndividual, crm:E55_Type ;
+    rdfs:label "MF — manual focus"@en ;
+    rdfs:comment "Focus set by hand and kept fixed for the whole sequence."@en ;
+    crm:P127_has_broader_term rpm-rti:focus-mode .
+
+rpm-rti:focus-mode-af-s
+    a owl:NamedIndividual, crm:E55_Type ;
+    rdfs:label "AF-S — single autofocus"@en ;
+    rdfs:comment "Autofocus that locks the focus when the shutter button is half-pressed, frame by frame."@en ;
+    crm:P127_has_broader_term rpm-rti:focus-mode .
+
+rpm-rti:focus-mode-af-c
+    a owl:NamedIndividual, crm:E55_Type ;
+    rdfs:label "AF-C — continuous autofocus"@en ;
+    rdfs:comment "Autofocus that keeps adjusting the focus while the shutter button is half-pressed."@en ;
+    crm:P127_has_broader_term rpm-rti:focus-mode .
+
+# --- Interpretation type: what kind of chs:Interpretation it is ---
+#     (the quality assessment of an acquisition; an archaeological reading of
+#     a figure, P14, will get its own type under the same group)
+rpm-rti:interpretation-type
+    a owl:NamedIndividual, crm:E55_Type ;
+    rdfs:label "interpretation type"@en ;
+    rdfs:comment "Kind of chs:Interpretation, given as one of the narrower types below."@en .
+
+rpm-rti:quality-assessment
+    a owl:NamedIndividual, crm:E55_Type ;
+    rdfs:label "quality assessment"@en ;
+    rdfs:comment "The analyst's judgement of how well an RTI acquisition and its processing turned out, based on its frames; it supports a claim about the quality tier. Not an interpretation of what the figure shows."@en ;
+    crm:P127_has_broader_term rpm-rti:interpretation-type .
+
+# --- Quality tier: the type of the chs:Claim a quality assessment supports ---
+rpm-rti:quality-tier
+    a owl:NamedIndividual, crm:E55_Type ;
+    rdfs:label "quality tier"@en ;
+    rdfs:comment "Quality level of an RTI acquisition in the analyst's judgement, given as one of the narrower types below."@en .
+
+rpm-rti:tier-gold
+    a owl:NamedIndividual, crm:E55_Type ;
+    rdfs:label "Gold"@en ;
+    rdfs:comment "Best acquisition of the figure in the analyst's judgement: processed from the RAW files into a PTM model and used for the analysis."@en ;
+    crm:P127_has_broader_term rpm-rti:quality-tier .
+
+rpm-rti:tier-silver
+    a owl:NamedIndividual, crm:E55_Type ;
+    rdfs:label "Silver"@en ;
+    rdfs:comment "Good acquisition in the analyst's judgement, processed into a PTM model from the JPEG files, or from the RAW files when a Gold acquisition of the same figure is preferred. It may be used for the analysis, in particular when the figure has no Gold acquisition."@en ;
+    crm:P127_has_broader_term rpm-rti:quality-tier .
+
+rpm-rti:tier-usable
+    a owl:NamedIndividual, crm:E55_Type ;
+    rdfs:label "Usable"@en ;
+    rdfs:comment "Technically sound acquisition, processed into a PTM model but not used for the analysis; kept as a backup."@en ;
+    crm:P127_has_broader_term rpm-rti:quality-tier .
+
+rpm-rti:tier-rejected
+    a owl:NamedIndividual, crm:E55_Type ;
+    rdfs:label "Rejected"@en ;
+    rdfs:comment "Acquisition with defects that prevent a reliable RTI (for example an out-of-focus calibration sphere, ambient light in the dome or a resolution that varies between frames); neither processed nor published."@en ;
+    crm:P127_has_broader_term rpm-rti:quality-tier .
+
+# --- end v1.8 type vocabularies --------------------------------------------
+
+# --- end 00-core.ttl -----------------------------------------------------------

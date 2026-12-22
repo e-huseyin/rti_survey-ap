@@ -1,0 +1,32 @@
+# CQ-H4 — For each rock-art figure, which surveys are rated Gold or Silver?
+#
+# Exercises P5 together with the survey target (acd:isSurveyOn): which
+# acquisitions of a figure are good enough to work on.
+#
+# Expected answer: 17 rows over the 11 figures (11 Gold + 6 Silver). Every
+# figure has at least one; F02 (RTI-12) and F05 (RTI-24) have Silver only.
+#
+# Ontology: rupemagna-rti 1.8 (iter12). Run on the KG + the ontology graph
+#           (the type labels and P127 groups are also in the ontology).
+# Verified 2026-12-22 with rdflib against iter12/rdf_data (semRTI run
+# 2026-12-21_15-07-55) + rupemagna-rti-1_8.ttl.
+
+PREFIX acd:     <https://w3id.org/arco/ontology/context-description/>
+PREFIX arco:    <https://w3id.org/arco/ontology/arco/>
+PREFIX chs:     <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#>
+PREFIX crm:     <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dct:     <http://purl.org/dc/terms/>
+PREFIX rpm-rti: <https://w3id.org/rupemagna-rti/ontology#>
+
+SELECT ?figureLabel ?surveyLabel ?tier
+WHERE {
+    ?survey a chs:CulturalHeritageSurvey ;
+            rdfs:label ?surveyLabel ;
+            acd:isSurveyOn ?figure ;
+            chs:hasInterpretation/chs:supports/crm:P2_has_type ?t .
+    ?figure a rpm-rti:RockArtFigure ; rdfs:label ?figureLabel .
+    VALUES ?t { rpm-rti:tier-gold rpm-rti:tier-silver }
+    ?t rdfs:label ?tier .
+}
+ORDER BY ?figureLabel ?tier ?surveyLabel

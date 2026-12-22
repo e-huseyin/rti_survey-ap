@@ -1,0 +1,51 @@
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:       <http://purl.org/dc/terms/> .
+@prefix chs:       <http://www.ontologydesignpatterns.org/cp/owl/culturalheritagesurvey.owl#> .
+@prefix acore:     <https://w3id.org/arco/ontology/core/> .
+@prefix roapit:    <https://w3id.org/italia/onto/RO/> .
+@prefix crm:       <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix rpm-rti:   <https://w3id.org/rupemagna-rti/ontology#> .
+@prefix rpm-shape: <https://w3id.org/rupemagna-rti/shapes/> .
+
+#  New in iter12 (P5). The analyst's quality assessment of an RTI session is a
+#  chs:Interpretation (ontology 1.8). Its type tells a quality assessment from a
+#  future archaeological interpretation of a figure (P14).
+
+rpm-shape:InterpretationShape
+    a sh:NodeShape ;
+    sh:targetClass chs:Interpretation ;
+    rdfs:comment "An analyst's interpretation of a survey (CHS-ODP); in iter12 the quality assessment of an RTI session." ;
+
+    sh:property [
+        sh:path chs:isInterpretationOf ;
+        sh:class chs:CulturalHeritageSurvey ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "An interpretation must belong to exactly one chs:CulturalHeritageSurvey." ] ;
+
+    sh:property [
+        sh:path crm:P2_has_type ;
+        sh:qualifiedValueShape [ sh:property [ sh:path crm:P127_has_broader_term ; sh:hasValue rpm-rti:interpretation-type ] ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:message "An interpretation must have exactly one interpretation type (a crm:E55_Type under rpm-rti:interpretation-type)." ] ;
+
+    sh:property [
+        sh:path dct:description ;
+        sh:datatype rdf:langString ;
+        sh:languageIn ( "en" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "An interpretation must have exactly one description, in English." ] ;
+
+    sh:property [
+        sh:path acore:hasAgentRole ;
+        sh:qualifiedValueShape [ sh:class acore:AgentRole ;
+            sh:property [ sh:path roapit:withRole ; sh:hasValue rpm-rti:role-analyst ] ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:message "An interpretation must be carried out by exactly one analyst (an acore:AgentRole with role rpm-rti:role-analyst)." ] ;
+
+    sh:property [
+        sh:path chs:supports ;
+        sh:class chs:Claim ;
+        sh:minCount 1 ;
+        sh:message "An interpretation must support at least one chs:Claim." ] .
